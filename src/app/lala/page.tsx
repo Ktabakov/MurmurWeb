@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, SERENADA, SITE_URL } from "@/lib/site";
 const PAGE_URL = `${SITE_URL}/lala/`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Lala: Custom Song Maker for iPhone. Text to song, private and offline" },
+  title: { absolute: "Lala: Offline AI Song Maker for iPhone. Text to song, private" },
   description:
     "Type anything and hear it sung. Lala makes songs with real vocals on your iPhone: birthdays, pets, chats, your Monday. 23 languages. No account, no credits, pay once. iPhone 15 Pro and newer.",
   alternates: { canonical: PAGE_URL },

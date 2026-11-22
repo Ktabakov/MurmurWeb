@@ -249,7 +249,7 @@ function SerenadaCard() {
               {SERENADA.IS_RELEASED ? "New" : "Coming soon"}
             </span>
           </div>
-          <p className="mt-1 text-sm font-medium text-sr-ink-soft">Custom Song Maker</p>
+          <p className="mt-1 text-sm font-medium text-sr-ink-soft">Offline AI Song Maker</p>
         </div>
       </div>
       <p className="relative mt-5 font-serif text-xl font-bold leading-snug sm:text-[1.4rem]">

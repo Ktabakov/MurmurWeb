@@ -23,7 +23,7 @@ export const MURMUR = {
  */
 export const SERENADA = {
   name: "Lala",
-  storeName: "Lala: Custom Song Maker",
+  storeName: "Lala: Offline AI Song Maker",
   appId: "6834330111",
   IS_RELEASED: true,
   appStoreUrl: "https://apps.apple.com/app/id6834330111",
