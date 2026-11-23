@@ -2,6 +2,120 @@
   "version": 1,
   "announcements": [
     {
+      "id": "2026-11-release-notes-2-2-10-pro",
+      "style": "modal",
+      "title": "What's new in Murmur",
+      "body": "• Bought Murmur Pro? Our new app Lala is free for you. Find your gift in Settings\n• Lala writes and sings a song about anything you like, right on your iPhone\n• On iPhones without Apple Intelligence, Score now picks the best-matching style right away",
+      "expires": "2027-03-31T23:59:59Z",
+      "match": {
+        "minApp": "2.2.10",
+        "pro": true
+      },
+      "i18n": {
+        "de": {
+          "title": "Neu in Murmur",
+          "body": "• Murmur Pro gekauft? Unsere neue App Lala ist für dich gratis. Dein Geschenk findest du in den Einstellungen\n• Lala schreibt und singt einen Song über alles, was du möchtest, direkt auf deinem iPhone\n• Auf iPhones ohne Apple Intelligence wählt Vertonen jetzt sofort den passendsten Stil"
+        },
+        "fr": {
+          "title": "Nouveautés de Murmur",
+          "body": "• Vous avez acheté Murmur Pro ? Notre nouvelle app Lala est gratuite pour vous. Votre cadeau vous attend dans les Réglages\n• Lala écrit et chante une chanson sur ce que vous voulez, directement sur votre iPhone\n• Sur les iPhone sans Apple Intelligence, Illustrer choisit maintenant tout de suite le style le mieux adapté"
+        },
+        "es": {
+          "title": "Novedades de Murmur",
+          "body": "• ¿Compraste Murmur Pro? Nuestra nueva app Lala es gratis para ti. Encuentra tu regalo en Ajustes\n• Lala escribe y canta una canción sobre lo que quieras, directo en tu iPhone\n• En iPhones sin Apple Intelligence, Musicalizar ahora elige al instante el estilo que mejor va"
+        },
+        "es-ES": {
+          "title": "Novedades de Murmur",
+          "body": "• ¿Has comprado Murmur Pro? Nuestra nueva app Lala es gratis para ti. Encontrarás tu regalo en Ajustes\n• Lala escribe y canta una canción sobre lo que quieras, directamente en tu iPhone\n• En iPhones sin Apple Intelligence, Musicalizar ahora elige al instante el estilo que mejor encaja"
+        },
+        "pt-BR": {
+          "title": "Novidades do Murmur",
+          "body": "• Comprou o Murmur Pro? Nosso novo app Lala é grátis para você. Seu presente está nos Ajustes\n• O Lala escreve e canta uma música sobre o que você quiser, direto no seu iPhone\n• Em iPhones sem Apple Intelligence, o modo Trilha agora escolhe na hora o estilo que mais combina"
+        },
+        "ja": {
+          "title": "Murmurの新機能",
+          "body": "・Murmur Pro をご購入の方へ：新しいアプリ Lala を無料でお使いいただけます。プレゼントは設定画面にあります\n・Lalaは好きなテーマで歌を作って歌ってくれます。すべてiPhoneの中で\n・Apple Intelligence非対応のiPhoneでも、BGMモードが一番合うスタイルをすぐに選ぶようになりました"
+        },
+        "it": {
+          "title": "Novità in Murmur",
+          "body": "• Hai acquistato Murmur Pro? La nostra nuova app Lala è gratis per te. Trovi il tuo regalo nelle Impostazioni\n• Lala scrive e canta una canzone su qualsiasi cosa tu voglia, direttamente sul tuo iPhone\n• Sugli iPhone senza Apple Intelligence, Sonorizza ora sceglie subito lo stile più adatto"
+        },
+        "ko": {
+          "title": "Murmur 새 소식",
+          "body": "• Murmur Pro를 구입하셨나요? 새 앱 Lala를 무료로 드려요. 선물은 설정에서 찾을 수 있어요\n• Lala는 원하는 어떤 주제로든 노래를 만들고 불러 줘요. iPhone에서 바로요\n• Apple Intelligence가 없는 iPhone에서도 BGM 모드가 가장 잘 맞는 스타일을 바로 골라 줘요"
+        },
+        "pl": {
+          "title": "Nowości w Murmur",
+          "body": "• Kupiłeś Murmur Pro? Nasza nowa aplikacja Lala jest dla Ciebie za darmo. Prezent znajdziesz w Ustawieniach\n• Lala pisze i śpiewa piosenkę o czym tylko chcesz, prosto na Twoim iPhonie\n• Na iPhone'ach bez Apple Intelligence tryb Podkład od razu wybiera najlepiej pasujący styl"
+        },
+        "uk": {
+          "title": "Що нового в Murmur",
+          "body": "• Купили Murmur Pro? Наш новий застосунок Lala для вас безкоштовний. Подарунок чекає в Налаштуваннях\n• Lala пише й співає пісню про будь-що, просто на вашому iPhone\n• На iPhone без Apple Intelligence режим «Саундтрек» тепер одразу підбирає найкращий стиль"
+        },
+        "zh-Hans": {
+          "title": "Murmur 新功能",
+          "body": "• 买过 Murmur Pro？我们的新 App Lala 对你免费。礼物就在“设置”里\n• Lala 能以任何你想要的主题写歌并唱出来，全部在你的 iPhone 上完成\n• 在不支持 Apple 智能的 iPhone 上，配乐模式现在会立即选好最匹配的风格"
+        }
+      }
+    },
+    {
+      "id": "2026-11-release-notes-2-2-10",
+      "style": "modal",
+      "title": "What's new in Murmur",
+      "body": "• On iPhones without Apple Intelligence, Score now picks the style that best matches your photo or video right away. One tap and it composes",
+      "expires": "2027-03-31T23:59:59Z",
+      "match": {
+        "minApp": "2.2.10",
+        "pro": false
+      },
+      "i18n": {
+        "de": {
+          "title": "Neu in Murmur",
+          "body": "• Auf iPhones ohne Apple Intelligence wählt Vertonen jetzt sofort den Stil, der am besten zu deinem Foto oder Video passt. Ein Tipp, und es geht los"
+        },
+        "fr": {
+          "title": "Nouveautés de Murmur",
+          "body": "• Sur les iPhone sans Apple Intelligence, Illustrer choisit maintenant tout de suite le style le mieux adapté à votre photo ou vidéo. Un toucher suffit pour composer"
+        },
+        "es": {
+          "title": "Novedades de Murmur",
+          "body": "• En iPhones sin Apple Intelligence, Musicalizar ahora elige al instante el estilo que mejor va con tu foto o video. Solo toca para componer"
+        },
+        "es-ES": {
+          "title": "Novedades de Murmur",
+          "body": "• En iPhones sin Apple Intelligence, Musicalizar ahora elige al instante el estilo que mejor encaja con tu foto o vídeo. Solo toca para componer"
+        },
+        "pt-BR": {
+          "title": "Novidades do Murmur",
+          "body": "• Em iPhones sem Apple Intelligence, o modo Trilha agora escolhe na hora o estilo que mais combina com sua foto ou vídeo. É só tocar para compor"
+        },
+        "ja": {
+          "title": "Murmurの新機能",
+          "body": "・Apple Intelligence非対応のiPhoneでも、BGMモードが写真や動画に一番合うスタイルをすぐに選ぶようになりました。ワンタップで作曲できます"
+        },
+        "it": {
+          "title": "Novità in Murmur",
+          "body": "• Sugli iPhone senza Apple Intelligence, Sonorizza ora sceglie subito lo stile più adatto alla tua foto o al tuo video. Basta un tocco per comporre"
+        },
+        "ko": {
+          "title": "Murmur 새 소식",
+          "body": "• Apple Intelligence가 없는 iPhone에서도 BGM 모드가 사진이나 영상에 가장 잘 맞는 스타일을 바로 골라 줘요. 한 번만 탭하면 작곡돼요"
+        },
+        "pl": {
+          "title": "Nowości w Murmur",
+          "body": "• Na iPhone'ach bez Apple Intelligence tryb Podkład od razu wybiera styl najlepiej pasujący do zdjęcia lub filmu. Wystarczy jedno stuknięcie"
+        },
+        "uk": {
+          "title": "Що нового в Murmur",
+          "body": "• На iPhone без Apple Intelligence режим «Саундтрек» тепер одразу підбирає стиль, що найкраще пасує до фото чи відео. Достатньо одного дотику"
+        },
+        "zh-Hans": {
+          "title": "Murmur 新功能",
+          "body": "• 在不支持 Apple 智能的 iPhone 上，配乐模式现在会立即选好最匹配照片或视频的风格，轻点一下即可作曲"
+        }
+      }
+    },
+    {
       "id": "2026-10-release-notes-2-2-6",
       "style": "banner",
       "title": "Murmur Pro is a one-time purchase",
