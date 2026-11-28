@@ -34,3 +34,22 @@ export const SERENADA = {
   waitlistMailto:
     "mailto:murmurapps@gmail.com?subject=Lala%20TestFlight&body=Hi%2C%20I%27d%20like%20to%20try%20Lala%20on%20TestFlight.%20My%20iPhone%20model%3A%20",
 };
+
+/**
+ * Sloomo release switch. RELEASE DAY: set `IS_RELEASED` to true once 1.0 is live on the App Store —
+ * the "Coming soon" lines and the TestFlight email turn into App Store buttons.
+ * Prices are the German base prices; the App Store shows each visitor their local price.
+ */
+export const SLOOMO = {
+  name: "Sloomo",
+  storeName: "Sloomo: Sleep Sounds & Sloth",
+  appId: "6839387911",
+  IS_RELEASED: false,
+  appStoreUrl: "https://apps.apple.com/app/id6839387911",
+  path: "/sloomo/",
+  privacyPath: "/sloomo/privacy/",
+  priceYear: "€24.99",
+  priceMonth: "€3.99",
+  waitlistMailto:
+    "mailto:murmurapps@gmail.com?subject=Sloomo%20TestFlight&body=Hi%2C%20I%27d%20like%20to%20try%20Sloomo%20on%20TestFlight.%20My%20iPhone%20model%3A%20",
+};

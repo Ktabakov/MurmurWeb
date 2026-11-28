@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { clsx } from "clsx";
-import { CONTACT_EMAIL, MURMUR, SERENADA, STUDIO_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, MURMUR, SERENADA, SLOOMO, STUDIO_NAME } from "@/lib/site";
 
-type Variant = "studio" | "serenada" | "murmur";
+type Variant = "studio" | "serenada" | "murmur" | "sloomo";
 
-/** Per-theme classes: the footer sits on three different page themes. */
+/** Per-theme classes: the footer sits on four different page themes. */
 const styles: Record<Variant, { wrap: string; head: string; link: string; text: string; line: string }> = {
   studio: {
     wrap: "border-st-line bg-st-surface-2/60",
@@ -19,6 +19,13 @@ const styles: Record<Variant, { wrap: string; head: string; link: string; text: 
     link: "text-sr-ink-soft hover:text-sr-verm",
     text: "text-sr-ink-soft",
     line: "border-sr-line",
+  },
+  sloomo: {
+    wrap: "border-sl-line bg-sl-deep",
+    head: "text-sl-text",
+    link: "text-sl-soft hover:text-sl-moon",
+    text: "text-sl-soft",
+    line: "border-sl-line",
   },
   murmur: {
     wrap: "border-murmur-border bg-gradient-to-b from-transparent to-black/40",
@@ -38,6 +45,7 @@ export function SiteFooter({ variant = "studio" }: { variant?: Variant }) {
       links: [
         { label: "Murmur", href: MURMUR.path },
         { label: SERENADA.IS_RELEASED ? "Lala" : "Lala (coming soon)", href: SERENADA.path },
+        { label: SLOOMO.IS_RELEASED ? "Sloomo" : "Sloomo (coming soon)", href: SLOOMO.path },
         { label: "All apps", href: "/" },
       ],
     },
@@ -46,6 +54,7 @@ export function SiteFooter({ variant = "studio" }: { variant?: Variant }) {
       links: [
         { label: "Murmur privacy", href: MURMUR.privacyPath },
         { label: "Lala privacy", href: SERENADA.privacyPath },
+        { label: "Sloomo privacy", href: SLOOMO.privacyPath },
         { label: "Murmur terms", href: "/terms/" },
         { label: "Impressum", href: "/impressum/" },
       ],
@@ -68,8 +77,8 @@ export function SiteFooter({ variant = "studio" }: { variant?: Variant }) {
             {STUDIO_NAME.toUpperCase()}
           </Link>
           <p className={clsx("mt-3 max-w-xs text-sm leading-relaxed", s.text)}>
-            Music apps that run on your iPhone, made by one developer in Germany. No cloud, no
-            subscriptions.
+            Calm, private apps that run on your iPhone, made by one developer in Germany. No cloud, no
+            account.
           </p>
         </div>
         {columns.map((col) => (

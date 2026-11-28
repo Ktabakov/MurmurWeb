@@ -55,6 +55,20 @@
   --color-sr-teal: var(--sr-teal);
   --color-sr-rose: var(--sr-rose);
 
+  /* Sloomo: the app's night palette (app/Sloomo/Design/Theme.swift), dark only */
+  --color-sl-night: #15182f;
+  --color-sl-deep: #0e1024;
+  --color-sl-card: #1f2546;
+  --color-sl-raised: #283057;
+  --color-sl-sky: #2b5170;
+  --color-sl-moon: #f4d58d;
+  --color-sl-ink: #33260f;
+  --color-sl-text: #ffffff;
+  --color-sl-soft: rgba(255, 255, 255, 0.74);
+  --color-sl-line: rgba(255, 255, 255, 0.12);
+  /* SF Pro Rounded on Apple devices, close to the app's Nunito/Fredoka — no web font download */
+  --font-rounded: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
+
   /* New York on Apple devices (ui-serif), good serif fallbacks elsewhere — no web font download */
   --font-serif: ui-serif, "New York", "Iowan Old Style", "Apple Garamond", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -123,6 +137,12 @@ body {
 }
 
 /* Page background behind the themed pages (overscroll, short pages) */
+html:has(.theme-sloomo),
+html:has(.theme-sloomo) body {
+  background: #15182f;
+  color: #ffffff;
+}
+
 html:has(.theme-studio),
 html:has(.theme-studio) body {
   background: #f7f4ef;

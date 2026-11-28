@@ -33,6 +33,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${SITE_URL}/sloomo/`,
+      lastModified: new Date("2026-11-28"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/sloomo/privacy/`,
+      lastModified: new Date("2026-11-28"),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
       url: `${SITE_URL}/privacy/`,
       lastModified: new Date("2026-10-07"),
       changeFrequency: "yearly",
