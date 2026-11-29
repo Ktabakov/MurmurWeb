@@ -20,10 +20,9 @@ export const viewport: Viewport = {
  * Written from the app's code (2026-11-28): Model/Analytics.swift, Model/Purchases.swift, Model/DownloadSources.swift,
  * Listening/NightListener.swift, Listening/ClipStore.swift, Listening/MorningNote.swift, Model/BedtimeReminder.swift,
  * Model/TrialReminder.swift, Model/FeedbackAsk.swift, App/WidgetSync.swift.
- * Update it whenever the app starts sending or storing anything new. When the wake-up alarm (AlarmKit, PR #22) ships,
- * add it under "What stays on your iPhone" (alarms are scheduled on the device by iOS; nothing is sent).
+ * Update it whenever the app starts sending or storing anything new.
  */
-const LAST_UPDATED = "November 28, 2026";
+const LAST_UPDATED = "November 29, 2026";
 
 function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
@@ -150,6 +149,11 @@ export default function SloomoPrivacyPage() {
             free trial ends are local notifications scheduled on your iPhone. There is no push server.
           </p>
           <p>
+            <strong>Wake-up alarm.</strong> If you turn it on, the alarm is scheduled by iOS on your iPhone
+            (AlarmKit). iOS asks for your permission first. Its time and sound stay on the device; there is no
+            server.
+          </p>
+          <p>
             <strong>Widget and Lock Screen.</strong> The home-screen widget and the Lock Screen card are updated
             on the device; no server is involved.
           </p>
@@ -184,7 +188,8 @@ export default function SloomoPrivacyPage() {
               shown&rdquo; or &ldquo;listening turned on&rdquo;, with simple details such as counts and buckets. Two
               of them describe your night in rough terms: the morning answer you tap (Rested, Okay or Sleepy), and,
               if night listening is on, rough counts of what was heard (for example &ldquo;1–3 snores&rdquo;) and
-              roughly how long sound played.
+              roughly how long sound played. If you use the wake-up alarm, the alarm events carry the sound
+              you picked and the rough hour it is set for (for example &ldquo;7–8&rdquo;), never the exact time.
             </li>
           </ul>
           <p>
