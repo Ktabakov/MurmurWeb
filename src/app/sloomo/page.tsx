@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, SITE_URL, SLOOMO } from "@/lib/site";
 const PAGE_URL = `${SITE_URL}/sloomo/`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Sloomo: Sleep Sounds & Sloth for iPhone. Rain, white noise, bedtime stories" },
+  title: { absolute: "Sloomo: Sleep Sounds & Stories for iPhone. Rain, white noise and a sleepy sloth" },
   description:
     "Cozy sleep sounds with a sloth who sleeps along. Mix rain, ocean, fire and brown noise, listen to calm bedtime stories, and get a little morning card. Private by design. Free to start.",
   alternates: { canonical: PAGE_URL },

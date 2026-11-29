@@ -42,7 +42,7 @@ export const SERENADA = {
  */
 export const SLOOMO = {
   name: "Sloomo",
-  storeName: "Sloomo: Sleep Sounds & Sloth",
+  storeName: "Sloomo: Sleep Sounds & Stories",
   appId: "6839387911",
   IS_RELEASED: false,
   appStoreUrl: "https://apps.apple.com/app/id6839387911",
