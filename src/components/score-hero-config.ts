@@ -75,7 +75,7 @@ export const HERO_DEFAULT_TRACK: HeroTrackId = HERO_TRACKS[0].id;
 export const HERO_VIDEO = {
   mp4: "/media/hero/lake.mp4",
   webm: "/media/hero/lake.webm",
-  poster: "/media/hero/lake-poster.jpg",
+  poster: "/media/hero/lake-poster.webp",
   /**
    * Mirror the clip on wide screens. Off: as shot, the boat rows left to right from behind the headline
    * and stops at ~60% of the width, so it never passes under the Score panel docked bottom-right.

@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { PhoneShot } from "@/components/phone-shot";
 import { SiteFooter } from "@/components/site-footer";
+import { SloomoHeroPlayer } from "@/components/sloomo-hero-player";
 import { CONTACT_EMAIL, SITE_URL, SLOOMO } from "@/lib/site";
 
 const PAGE_URL = `${SITE_URL}/sloomo/`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Sloomo: Sleep Sounds & Sloth for iPhone. Rain, white noise, bedtime stories" },
+  title: { absolute: "Sloomo: Sleep Sounds & Stories for iPhone. Rain, white noise and a sleepy sloth" },
   description:
     "Cozy sleep sounds with a sloth who sleeps along. Mix rain, ocean, fire and brown noise, listen to calm bedtime stories, and get a little morning card. Private by design. Free to start.",
   alternates: { canonical: PAGE_URL },
@@ -249,11 +250,10 @@ export default function SloomoPage() {
               )}
             </div>
             <div className="mx-auto w-full max-w-[300px] lg:max-w-[340px]">
-              <PhoneShot
+              <SloomoHeroPlayer
                 src="/sloomo/screens/home.webp"
                 alt="Sloomo home screen: Pip asleep on a pillow under a rainy window, tonight's mix of rain and fireplace, a play button and a sleep timer"
                 frameClassName="border-[#0b0d1d] bg-[#0b0d1d] shadow-[0_30px_80px_-20px_rgba(244,213,141,0.35)]"
-                priority
               />
             </div>
           </div>
