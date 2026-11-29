@@ -5,7 +5,7 @@ import { PhoneShot } from "@/components/phone-shot";
 import { ReviewList } from "@/components/review-list";
 import { SiteFooter } from "@/components/site-footer";
 import { reviews } from "@/lib/reviews";
-import { CONTACT_EMAIL, MURMUR, SERENADA, SITE_URL, STUDIO_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, MURMUR, SERENADA, SITE_URL, SLOOMO, STUDIO_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Murmur Apps — Music apps that run on your iPhone" },
@@ -72,7 +72,7 @@ export default function StudioHome() {
             <a href="#apps" className="hidden transition-colors hover:text-st-accent sm:inline">
               Apps
             </a>
-            <a href="#reviews" className="transition-colors hover:text-st-accent">
+            <a href="#reviews" className="hidden transition-colors hover:text-st-accent sm:inline">
               Reviews
             </a>
             <Link href={MURMUR.path} className="transition-colors hover:text-st-accent">
@@ -80,6 +80,9 @@ export default function StudioHome() {
             </Link>
             <Link href={SERENADA.path} className="transition-colors hover:text-st-accent">
               Lala
+            </Link>
+            <Link href={SLOOMO.path} className="transition-colors hover:text-st-accent">
+              Sloomo
             </Link>
           </nav>
         </div>
@@ -96,8 +99,8 @@ export default function StudioHome() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-st-ink-2 sm:text-xl">
             {STUDIO_NAME} is one developer making apps that compose music on the phone itself.
-            Instrumentals for your videos with Murmur, and soon songs with real vocals about anything
-            you type with Lala.
+            Instrumentals for your videos with Murmur, songs with real vocals about anything you type
+            with Lala, and soon Sloomo: cozy sleep sounds with a sloth who sleeps along.
           </p>
         </section>
 
@@ -106,6 +109,7 @@ export default function StudioHome() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             <MurmurCard />
             <SerenadaCard />
+            <SloomoCard />
           </div>
         </section>
 
@@ -304,6 +308,87 @@ function SerenadaCard() {
         </Link>
       </div>
       <p className="relative mt-4 text-xs text-sr-ink-soft">For iPhone 15 Pro and newer</p>
+    </article>
+  );
+}
+
+/** Spans both columns on wide screens. No `theme-sloomo` class here: that class turns the whole page background dark. */
+function SloomoCard() {
+  return (
+    <article className="relative overflow-hidden rounded-[2rem] bg-sl-night p-6 font-rounded text-sl-text ring-1 ring-black/5 sm:p-8 lg:col-span-2">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(43,81,112,0.75),transparent_55%),radial-gradient(circle_at_90%_100%,rgba(244,213,141,0.12),transparent_45%)]" />
+      <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12">
+        <div className="flex flex-col">
+          <div className="flex items-start gap-4">
+            <img src="/sloomo/icon.webp" alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-[28%]" />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-3xl font-extrabold tracking-tight">Sloomo</h2>
+                <span className="rounded-full bg-sl-moon px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-sl-ink">
+                  {SLOOMO.IS_RELEASED ? "New" : "Coming soon"}
+                </span>
+              </div>
+              <p className="mt-1 text-sm font-semibold text-sl-soft">Sleep Sounds &amp; Stories</p>
+            </div>
+          </div>
+          <p className="mt-5 text-xl font-bold leading-snug sm:text-[1.4rem]">
+            Pip the sloth goes to bed with you. Mix rain, ocean or a crackling fire, put on a calm bedtime
+            story, and drift off.
+          </p>
+          <ul className="mt-4 space-y-1.5 text-[15px] text-sl-soft">
+            <li>Sound mixer with a gentle sleep timer</li>
+            <li>Bedtime stories read by two calm voices</li>
+            <li>Free to start, no ads, no account</li>
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            {SLOOMO.IS_RELEASED ? (
+              <a
+                href={SLOOMO.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-sl-moon px-6 py-3.5 text-center text-sm font-extrabold text-sl-ink transition-opacity hover:opacity-90"
+              >
+                Download on the App Store
+              </a>
+            ) : (
+              <a
+                href={SLOOMO.waitlistMailto}
+                className="rounded-full bg-sl-moon px-6 py-3.5 text-center text-sm font-extrabold text-sl-ink transition-opacity hover:opacity-90"
+              >
+                Try it early on TestFlight
+              </a>
+            )}
+            <Link
+              href={SLOOMO.path}
+              className="rounded-full border-2 border-sl-line px-6 py-3 text-center text-sm font-bold transition-colors hover:bg-white/5"
+            >
+              Explore Sloomo →
+            </Link>
+          </div>
+          <p className="mt-4 text-xs text-sl-soft">
+            {SLOOMO.IS_RELEASED ? "On the App Store" : "Coming to the App Store in December"} · iPhone, iOS 26 or later
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+          <PhoneShot
+            src="/sloomo/screens/home.webp"
+            alt="Sloomo home screen: Pip asleep on a pillow under a rainy window, tonight's mix of rain and fireplace, and a play button"
+            frameClassName="border-[#0b0d1d] bg-[#0b0d1d]"
+          />
+          <PhoneShot
+            src="/sloomo/screens/mixer.webp"
+            alt="Sloomo mixer: rain, fireplace and brown noise with their own volumes"
+            frameClassName="border-[#0b0d1d] bg-[#0b0d1d]"
+            className="translate-y-4"
+          />
+          <PhoneShot
+            src="/sloomo/screens/stories.webp"
+            alt="Sloomo bedtime stories: A Visit from St. Nicholas and Down the Rabbit-Hole marked Free"
+            frameClassName="border-[#0b0d1d] bg-[#0b0d1d]"
+          />
+        </div>
+      </div>
     </article>
   );
 }

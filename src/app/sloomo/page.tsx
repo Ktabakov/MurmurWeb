@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { PhoneShot } from "@/components/phone-shot";
 import { SiteFooter } from "@/components/site-footer";
+import { SloomoHeroPlayer } from "@/components/sloomo-hero-player";
 import { CONTACT_EMAIL, SITE_URL, SLOOMO } from "@/lib/site";
 
 const PAGE_URL = `${SITE_URL}/sloomo/`;
@@ -249,11 +250,10 @@ export default function SloomoPage() {
               )}
             </div>
             <div className="mx-auto w-full max-w-[300px] lg:max-w-[340px]">
-              <PhoneShot
+              <SloomoHeroPlayer
                 src="/sloomo/screens/home.webp"
                 alt="Sloomo home screen: Pip asleep on a pillow under a rainy window, tonight's mix of rain and fireplace, a play button and a sleep timer"
                 frameClassName="border-[#0b0d1d] bg-[#0b0d1d] shadow-[0_30px_80px_-20px_rgba(244,213,141,0.35)]"
-                priority
               />
             </div>
           </div>
