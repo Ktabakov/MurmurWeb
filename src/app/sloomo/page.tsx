@@ -122,7 +122,7 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Are the story voices real people?",
     a: (
       <>
-        No. Grandpa and Melisa are AI voices, and the app says so. The stories are classics in the public
+        No. Grandpa and Melisa are AI voices. The stories are classics in the public
         domain, shortened and adapted for bedtime.
       </>
     ),
@@ -131,7 +131,8 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "How much is Pro, and how do I cancel?",
     a: (
       <>
-        {SLOOMO.priceYear} a year with a 7-day free trial, or {SLOOMO.priceMonth} a month (or the local
+        {SLOOMO.priceYear} a year with a 7-day free trial, or {SLOOMO.priceMonth}{" "}
+        a month (or the local
         price in your country). Sloomo reminds you before the trial ends if notifications are on. Cancel any
         time in your iPhone&rsquo;s Settings → your name → Subscriptions, or from Sloomo&rsquo;s Settings.
       </>
@@ -254,9 +255,6 @@ export default function SloomoPage() {
             <div className="mt-8">
               <PrimaryCta tone="hero" />
             </div>
-            <p className="mt-4 max-w-[38ch] text-base font-semibold leading-relaxed">
-              Free to start. iPhone, iOS 26 or later.
-            </p>
           </NightHero>
 
           {/* SOUNDS: the band takes the colour of the mix */}
@@ -280,14 +278,14 @@ export default function SloomoPage() {
                 <h2 id="stories-title" className={h2}>Bedtime stories, read aloud</h2>
                 <p className={lede}>
                   Classic tales cut for bedtime and read slowly, with your sounds playing underneath. Choose Grandpa or
-                  Melisa (both AI voices, and the app says so).
+                  Melisa.
                 </p>
                 <figure className="mt-10">
                   <blockquote className="font-display max-w-[24ch] text-[1.7rem] font-medium leading-snug text-sl-moon sm:text-[2.1rem] sm:leading-snug">
                     &rsquo;Twas the night before Christmas, when all through the house not a creature was stirring, not
                     even a mouse;
                   </blockquote>
-                  <figcaption className="mt-4 text-base text-sl-cream/90">A Visit from St. Nicholas, free in the app</figcaption>
+                  <figcaption className="mt-4 text-base text-sl-cream/90">A Visit from St. Nicholas, free in the app. Read by an AI voice.</figcaption>
                   <div className="mt-5">
                     <StorySample />
                   </div>
