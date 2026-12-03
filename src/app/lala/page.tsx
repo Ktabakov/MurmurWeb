@@ -474,7 +474,9 @@ export default function SerenadaPage() {
             </div>
 
             <div className="mt-14 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-serif text-2xl font-bold">Want it before everyone else?</p>
+              <p className="font-serif text-2xl font-bold">
+                {SERENADA.IS_RELEASED ? "Make 3 songs a day for free." : "Want it before everyone else?"}
+              </p>
               <PrimaryCta />
             </div>
           </div>

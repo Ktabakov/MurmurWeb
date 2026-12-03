@@ -71,32 +71,31 @@ export function SiteFooter({ variant = "studio" }: { variant?: Variant }) {
 
   return (
     <footer className={clsx("w-full border-t", s.wrap)}>
-      <div className="page-shell grid grid-cols-1 gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr_1fr] sm:gap-8">
-        <div>
-          <Link href="/" className={clsx("text-sm font-black tracking-[0.3em]", s.head)}>
-            {STUDIO_NAME.toUpperCase()}
+      <div className="page-shell grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:grid-cols-[1.6fr_1fr_1fr_1fr] sm:gap-8">
+        <div className="col-span-2 sm:col-span-1">
+          <Link href="/" className={clsx("text-xl font-semibold tracking-[-0.02em]", s.head)}>
+            {STUDIO_NAME}
           </Link>
-          <p className={clsx("mt-3 max-w-xs text-sm leading-relaxed", s.text)}>
-            Calm, private apps that run on your iPhone, made by one developer in Germany. No cloud, no
-            account.
+          <p className={clsx("mt-3 max-w-xs text-sm leading-relaxed [text-wrap:pretty]", s.text)}>
+            iPhone apps that do their work on the phone itself. You never need an account.
           </p>
         </div>
         {columns.map((col) => (
-          <nav key={col.title} aria-label={col.title}>
-            <p className={clsx("text-xs font-bold uppercase tracking-[0.18em]", s.head)}>{col.title}</p>
-            <ul className="mt-3 space-y-2">
+          <nav key={col.title} aria-label={col.title} className={clsx(col.title === "Contact" && "col-span-2 sm:col-span-1")}>
+            <p className={clsx("text-base font-semibold", s.head)}>{col.title}</p>
+            <ul className="mt-2">
               {col.links.map((l) => (
                 <li key={l.label}>
                   {l.external ? (
                     <a
                       href={l.href}
-                      className={clsx("text-sm transition-colors", s.link)}
+                      className={clsx("inline-block py-1 text-sm transition-colors", s.link)}
                       {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {l.label}
                     </a>
                   ) : (
-                    <Link href={l.href} className={clsx("text-sm transition-colors", s.link)}>
+                    <Link href={l.href} className={clsx("inline-block py-1 text-sm transition-colors", s.link)}>
                       {l.label}
                     </Link>
                   )}
@@ -107,7 +106,7 @@ export function SiteFooter({ variant = "studio" }: { variant?: Variant }) {
         ))}
       </div>
       <div className={clsx("border-t", s.line)}>
-        <p className={clsx("page-shell py-5 text-xs", s.text)}>
+        <p className={clsx("page-shell py-5 text-xs [text-wrap:pretty]", s.text)}>
           © 2026 {STUDIO_NAME}. App Store is a service mark of Apple Inc.
         </p>
       </div>

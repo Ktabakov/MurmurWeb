@@ -37,7 +37,7 @@ export const SERENADA = {
 
 /**
  * Sloomo release switch. RELEASE DAY: set `IS_RELEASED` to true once 1.0 is live on the App Store —
- * the "Coming soon" lines and the TestFlight email turn into App Store buttons.
+ * every "Coming soon" label turns into an App Store button.
  * Prices are the German base prices; the App Store shows each visitor their local price.
  */
 export const SLOOMO = {
@@ -50,6 +50,4 @@ export const SLOOMO = {
   privacyPath: "/sloomo/privacy/",
   priceYear: "€24.99",
   priceMonth: "€3.99",
-  waitlistMailto:
-    "mailto:murmurapps@gmail.com?subject=Sloomo%20TestFlight&body=Hi%2C%20I%27d%20like%20to%20try%20Sloomo%20on%20TestFlight.%20My%20iPhone%20model%3A%20",
 };

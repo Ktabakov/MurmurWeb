@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { PhoneShot } from "@/components/phone-shot";
+import { Fredoka, Nunito } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
-import { SloomoHeroPlayer } from "@/components/sloomo-hero-player";
-import { CONTACT_EMAIL, SITE_URL, SLOOMO } from "@/lib/site";
+import { Band, Cloud, Hill, Star, Tree } from "@/components/sloomo/moonlit";
+import { NightAudioProvider } from "@/components/sloomo/night-audio";
+import { NightHero, SoundsBand, StorySample } from "@/components/sloomo/night-parts";
+import { Phone } from "@/components/sloomo/phone";
+import { Pip } from "@/components/sloomo/pip";
+import { ForestScene, SkyScene, StoryScene, VillageScene } from "@/components/sloomo/scenes";
+import { SITE_URL, SLOOMO } from "@/lib/site";
+import { LINK_PREVIEW } from "@/lib/sloomo-art";
 
 const PAGE_URL = `${SITE_URL}/sloomo/`;
 
@@ -15,53 +21,43 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Sloomo",
-    title: "Sloomo — Pip the sloth goes to bed with you",
+    title: "Sloomo: sleep like a sloth",
     description:
-      "Rain, ocean, fire and brown noise in a pretty mixer, calm bedtime stories, and a sloth who sleeps along. Nothing you do at night leaves your iPhone.",
+      "Cozy sounds, bedtime stories and Pip, who falls asleep with you. Nothing leaves your phone.",
     url: PAGE_URL,
-    images: [{ url: `${SITE_URL}/sloomo/icon-512.png`, width: 512, height: 512, alt: "Sloomo app icon" }],
+    images: [{ url: `${SITE_URL}${LINK_PREVIEW}`, width: 1200, height: 630, alt: "Pip the sloth asleep on a cloud in front of the moon: Sleep like a sloth" }],
   },
-  twitter: { card: "summary", images: [`${SITE_URL}/sloomo/icon-512.png`] },
+  twitter: { card: "summary_large_image", images: [`${SITE_URL}${LINK_PREVIEW}`] },
   icons: { apple: "/sloomo/apple-icon.png" },
   // Smart App Banner only once the app is live.
   ...(SLOOMO.IS_RELEASED ? { itunes: { appId: SLOOMO.appId } } : {}),
 };
 
 export const viewport: Viewport = {
-  themeColor: "#15182f",
+  themeColor: "#f2a27e",
   colorScheme: "dark",
 };
 
-/** Screens: muted Simulator captures (iPhone 17, English, 2026-11-28), 603×1311 webp. Re-take after big UI changes. */
-const features = [
-  {
-    kicker: "Sounds",
-    title: "Mix your own night",
-    text: "Rain, ocean, a crackling fire, forest, wind and brown noise. Layer them in the mixer, set each volume, and let the sleep timer fade everything out softly.",
-    shot: "/sloomo/screens/mixer.webp",
-    alt: "Sloomo mixer: tonight's mix of rain at 70%, fireplace at 45% and brown noise at 30%, with Save as my mix and ready-made mixes",
-  },
-  {
-    kicker: "Stories",
-    title: "Bedtime stories, read slowly",
-    text: "Classic tales read by two calm voices, Grandpa and Melisa, with your sounds playing underneath. “A Visit from St. Nicholas” and Alice’s “Down the Rabbit-Hole” are free.",
-    shot: "/sloomo/screens/stories.webp",
-    alt: "Sloomo bedtime stories: Christmas and fairy-tale sections with A Visit from St. Nicholas and Down the Rabbit-Hole marked Free",
-  },
-  {
-    kicker: "Pip",
-    title: "A sloth who sleeps along",
-    text: "Pip yawns at bedtime, sleeps while you sleep and waves in the morning. Pick a cap and pyjamas, and fill Pip’s corner with little things you find along the way.",
-    shot: "/sloomo/screens/sloth.webp",
-    alt: "Sloomo sloth tab: Pip asleep in a cosy corner with a moon window, cap colours and pyjamas to choose",
-  },
-  {
-    kicker: "Mornings",
-    title: "A little card about your night",
-    text: "In the morning Pip waves and shows what you fell asleep to. Tap how you feel, share the card if you like. A short night is never a bad grade.",
-    shot: "/sloomo/screens/morning.webp",
-    alt: "Sloomo morning card 'My rainy Friday': Pip waving above a blanket striped in the night's sounds, with Rested, Okay and Sleepy buttons",
-  },
+/** The app's own type: Fredoka for headings, Nunito for text (app/Sloomo/Resources/Fonts). */
+const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-sl-display", display: "swap" });
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-sl-body", display: "swap" });
+
+/** The app's story list (app/Sloomo/Resources/Stories/stories.json), minutes in Grandpa's voice. */
+const stories = [
+  { title: "A Visit from St. Nicholas", author: "Clement Clarke Moore", min: 3, free: true },
+  { title: "Down the Rabbit-Hole", author: "Lewis Carroll", min: 10, free: true },
+  { title: "Two Warm Christmases", author: "Charles Dickens", min: 12, free: false },
+  { title: "Briar Rose", author: "The Brothers Grimm", min: 9, free: false },
+  { title: "The Road of Yellow Brick", author: "L. Frank Baum", min: 11, free: false },
+  { title: "The Garden of the Future", author: "H. G. Wells", min: 10, free: false },
+  { title: "The Raven & Annabel Lee", author: "Edgar Allan Poe", min: 10, free: false },
+];
+
+/** Pip through one night (the same Lottie moods the app plays at those moments). */
+const night = [
+  { mood: "sleepy" as const, time: "22:30", text: "A big yawn when it’s bedtime." },
+  { mood: "sleeping" as const, time: "All night", text: "Asleep on the pillow while your sounds play." },
+  { mood: "waving" as const, time: "07:00", text: "A little wave when you wake up." },
 ];
 
 const faq: { q: string; a: React.ReactNode }[] = [
@@ -79,10 +75,10 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Does it record me at night?",
     a: (
       <>
-        Only if you turn on night listening, and it is off until you do. Then Pip listens for snores and
-        sleep-talk with Apple&rsquo;s sound recognition, on your iPhone. Short clips are kept on the phone,
-        left out of backups, and deleted after 7 days, or whenever you tap &ldquo;Delete all clips&rdquo;.
-        Nothing is uploaded. Details in the{" "}
+        Only if you turn on snore check, and it is off until you do. Then Sloomo uses the microphone to notice
+        snores and sleep-talk with Apple&rsquo;s sound recognition, on your iPhone. The clips stay on the phone,
+        are left out of backups, and are deleted after 7 days, or whenever you tap &ldquo;Delete all
+        clips&rdquo;. Nothing leaves your phone. Details in the{" "}
         <Link href={SLOOMO.privacyPath} className="font-semibold text-sl-moon underline-offset-2 hover:underline">
           privacy policy
         </Link>
@@ -95,7 +91,7 @@ const faq: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         No. Sloomo has no sensors and doesn&rsquo;t pretend to. It knows what you played and, if you turn
-        listening on, when it heard a snore. There are no sleep scores and no grades. Sloomo is for
+        snore check on, when it heard a snore. There are no sleep scores and no grades. Sloomo is for
         relaxing; it is not a medical device.
       </>
     ),
@@ -147,11 +143,7 @@ const faq: { q: string; a: React.ReactNode }[] = [
       <>It&rsquo;s on the App Store now.</>
     ) : (
       <>
-        Sloomo comes to the App Store in December 2026. Want to try it early on TestFlight? Email{" "}
-        <a href={SLOOMO.waitlistMailto} className="font-semibold text-sl-moon underline-offset-2 hover:underline">
-          {CONTACT_EMAIL}
-        </a>{" "}
-        with your iPhone model.
+        Soon. Sloomo is coming to the App Store for iPhones with iOS 26 or later.
       </>
     ),
   },
@@ -170,204 +162,299 @@ const jsonLd = {
   publisher: { "@type": "Organization", name: "Murmur Apps", url: `${SITE_URL}/` },
 };
 
-function PrimaryCta({ className = "" }: { className?: string }) {
-  const base =
-    "inline-flex items-center justify-center rounded-full bg-sl-moon px-7 py-4 text-base font-extrabold text-sl-ink transition-opacity hover:opacity-90";
-  return SLOOMO.IS_RELEASED ? (
-    <a href={SLOOMO.appStoreUrl} target="_blank" rel="noopener noreferrer" className={`${base} ${className}`}>
-      Download on the App Store
-    </a>
-  ) : (
-    <a href={SLOOMO.waitlistMailto} className={`${base} ${className}`}>
-      Try it early on TestFlight
-    </a>
+/** The four lines from the last App Store screenshot. */
+const promises: { text: string; icon: React.ReactNode }[] = [
+  {
+    text: "No account, no ads",
+    icon: <><circle cx="12" cy="8" r="3.6" /><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6M3.5 3.5l17 17" /></>,
+  },
+  {
+    text: "Works offline",
+    icon: <><path d="M4 12.5v5.8A1.7 1.7 0 0 0 5.7 20h12.6a1.7 1.7 0 0 0 1.7-1.7v-5.8" /><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5" /></>,
+  },
+  {
+    text: "A free sound every week",
+    icon: <><rect x="3.5" y="9" width="17" height="11.5" rx="2" /><path d="M2.8 9h18.4M12 9v11.5M12 9c-1.6-4.6-6.2-5-6.2-2.2C5.8 8.6 9 9 12 9Zm0 0c1.6-4.6 6.2-5 6.2-2.2C18.2 8.6 15 9 12 9Z" /></>,
+  },
+  {
+    text: "Private by design",
+    icon: <><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5.2-7.5-9.8V5.8z" /><path d="M8.6 12.2l2.4 2.4 4.5-4.8" /></>,
+  },
+];
+
+function LineIcon({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {children}
+    </svg>
   );
 }
 
+function PrimaryCta({ tone = "moon" }: { tone?: "moon" | "plum" | "hero" }) {
+  const look = {
+    moon: "bg-sl-moon text-sl-ink transition-opacity hover:opacity-90",
+    plum: "bg-sl-plum text-sl-cream transition-opacity hover:opacity-90",
+    hero: "sl-hero-cta",
+  }[tone];
+  const base = `inline-flex items-center justify-center rounded-full px-7 py-4 text-base font-extrabold ${look}`;
+  return SLOOMO.IS_RELEASED ? (
+    <a href={SLOOMO.appStoreUrl} target="_blank" rel="noopener noreferrer" className={base}>
+      Download on the App Store
+    </a>
+  ) : (
+    <p className="font-display text-2xl font-bold leading-tight sm:text-3xl">Coming soon to the App Store</p>
+  );
+}
+
+const h2 = "font-display text-[2.6rem] font-bold leading-[1.05] tracking-[-0.01em] sm:text-6xl";
+const lede = "mt-5 max-w-[50ch] text-lg leading-relaxed text-sl-cream/90 sm:text-xl sm:leading-relaxed";
+
+/** What Pip sees on the first tap: just the rain, like the phone in the hero. */
+const tonight = { rain: 0.7, fireplace: 0, ocean: 0 };
+
 export default function SloomoPage() {
   return (
-    <div className="theme-sloomo flex min-h-screen flex-col bg-sl-night font-rounded text-sl-text">
+    <div className={`theme-sloomo ${fredoka.variable} ${nunito.variable} sl-type flex min-h-screen flex-col overflow-x-clip bg-sl-night text-sl-text`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="sticky top-0 z-40 border-b border-sl-line bg-sl-night/90 backdrop-blur-md">
-        <div className="page-shell flex items-center justify-between gap-4 py-3">
-          <Link href={SLOOMO.path} className="flex items-center gap-2.5">
-            <img src="/sloomo/icon.webp" alt="" width={36} height={36} className="h-9 w-9 rounded-[28%]" />
-            <span className="text-xl font-extrabold tracking-tight">Sloomo</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-sm font-bold text-sl-soft sm:gap-6" aria-label="Sloomo">
-            <Link href="/" className="hidden transition-colors hover:text-sl-moon md:inline">
-              ← All apps
-            </Link>
-            <a href="#features" className="hidden transition-colors hover:text-sl-moon sm:inline">
-              Features
-            </a>
-            <a href="#private" className="hidden transition-colors hover:text-sl-moon sm:inline">
-              Privacy
-            </a>
-            <a href="#faq" className="hidden transition-colors hover:text-sl-moon sm:inline">
-              FAQ
-            </a>
-            <a
-              href={SLOOMO.IS_RELEASED ? SLOOMO.appStoreUrl : SLOOMO.waitlistMailto}
-              className="rounded-full bg-sl-moon px-4 py-2 text-sm font-extrabold text-sl-ink transition-opacity hover:opacity-90"
-            >
-              {SLOOMO.IS_RELEASED ? "Get the app" : "TestFlight"}
-            </a>
-          </nav>
-        </div>
-      </header>
+      <NightAudioProvider startLevels={tonight}>
+        <main className="flex-1 [&_:is(h1,h2,h3)]:[text-wrap:balance] [&_:is(p,dd,li)]:[text-wrap:pretty]">
+          {/* DUSK: three real screens; play on the middle phone starts the rain and night falls */}
+          <NightHero
+            header={
+              <header className="page-shell flex items-center justify-between gap-4 py-4 sm:py-5">
+                <Link href={SLOOMO.path} className="flex items-center gap-2.5">
+                  <img src="/sloomo/icon.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-[28%]" />
+                  <span className="font-display text-2xl font-bold">Sloomo</span>
+                </Link>
+                <nav className="sl-hero-nav flex items-center gap-5 text-base font-bold sm:gap-7" aria-label="Sloomo">
+                  <a href="#features" className="hidden underline-offset-4 hover:underline sm:inline">Features</a>
+                  <a href="#private" className="hidden underline-offset-4 hover:underline sm:inline">Privacy</a>
+                  <a href="#faq" className="underline-offset-4 hover:underline">FAQ</a>
+                  <Link href="/" className="underline-offset-4 hover:underline">All apps</Link>
+                </nav>
+              </header>
+            }
+          >
+            <h1 className="font-display text-[3.9rem] font-bold leading-[0.98] tracking-[-0.015em] sm:text-[5.4rem] lg:text-[5.2rem] xl:text-[6rem]">
+              Sleep like a&nbsp;sloth
+            </h1>
+            <p className="mt-5 max-w-[30ch] text-xl font-semibold leading-snug sm:text-2xl sm:leading-snug">
+              Cozy sounds, bedtime stories and Pip, who falls asleep with you.
+            </p>
+            <div className="mt-8">
+              <PrimaryCta tone="hero" />
+            </div>
+            <p className="mt-4 max-w-[38ch] text-base font-semibold leading-relaxed">
+              Free to start. iPhone, iOS 26 or later.
+            </p>
+          </NightHero>
 
-      <main className="flex-1">
-        {/* HERO */}
-        <section className="bg-gradient-to-b from-sl-sky/50 to-sl-night">
-          <div className="page-shell grid grid-cols-1 items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-20">
-            <div>
-              <p className="inline-flex rounded-full bg-sl-moon/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-sl-moon">
-                Sleep sounds · bedtime stories · a sloth
-              </p>
-              <h1 className="mt-6 text-[2.8rem] font-extrabold leading-[1.04] tracking-tight sm:text-7xl">
-                Pip the sloth goes to bed with you.
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-sl-soft sm:text-xl">
-                Mix rain, ocean, a crackling fire or brown noise, put on a calm bedtime story, and let Pip doze
-                off while the sound slowly fades. Cozy, not clinical. Nothing you do at night leaves your iPhone.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <PrimaryCta />
-                <a
-                  href="#features"
-                  className="inline-flex items-center justify-center rounded-full border-2 border-sl-line px-7 py-3.5 text-base font-bold transition-colors hover:bg-white/5"
-                >
-                  See what&rsquo;s inside
-                </a>
+          {/* SOUNDS: the band takes the colour of the mix */}
+          <SoundsBand>
+            <h2 id="sounds-title" className={h2}>Mix your own night</h2>
+            <p className={lede}>
+              Rain, ocean, a crackling fire, forest, wind and brown noise. Set each one as loud as you like, and the
+              sleep timer fades them out softly.
+            </p>
+            <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-sl-cream/90">
+              Try it here with the app&rsquo;s own sounds. The loudest one picks Pip&rsquo;s room: the rainy
+              window, the fireplace, or a raft at sea.
+            </p>
+          </SoundsBand>
+
+          {/* STORIES */}
+          <Band color="#3d3a88" shape="b" labelledBy="stories-title" scene={<StoryScene />} className="pb-64 pt-16 sm:pb-72 sm:pt-24 lg:pb-[29vw]">
+            <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+              <Phone screen="stories" sizes="330px" className="order-last mx-auto w-full max-w-[290px] -rotate-3 sm:max-w-[330px] lg:order-first" />
+              <div>
+                <h2 id="stories-title" className={h2}>Bedtime stories, read aloud</h2>
+                <p className={lede}>
+                  Classic tales cut for bedtime and read slowly, with your sounds playing underneath. Choose Grandpa or
+                  Melisa (both AI voices, and the app says so).
+                </p>
+                <figure className="mt-10">
+                  <blockquote className="font-display max-w-[24ch] text-[1.7rem] font-medium leading-snug text-sl-moon sm:text-[2.1rem] sm:leading-snug">
+                    &rsquo;Twas the night before Christmas, when all through the house not a creature was stirring, not
+                    even a mouse;
+                  </blockquote>
+                  <figcaption className="mt-4 text-base text-sl-cream/90">A Visit from St. Nicholas, free in the app</figcaption>
+                  <div className="mt-5">
+                    <StorySample />
+                  </div>
+                </figure>
               </div>
-              <p className="mt-5 text-xs font-bold uppercase tracking-wider text-sl-soft">
-                {SLOOMO.IS_RELEASED ? "On the App Store" : "Coming to the App Store in December"} · iPhone, iOS 26 or later
-              </p>
-              {!SLOOMO.IS_RELEASED && (
-                <p className="mt-1.5 text-xs text-sl-soft">The TestFlight button opens an email. Tell us your iPhone model.</p>
-              )}
             </div>
-            <div className="mx-auto w-full max-w-[300px] lg:max-w-[340px]">
-              <SloomoHeroPlayer
-                src="/sloomo/screens/home.webp"
-                alt="Sloomo home screen: Pip asleep on a pillow under a rainy window, tonight's mix of rain and fireplace, a play button and a sleep timer"
-                frameClassName="border-[#0b0d1d] bg-[#0b0d1d] shadow-[0_30px_80px_-20px_rgba(244,213,141,0.35)]"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* FEATURES */}
-        <section id="features" className="page-shell scroll-mt-20 py-16 sm:py-24">
-          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">A small bedtime ritual</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sl-soft">
-            Sloomo isn&rsquo;t a dashboard. It&rsquo;s a few nice things to do before sleep, and a friend who
-            doesn&rsquo;t mind when you stay up late.
-          </p>
-          <ul className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-x-10 xl:grid-cols-4">
-            {features.map((f) => (
-              <li key={f.title} className="flex flex-col">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-sl-moon">{f.kicker}</p>
-                <h3 className="mt-2 text-2xl font-extrabold">{f.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-sl-soft sm:text-base">{f.text}</p>
-                <PhoneShot
-                  src={f.shot}
-                  alt={f.alt}
-                  className="mx-auto mt-8 w-full max-w-[260px]"
-                  frameClassName="border-[#0b0d1d] bg-[#0b0d1d]"
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* PRIVATE */}
-        <section id="private" className="scroll-mt-20 border-y border-sl-line bg-sl-deep">
-          <div className="page-shell grid grid-cols-1 gap-10 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-sl-moon">Private by design</p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Your nights stay on your phone.</h2>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-sl-soft">
-                Want to know if you snore or talk in your sleep? Turn on night listening and Pip tells you in the
-                morning. The listening happens on your iPhone, with Apple&rsquo;s built-in sound recognition.
-                No account, no cloud, no recordings sent anywhere.
-              </p>
-            </div>
-            <ul className="space-y-3 text-[15px] leading-relaxed text-sl-soft">
-              <li className="rounded-2xl border border-sl-line bg-sl-card p-4">
-                <span className="font-extrabold text-sl-text">Off until you turn it on.</span> Switch it off any time, or stop it for one night.
-              </li>
-              <li className="rounded-2xl border border-sl-line bg-sl-card p-4">
-                <span className="font-extrabold text-sl-text">Short clips only,</span> kept on the phone, left out of backups, gone after 7 days.
-              </li>
-              <li className="rounded-2xl border border-sl-line bg-sl-card p-4">
-                <span className="font-extrabold text-sl-text">No account, no ads.</span> Anonymous usage statistics can be switched off in Settings.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        {/* PRICE */}
-        <section className="page-shell py-16 sm:py-24">
-          <div className="grid grid-cols-1 gap-8 rounded-[28px] border border-sl-line bg-sl-card p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-sl-moon">Honest pricing</p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Free stays free.</h2>
-              <p className="mt-4 max-w-lg text-lg leading-relaxed text-sl-soft">
-                The free version is a whole sleep app, not a demo. Pro is there if you&rsquo;d like more, with a
-                reminder before the trial ends and no tricks when you cancel.
-              </p>
-            </div>
-            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-sl-line bg-sl-night p-5">
-                <dt className="text-[11px] font-extrabold uppercase tracking-wider text-sl-soft">Free forever</dt>
-                <dd className="mt-2 text-2xl font-extrabold">€0</dd>
-                <dd className="mt-2 text-sm leading-relaxed text-sl-soft">
-                  6 sounds, 2 long lullabies, 2 bedtime stories, 3 mixes, your routine and your sloth.
-                </dd>
-              </div>
-              <div className="rounded-2xl border-2 border-sl-moon bg-sl-night p-5">
-                <dt className="text-[11px] font-extrabold uppercase tracking-wider text-sl-moon">Sloomo Pro</dt>
-                <dd className="mt-2 text-2xl font-extrabold">{SLOOMO.priceYear} / year</dd>
-                <dd className="mt-2 text-sm leading-relaxed text-sl-soft">
-                  7 days free, or {SLOOMO.priceMonth} a month. Every sound and story, the music library, a new dream
-                  world every few weeks.
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="scroll-mt-20 border-t border-sl-line bg-sl-deep">
-          <div className="page-shell max-w-4xl py-16 sm:py-24">
-            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Questions</h2>
-            <div className="mt-10 divide-y divide-sl-line border-y border-sl-line">
-              {faq.map((item, i) => (
-                <details key={item.q} className="group py-5" open={i === 0}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-extrabold [&::-webkit-details-marker]:hidden">
-                    {item.q}
-                    <span
-                      aria-hidden="true"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-sl-line text-lg leading-none transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-3 max-w-3xl text-base leading-relaxed text-sl-soft">{item.a}</div>
-                </details>
+            <ul className="mt-16 grid grid-cols-1 gap-x-8 sm:mt-24 sm:grid-cols-2 lg:grid-cols-4">
+              {stories.map((st) => (
+                <li key={st.title} className="flex items-baseline justify-between gap-4 border-t border-sl-cream/25 py-4">
+                  <span>
+                    <span className="font-bold">{st.title}</span>
+                    <span className="block text-sm text-sl-cream/85">{st.author}, {st.min} min</span>
+                  </span>
+                  <span className={`shrink-0 text-sm font-bold ${st.free ? "text-sl-moon" : "text-sl-cream/85"}`}>
+                    {st.free ? "Free" : "Pro"}
+                  </span>
+                </li>
               ))}
+            </ul>
+          </Band>
+
+          {/* PIP: the room, the wardrobe, and one night */}
+          <Band color="#1f5a43" shape="c" labelledBy="pip-title" scene={<ForestScene />} className="pb-64 pt-16 sm:pb-72 sm:pt-24 lg:pb-[27vw]">
+            <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-16">
+              <div>
+                <h2 id="pip-title" className={h2}>A sloth who sleeps along</h2>
+                <p className={lede}>
+                  Pip goes to bed when you do. Pick a cap and pyjamas, and fill the corner with little things you find
+                  along the way.
+                </p>
+                <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-sl-cream/90">
+                  Set a bedtime, a gentle reminder and a wake-up alarm. Miss a night and Pip just sleeps in.
+                </p>
+              </div>
+              <div className="relative mx-auto w-full max-w-[540px]">
+                <Phone screen="pip" sizes="(min-width: 640px) 310px, 54vw" className="w-[57%] -rotate-3" />
+                <Phone screen="wardrobe" sizes="(min-width: 640px) 280px, 49vw" className="absolute right-0 top-[12%] w-[51%] rotate-[5deg]" />
+              </div>
+            </div>
+            <ol className="mt-20 grid grid-cols-1 gap-10 sm:mt-28 sm:grid-cols-3 sm:gap-6">
+              {night.map((n) => (
+                <li key={n.time} className="flex items-center gap-5 sm:flex-col sm:gap-0 sm:text-center">
+                  <Pip mood={n.mood} className="aspect-square w-32 shrink-0 sm:w-full sm:max-w-[220px]" />
+                  <div>
+                    <p className="font-display text-2xl font-semibold text-sl-moon sm:mt-2">{n.time}</p>
+                    <p className="mt-1 max-w-[24ch] text-lg text-sl-cream/90">{n.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Band>
+
+          {/* MORNING: snore check, and what stays on the phone */}
+          <Band
+            color="#262b6c"
+            shape="a"
+            id="private"
+            labelledBy="private-title"
+            scene={<VillageScene />}
+            className="grid grid-cols-1 items-center gap-14 pb-64 pt-16 sm:pb-72 sm:pt-24 lg:pb-[25vw] lg:grid-cols-[1.1fr_0.9fr] lg:gap-20"
+          >
+            <div>
+              <h2 id="private-title" className={h2}>Did you snore last night?</h2>
+              <p className={lede}>
+                Turn on snore check and the morning card tells you, with clips you can play back. It runs on your iPhone
+                with Apple&rsquo;s built-in sound recognition.
+              </p>
+              <p className="mt-7 inline-flex items-center gap-3 rounded-full bg-sl-cream py-3 pl-4 pr-6 text-lg font-extrabold text-sl-plum">
+                <LineIcon className="h-6 w-6 shrink-0">
+                  <rect x="4.5" y="10.5" width="15" height="10" rx="3" />
+                  <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+                </LineIcon>
+                Nothing leaves your phone
+              </p>
+              <ul className="mt-8 max-w-[54ch] space-y-3 text-lg leading-relaxed text-sl-cream/90">
+                <li><strong className="font-bold text-sl-cream">Off until you turn it on.</strong> Switch it off any time, or just for tonight.</li>
+                <li><strong className="font-bold text-sl-cream">Clips stay on the phone,</strong> are left out of backups and are gone after 7 days.</li>
+                <li><strong className="font-bold text-sl-cream">A short night is never a bad grade.</strong> The card shows what you fell asleep to and asks how you feel.</li>
+              </ul>
+            </div>
+            <Phone screen="morning" sizes="330px" className="mx-auto w-full max-w-[290px] rotate-3 sm:max-w-[330px]" />
+          </Band>
+
+          {/* PRICE + FAQ */}
+          <Band color="#1d2145" shape="b" labelledBy="price-title" scene={<SkyScene />} className="pb-40 pt-16 sm:pb-56 sm:pt-24">
+            <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[0.8fr_1.2fr]">
+              <div>
+                <h2 id="price-title" className={h2}>Free stays free</h2>
+                <p className={lede}>
+                  Use the free version every night, for as long as you like. Pro is there if you&rsquo;d like more, with
+                  a reminder before the trial ends.
+                </p>
+              </div>
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-[28px] bg-sl-cream p-6 text-sl-plum sm:p-7">
+                  <dt className="font-display text-xl font-semibold">Free forever</dt>
+                  <dd className="font-display mt-1 text-4xl font-bold">€0</dd>
+                  <dd className="mt-4 text-lg leading-relaxed">
+                    6 sounds, 2 long lullabies, 2 bedtime stories, 3 mixes, your routine and your sloth.
+                  </dd>
+                </div>
+                <div className="rounded-[28px] bg-sl-moon p-6 text-sl-ink sm:p-7">
+                  <dt className="font-display text-xl font-semibold">Sloomo Pro</dt>
+                  <dd className="font-display mt-1 text-4xl font-bold">
+                    {SLOOMO.priceYear} <span className="text-xl font-semibold">a year</span>
+                  </dd>
+                  <dd className="mt-4 text-lg leading-relaxed">
+                    7 days free, or {SLOOMO.priceMonth} a month. Every sound and story, the music library, and a new dream
+                    world every few weeks.
+                  </dd>
+                </div>
+              </dl>
             </div>
 
-            <div className="mt-14 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-2xl font-extrabold">Goodnight from Pip.</p>
-              <PrimaryCta />
+            <div id="faq" className="mt-24 scroll-mt-8 grid grid-cols-1 gap-x-16 gap-y-8 sm:mt-32 lg:grid-cols-[0.8fr_1.2fr]">
+              <h2 className={h2}>Questions</h2>
+              <div className="divide-y divide-sl-cream/20 border-y border-sl-cream/20">
+                {faq.map((item, i) => (
+                  <details key={item.q} className="group py-5" open={i === 0}>
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold [&::-webkit-details-marker]:hidden">
+                      {item.q}
+                      <LineIcon className="h-6 w-6 shrink-0 text-sl-moon transition-transform group-open:rotate-45 motion-reduce:transition-none">
+                        <path d="M12 4v16M4 12h16" />
+                      </LineIcon>
+                    </summary>
+                    <div className="mt-3 max-w-[65ch] text-lg leading-relaxed text-sl-cream/90">{item.a}</div>
+                  </details>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-      </main>
+          </Band>
+
+          {/* DAWN: Pip waves from the hill */}
+          <section className="sl-dawn relative overflow-hidden" aria-labelledby="dawn-title">
+            <Cloud className="left-[6%] top-[9rem] w-28 sm:w-44" />
+            <Cloud className="right-[8%] top-[15rem] w-24 sm:w-36" />
+            <Star className="left-[42%] top-[5rem] w-6 rotate-12 sm:w-8" />
+            <Star className="right-[30%] top-[10rem] w-5 -rotate-12 sm:w-7" />
+            <div className="page-shell relative grid grid-cols-1 items-end gap-x-16 pt-[23rem] sm:pt-[25rem] lg:grid-cols-[1.05fr_0.95fr]">
+              <div className="text-sl-plum lg:pb-48">
+                <h2 id="dawn-title" className="font-display text-[3.2rem] font-bold leading-none tracking-[-0.015em] sm:text-[5rem]">
+                  Just sleep. Nothing&nbsp;else.
+                </h2>
+                <ul className="mt-9 grid max-w-[620px] grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+                  {promises.map((p) => (
+                    <li key={p.text} className="flex items-center gap-3.5 text-lg font-extrabold sm:text-xl">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sl-cream">
+                        <LineIcon className="h-6 w-6">{p.icon}</LineIcon>
+                      </span>
+                      {p.text}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-10">
+                  <PrimaryCta tone="plum" />
+                </div>
+              </div>
+              <div className="relative z-10 mx-auto w-full max-w-[460px] pb-8 sm:pb-12">
+                <Pip mood="waving" label="Pip waving good morning" className="aspect-square w-full" />
+              </div>
+            </div>
+            <Tree className="bottom-[6.5rem] left-[46%] hidden w-20 lg:block" />
+            <Hill shape="c" fill="#55509f" className="bottom-0 h-28 sm:h-44" />
+            <Hill shape="a" fill="#0e1024" className="-bottom-px h-10 sm:h-16" />
+          </section>
+        </main>
+      </NightAudioProvider>
 
       <SiteFooter variant="sloomo" />
     </div>

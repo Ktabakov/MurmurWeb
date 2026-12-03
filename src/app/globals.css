@@ -66,6 +66,8 @@
   --color-sl-text: #ffffff;
   --color-sl-soft: rgba(255, 255, 255, 0.74);
   --color-sl-line: rgba(255, 255, 255, 0.12);
+  --color-sl-cream: #fff6e6;
+  --color-sl-plum: #2b1f4a;
   /* SF Pro Rounded on Apple devices, close to the app's Nunito/Fredoka — no web font download */
   --font-rounded: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
 
@@ -483,6 +485,651 @@ html:has(.theme-serenada) body {
   }
 
   .hero-level-bar {
+    transition: none;
+  }
+}
+
+/* Sloomo page: volume sliders like the app's mixer bars (fill in the sound's colour). */
+.sl-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--fill) var(--pct), rgba(255, 255, 255, 0.1) var(--pct));
+  cursor: pointer;
+}
+.sl-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.45rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.sl-range::-moz-range-thumb {
+  width: 0.45rem;
+  height: 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+}
+.sl-range:focus-visible {
+  outline: 3px solid rgba(244, 213, 141, 0.7);
+  outline-offset: 3px;
+}
+.theme-sloomo ::selection {
+  background: #f4d58d;
+  color: #33260f;
+}
+.sl-type {
+  font-family: var(--font-sl-body), ui-rounded, system-ui, sans-serif;
+}
+.sl-type .font-display {
+  font-family: var(--font-sl-display), ui-rounded, system-ui, sans-serif;
+}
+/* A still starfield (no twinkle: calm, and cheap on phones). */
+.sl-stars {
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 33% 72%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.6px 1.6px at 58% 34%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 76% 86%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 12%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 46% 52%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1.3px 1.3px at 6% 64%, rgba(255, 255, 255, 0.6), transparent 60%);
+  background-size: 520px 520px;
+}
+
+/* Sloomo "Moonlit panorama" (the App Store screenshots' look): dusk → night → dawn, hills between the bands. */
+.sl-hero {
+  --sky-ink: #2b1f4a;
+  color: var(--sky-ink);
+  transition: color 700ms ease-out;
+  background: linear-gradient(180deg, #f2a27e 0%, #dd94a0 26%, #b183ad 44%, #6f599f 62%, #393a86 80%, #262b6c 100%);
+}
+.sl-hero-night {
+  background: linear-gradient(180deg, #131737 0%, #1d2f62 55%, #262b6c 100%);
+  opacity: 0;
+  transition: opacity 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sl-hero-stars {
+  mask-image: linear-gradient(180deg, transparent 35%, black 75%);
+}
+.sl-hero[data-night] {
+  --sky-ink: #fff6e6;
+}
+.sl-hero[data-night] .sl-hero-night {
+  opacity: 1;
+}
+.sl-hero[data-night] .sl-hero-stars {
+  mask-image: none;
+}
+.sl-hero-cta {
+  background: #2b1f4a;
+  color: #fff6e6;
+  transition: background-color 700ms ease-out, color 700ms ease-out, transform 160ms ease-out;
+}
+.sl-hero-cta:hover {
+  transform: translateY(-2px);
+}
+.sl-hero-cta:active {
+  transform: none;
+}
+.sl-hero[data-night] .sl-hero-cta {
+  background: #f4d58d;
+  color: #33260f;
+}
+@media (min-width: 1024px) {
+  .sl-hero {
+    background: linear-gradient(98deg, #f2a27e 0%, #e39b93 16%, #cb8ca9 34%, #8a6bb0 50%, #5a4a9c 63%, #393a86 78%, #262b6c 100%);
+  }
+  .sl-hero-stars {
+    mask-image: linear-gradient(90deg, transparent 42%, black 72%);
+  }
+  .sl-hero-nav {
+    color: #fff6e6;
+  }
+}
+
+/* Phone frame: every measure is a share of the phone's own width (cqw), as in the store frames. */
+.sl-phone {
+  container-type: inline-size;
+}
+.sl-phone-body {
+  padding: 2.1cqw;
+  border-radius: 13.5cqw;
+  background: #0c0b16;
+  box-shadow: 0 7cqw 15cqw rgba(20, 10, 40, 0.38), inset 0 0 0 0.5cqw rgba(255, 255, 255, 0.1);
+}
+.sl-phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 11.4cqw;
+  background: #15182f;
+}
+.sl-phone-island {
+  position: absolute;
+  left: 50%;
+  top: 2.9cqw;
+  width: 27cqw;
+  height: 8cqw;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+/* Hero fan: the working phone in front, two more screens behind it; their feet sink behind the hills. */
+.sl-fan {
+  margin-bottom: -0.75rem;
+}
+.sl-fan-centre {
+  position: relative;
+  width: 58%;
+  margin-inline: auto;
+}
+.sl-fan-left,
+.sl-fan-right {
+  position: absolute;
+  top: 13%;
+  width: 45%;
+}
+.sl-fan-left {
+  left: 0;
+  rotate: -8deg;
+}
+.sl-fan-right {
+  right: 0;
+  rotate: 8deg;
+}
+@media (min-width: 1024px) {
+  .sl-fan {
+    margin-top: 1rem;
+  }
+  .sl-fan-centre {
+    width: 46%;
+  }
+  .sl-fan-left,
+  .sl-fan-right {
+    width: 38%;
+    top: 12%;
+  }
+}
+.sl-fade {
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* An invisible button over the capture's own play button, with a slow halo so it reads as something to press. */
+.sl-play {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sl-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid #f4d58d;
+  opacity: 0;
+  animation: sl-halo 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.sl-play:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.sl-play:focus-visible {
+  outline: 4px solid #fff6e6;
+  outline-offset: 3px;
+}
+.sl-play[aria-pressed="true"]::after {
+  animation: none;
+}
+@keyframes sl-halo {
+  0% {
+    opacity: 0.8;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 1.32;
+  }
+}
+
+.sl-band {
+  background: linear-gradient(180deg, transparent 30%, rgba(10, 8, 30, 0.32)) var(--band);
+  color: #fff6e6;
+}
+.sl-band,
+.sl-hill path {
+  transition: background-color 500ms ease-out, fill 500ms ease-out;
+}
+/* The mixer's weather (scenes.tsx): slow tiles that move only while the sound plays. */
+.sl-weather-fade,
+.sl-sea {
+  transition: opacity 500ms ease-out, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sl-rain,
+.sl-sparks {
+  position: absolute;
+  inset: -320px 0;
+  background-size: 320px 320px;
+}
+.sl-rain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='%23cfe9ee' stroke-opacity='.27' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M34 22v26M112 74v18M196 14v30M278 92v22M66 148v24M150 190v28M236 168v18M306 224v26M22 250v20M104 276v24M204 264v22'/%3E%3C/svg%3E");
+  animation: sl-fall 2.6s linear infinite paused;
+}
+.sl-sparks {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%23ffb066'%3E%3Ccircle cx='40' cy='60' r='4' opacity='.7'/%3E%3Ccircle cx='130' cy='24' r='2.5' opacity='.5'/%3E%3Ccircle cx='214' cy='96' r='5' opacity='.55'/%3E%3Ccircle cx='292' cy='40' r='3' opacity='.7'/%3E%3Ccircle cx='82' cy='178' r='3' opacity='.6'/%3E%3Ccircle cx='170' cy='214' r='4' opacity='.45'/%3E%3Ccircle cx='262' cy='190' r='2.5' opacity='.7'/%3E%3Ccircle cx='26' cy='276' r='5' opacity='.4'/%3E%3Ccircle cx='226' cy='290' r='3.5' opacity='.6'/%3E%3C/svg%3E");
+  animation: sl-fall 11s linear infinite reverse paused;
+  mask-image: linear-gradient(180deg, transparent 20%, black 75%);
+}
+.sl-fire-glow {
+  background: linear-gradient(0deg, rgba(229, 104, 63, 0.42), transparent 55%);
+}
+.sl-sea {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: max(260px, 26vw);
+}
+.sl-wave {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(200%, 1800px);
+  height: 100%;
+  animation: sl-drift 16s linear infinite paused;
+}
+.sl-wave-front {
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+.sl-weather-on :is(.sl-rain, .sl-sparks, .sl-wave) {
+  animation-play-state: running;
+}
+@keyframes sl-fall {
+  to {
+    transform: translateY(320px);
+  }
+}
+/* one wave is 480 of 2880 units: a sixth of the strip */
+@keyframes sl-drift {
+  to {
+    transform: translateX(-16.6667%);
+  }
+}
+.sl-firefly {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #ffe7a8;
+  box-shadow: 0 1px 12px 4px rgba(255, 231, 168, 0.4);
+  animation: sl-glow 4.5s ease-in-out infinite;
+}
+@keyframes sl-glow {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-6px);
+  }
+}
+.sl-snore path {
+  animation: sl-zed 5s ease-in-out infinite;
+}
+.sl-snore path:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.sl-snore path:nth-child(3) {
+  animation-delay: 1s;
+}
+@keyframes sl-zed {
+  0%,
+  75%,
+  100% {
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+.sl-dawn {
+  /* starts in the colour the band above ends in; fixed lengths, so the text always sits on the light part */
+  background: linear-gradient(180deg, #171938 0, #353886 8rem, #6c5fa6 14rem, #c98fa4 21rem, #f2b490 30rem, #f8cda0 100%);
+}
+.theme-sloomo :is(a, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-hero,
+  .sl-hero-night,
+  .sl-hero-cta,
+  .sl-fade,
+  .sl-band,
+  .sl-hill path {
+    transition: none;
+  }
+  .sl-play::after,
+  .sl-rain,
+  .sl-sparks,
+  .sl-wave,
+  .sl-firefly,
+  .sl-snore path {
+    animation: none;
+  }
+  .sl-firefly {
+    opacity: 0.7;
+  }
+  .sl-weather-fade,
+  .sl-sea {
+    transition: none;
+  }
+}
+
+/* ── Studio home (src/app/page.tsx only): liner-notes frame + one full-bleed band per app ───────────── */
+.theme-studio.home-frame {
+  --st-bg: #f2f2f4;
+  --st-surface: #ffffff;
+  --st-surface-2: #e6e6ea;
+  --st-ink: #16141a;
+  --st-ink-2: #3b3842;
+  --st-muted: #5f5b68;
+  --st-line: rgba(22, 20, 26, 0.13);
+  --st-accent: #16141a;
+  font-family: var(--font-home), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+html:has(.home-frame),
+html:has(.home-frame) body {
+  background: #f2f2f4;
+  color: #16141a;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-studio.home-frame {
+    --st-bg: #0f0e12;
+    --st-surface: #18171c;
+    --st-surface-2: #1f1d24;
+    --st-ink: #f2f1f4;
+    --st-ink-2: #cfccd6;
+    --st-muted: #9d99a7;
+    --st-line: rgba(242, 241, 244, 0.12);
+    --st-accent: #ffffff;
+    color-scheme: dark;
+  }
+  html:has(.home-frame),
+  html:has(.home-frame) body {
+    background: #0f0e12;
+    color: #f2f1f4;
+  }
+}
+.home-frame ::selection {
+  background: var(--st-ink);
+  color: var(--st-bg);
+}
+.home-frame :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.home-navlink,
+.home-textlink,
+.home-inline-link {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 160ms ease-out, color 160ms ease-out;
+}
+.home-navlink:hover {
+  color: var(--st-ink);
+  text-decoration-color: currentColor;
+}
+.home-textlink {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.home-textlink:hover {
+  text-decoration-color: currentColor;
+}
+.home-inline-link {
+  color: var(--st-ink);
+  font-weight: 600;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.home-inline-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Hero tracklist: three rows, each one a play button */
+.home-tracklist {
+  border-top: 1.5px solid var(--st-ink);
+}
+.home-track {
+  border-bottom: 1px solid var(--st-line);
+}
+.home-track-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+.home-track-btn:hover,
+.home-track[data-on] .home-track-btn {
+  background: color-mix(in srgb, var(--st-ink) 6%, transparent);
+}
+.home-track-disc {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--st-ink);
+  color: var(--st-ink);
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+}
+.home-track-btn:hover .home-track-disc,
+.home-track[data-on] .home-track-disc {
+  background: var(--st-ink);
+  color: var(--st-bg);
+}
+.home-track-btn:active .home-track-disc {
+  transform: scale(0.95);
+}
+
+/* Shared button shape; each app band colours it */
+.home-btn {
+  display: inline-flex;
+  white-space: nowrap;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 700;
+  font-size: 0.975rem;
+  transition: transform 160ms ease-out, background-color 160ms ease-out;
+}
+.home-btn:active {
+  transform: scale(0.98);
+}
+
+/* Murmur: deep space, Murmur's own Inter, lilac */
+.home-murmur {
+  background: #0a0712;
+  color: #e8e0e9;
+  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  border-block: 1px solid rgba(238, 189, 255, 0.1);
+}
+.home-murmur ::selection {
+  background: #eebdff;
+  color: #1d0f2b;
+}
+.home-btn-murmur {
+  background: #eebdff;
+  color: #1d0f2b;
+}
+.home-btn-murmur:hover {
+  background: #f8dcff;
+}
+.home-murmur-play {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: #eebdff;
+  color: #1d0f2b;
+  transition: transform 160ms ease-out;
+}
+.home-murmur-play:hover {
+  transform: scale(1.05);
+}
+
+/* Lala: the Songbook on paper, light in both colour schemes so the shelf keeps its contrast */
+.theme-serenada.home-lala {
+  --sr-paper: #f6efe3;
+  --sr-card: #fffbf3;
+  --sr-ink: #1b1712;
+  --sr-ink-soft: #645a4f;
+  --sr-line: rgba(27, 23, 18, 0.14);
+  --sr-verm: #c8381f;
+  --sr-on-verm: #fff8ee;
+  color-scheme: light;
+}
+.home-lala ::selection {
+  background: #f2b632;
+  color: #1b1712;
+}
+.home-btn-lala {
+  background: var(--sr-verm);
+  color: var(--sr-on-verm);
+}
+.home-btn-lala:hover {
+  background: #b0301a;
+}
+.home-songsheet {
+  background: var(--sr-card);
+  border: 1.5px solid var(--sr-ink);
+  border-radius: 1.75rem;
+  padding: 1.5rem;
+}
+@media (min-width: 640px) {
+  .home-songsheet {
+    padding: 2.25rem;
+  }
+}
+.home-cover {
+  position: relative;
+  flex-shrink: 0;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 2px solid var(--sr-ink);
+  background: #1f6f6b;
+}
+@media (min-width: 640px) {
+  .home-cover {
+    width: 9rem;
+  }
+}
+.home-lala-play {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: var(--sr-verm);
+  color: var(--sr-on-verm);
+  transition: transform 160ms ease-out;
+}
+.home-lala-play:hover {
+  transform: scale(1.05);
+}
+
+/* Sloomo: the Sloomo page's moonlit sky, Fredoka + Nunito, moon yellow */
+.home-sloomo {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(180deg, #5a4a9c 0%, #393a86 36%, #262b6c 72%, #1d2f62 100%);
+  font-family: var(--font-sl-body), ui-rounded, system-ui, sans-serif;
+}
+.home-sl-display {
+  font-family: var(--font-sl-display), ui-rounded, system-ui, sans-serif;
+}
+.home-sloomo ::selection {
+  background: #f4d58d;
+  color: #33260f;
+}
+.home-stars {
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 33% 72%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.6px 1.6px at 58% 34%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 76% 86%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 12%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 46% 52%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 22% 40%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1.1px 1.1px at 67% 8%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 94% 58%, rgba(255, 255, 255, 0.65), transparent 60%),
+    radial-gradient(1px 1px at 4% 92%, rgba(255, 255, 255, 0.5), transparent 60%);
+  background-size: 300px 300px;
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 25%, black 70%);
+}
+.home-btn-sloomo {
+  background: #f4d58d;
+  color: #33260f;
+}
+.home-btn-sloomo:hover {
+  background: #f8e2ad;
+}
+.home-moon {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 999px;
+  background: rgba(244, 213, 141, 0.2);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-moon > span {
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 999px;
+  background: #f4d58d;
+  color: #33260f;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+}
+.home-moon:hover {
+  transform: scale(1.04);
+}
+.home-moon:active {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-moon,
+  .home-btn,
+  .home-murmur-play,
+  .home-lala-play {
     transition: none;
   }
 }

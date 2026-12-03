@@ -1,32 +1,38 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { MurmurMark } from "@/components/murmur-mark";
-import { PhoneShot } from "@/components/phone-shot";
-import { ReviewList } from "@/components/review-list";
+import { Familjen_Grotesk, Fredoka, Nunito } from "next/font/google";
+import { HomeAudioProvider, LalaPlay, MurmurClip, SloomoNight, Tracklist } from "@/components/home/home-audio";
 import { SiteFooter } from "@/components/site-footer";
-import { reviews } from "@/lib/reviews";
+import { reviews, type Review } from "@/lib/reviews";
+import { Cloud, Hill } from "@/components/sloomo/moonlit";
 import { CONTACT_EMAIL, MURMUR, SERENADA, SITE_URL, SLOOMO, STUDIO_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Murmur Apps — Music apps that run on your iPhone" },
+  title: { absolute: "Murmur Apps — Murmur, Lala and Sloomo for iPhone" },
   description:
-    "Murmur Apps is a one-person studio in Germany. Murmur composes royalty-free instrumental music on your iPhone; Lala sings a song about anyone or anything you type. No cloud, no account, pay once.",
+    "Murmur Apps is a one-person studio in Germany. Murmur writes royalty-free instrumentals for your videos, Lala sings a song about anyone or anything you type, and Sloomo plays rain and bedtime stories with a sleepy sloth. All three work on the iPhone itself and need no account.",
   alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
-    title: "Murmur Apps — Music apps that run on your iPhone",
+    title: "Murmur Apps — Murmur, Lala and Sloomo for iPhone",
     description:
-      "Murmur for royalty-free instrumentals, Lala for songs with real vocals about anything. Made on the iPhone, no cloud, no subscription.",
+      "Music for your videos, a song for a friend, rain for your night. Three iPhone apps by one developer in Germany.",
     url: `${SITE_URL}/`,
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e0c12" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f2f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0e12" },
   ],
   colorScheme: "light dark",
 };
+
+/** The studio's own voice. Each app band keeps its app's type (Inter for Murmur, serif for Lala, Fredoka/Nunito for Sloomo). */
+const familjen = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-home", display: "swap" });
+/** Sloomo's own type, as on the Sloomo page. */
+const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-sl-display", display: "swap" });
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-sl-body", display: "swap" });
 
 /** Old links like murmurapps.com/#faq pointed at sections of the Murmur page, which now lives at /murmur/. */
 const MURMUR_SECTION_IDS = ["how", "score", "moments", "story-worlds", "live", "presets", "use-cases", "export", "library", "pro", "faq"];
@@ -42,353 +48,307 @@ const jsonLd = {
   sameAs: [MURMUR.appStoreUrl, "https://www.tiktok.com/@murmur0827", "https://www.instagram.com/murmurmusicai"],
 };
 
-const reasons = [
-  {
-    title: "Your words stay yours",
-    text: "Prompts, names, lyrics and the music itself are made and kept on your iPhone. Nothing is uploaded to make a song.",
-  },
-  {
-    title: "Works offline",
-    text: "After a one-time download of the music model, you can make music on a plane, in the woods, anywhere.",
-  },
-  {
-    title: "Pay once",
-    text: "No cloud GPUs to rent means no subscription to cover them. Try for free, unlock once, keep it.",
-  },
-];
+/** Three real Murmur reviews, as written: one set large, two as notes beside it. The rest are on the Murmur page. */
+const murmurReviews = reviews.filter((r) => r.app === "Murmur");
+const pull = murmurReviews.find((r) => r.title === "It looked good, so I bought it") ?? murmurReviews[0];
+const notes = murmurReviews.filter((r) => r !== pull).slice(0, 2);
+
+function ReviewMeta({ r, stars = false }: { r: Review; stars?: boolean }) {
+  return (
+    <>
+      {r.original && (
+        <details className="group mt-4 text-sm text-st-muted">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 select-none [&::-webkit-details-marker]:hidden">
+            <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 transition-transform group-open:rotate-90" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7.5 4.5 13 10l-5.5 5.5" />
+            </svg>
+            Translated from {r.original.language} by us · show original
+          </summary>
+          <div lang={r.original.lang} className="mt-2 whitespace-pre-line leading-relaxed">
+            <p className="font-semibold">{r.original.title}</p>
+            <p className="mt-1">{r.original.body}</p>
+          </div>
+        </details>
+      )}
+      {r.note && <p className="mt-3 text-sm text-st-muted">{r.note}</p>}
+      <figcaption className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-st-muted">
+        {stars && <Stars rating={r.rating} />}
+        {r.author} · {r.country} · {r.date}
+      </figcaption>
+    </>
+  );
+}
+
+function Arrow({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 10h11M11 5.5 15.5 10 11 14.5" />
+    </svg>
+  );
+}
+
+function Stars({ rating }: { rating: number }) {
+  return (
+    <span className="flex gap-1 text-[#d99a00]" role="img" aria-label={`${rating} out of 5 stars`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <svg key={i} viewBox="0 0 20 20" className={`h-4 w-4 ${i <= rating ? "" : "opacity-25"}`} aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M10 1.8l2.47 5.3 5.8.68-4.29 3.95 1.15 5.73L10 14.6l-5.13 2.86 1.15-5.73L1.73 7.78l5.8-.68L10 1.8z"
+          />
+        </svg>
+      ))}
+    </span>
+  );
+}
 
 export default function StudioHome() {
   return (
-    <div className="theme-studio flex min-h-screen flex-col bg-st-bg text-st-ink">
+    <div
+      className={`theme-studio home-frame ${familjen.variable} ${fredoka.variable} ${nunito.variable} flex min-h-screen flex-col bg-st-bg text-st-ink`}
+    >
       <script dangerouslySetInnerHTML={{ __html: legacyHashRedirect }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="border-b border-st-line">
-        <div className="page-shell flex items-center justify-between gap-4 py-4">
-          <Link href="/" className="whitespace-nowrap text-sm font-black tracking-[0.2em] text-st-ink sm:text-base sm:tracking-[0.3em]">
-            MURMUR APPS
+      <header>
+        <div className="page-shell flex items-center justify-between gap-4 py-5">
+          <Link href="/" className="text-xl font-semibold tracking-[-0.02em]">
+            Murmur Apps
           </Link>
-          <nav className="flex items-center gap-5 text-sm font-semibold text-st-ink-2 sm:gap-7" aria-label="Main">
-            <a href="#apps" className="hidden transition-colors hover:text-st-accent sm:inline">
-              Apps
-            </a>
-            <a href="#reviews" className="hidden transition-colors hover:text-st-accent sm:inline">
-              Reviews
-            </a>
-            <Link href={MURMUR.path} className="transition-colors hover:text-st-accent">
-              Murmur
-            </Link>
-            <Link href={SERENADA.path} className="transition-colors hover:text-st-accent">
-              Lala
-            </Link>
-            <Link href={SLOOMO.path} className="transition-colors hover:text-st-accent">
-              Sloomo
-            </Link>
+          <nav className="flex items-center gap-5 text-[0.95rem] font-medium text-st-ink-2 sm:gap-8" aria-label="Main">
+            <a href="#murmur" className="home-navlink">Murmur</a>
+            <a href="#lala" className="home-navlink">Lala</a>
+            <a href="#sloomo" className="home-navlink">Sloomo</a>
+            <a href="#reviews" className="home-navlink hidden sm:inline">Reviews</a>
           </nav>
         </div>
       </header>
 
-      <main className="flex-1">
-        {/* HERO */}
-        <section className="page-shell pb-10 pt-14 sm:pb-14 sm:pt-20 lg:pt-24">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-st-muted">
-            An indie app studio in Germany
-          </p>
-          <h1 className="mt-4 max-w-4xl text-[2.6rem] font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            Music apps that run on your iPhone.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-st-ink-2 sm:text-xl">
-            {STUDIO_NAME} is one developer making apps that compose music on the phone itself.
-            Instrumentals for your videos with Murmur, songs with real vocals about anything you type
-            with Lala, and soon Sloomo: cozy sleep sounds with a sloth who sleeps along.
-          </p>
-        </section>
-
-        {/* APPS */}
-        <section id="apps" className="page-shell scroll-mt-6 pb-16 sm:pb-24" aria-label="Our apps">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-            <MurmurCard />
-            <SerenadaCard />
-            <SloomoCard />
-          </div>
-        </section>
-
-        {/* WHY ON-DEVICE */}
-        <section className="border-y border-st-line bg-st-surface-2/60">
-          <div className="page-shell grid grid-cols-1 gap-8 py-14 sm:py-16 md:grid-cols-3">
-            {reasons.map((r) => (
-              <div key={r.title}>
-                <h2 className="text-lg font-extrabold tracking-tight">{r.title}</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-st-ink-2">{r.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* REVIEWS */}
-        <section id="reviews" className="page-shell scroll-mt-6 py-16 sm:py-24">
-          <div className="mb-10 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-3xl font-black tracking-tight sm:text-5xl">What people say</h2>
-            <p className="max-w-md text-[15px] leading-relaxed text-st-muted">
-              Real App Store reviews of Murmur, as written. Translations are ours and marked.
-              Lala&rsquo;s reviews will join them after launch.
-            </p>
-          </div>
-          <ReviewList items={reviews} />
-
-          <div className="mt-6 flex flex-col gap-6 rounded-3xl border border-st-line bg-st-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <HomeAudioProvider>
+        <main className="flex-1 [&_:is(h1,h2,h3)]:[text-wrap:balance] [&_:is(p,li,figcaption,blockquote)]:[text-wrap:pretty]">
+          {/* THE SLEEVE: what the studio makes, and one real sound from each app */}
+          <section className="page-shell grid grid-cols-1 gap-10 pb-16 pt-8 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:pb-24 lg:pt-20">
             <div>
-              <h3 className="text-xl font-extrabold tracking-tight">Using Murmur? Tell other people.</h3>
-              <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-st-ink-2">
-                For a one-person studio, one honest review helps more than any ad. Ideas, bugs and
-                wishes go straight to the developer by email.
+              <h1 className="text-[2.05rem] font-semibold leading-[1.06] tracking-[-0.035em] [&>span]:block sm:text-6xl lg:text-[4.35rem] lg:leading-[1.02]">
+                <span>Music for your video.</span> <span>A song for a friend.</span> <span>Rain for tonight.</span>
+              </h1>
+              <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-st-ink-2 sm:text-xl">
+                Three iPhone apps by {STUDIO_NAME}, one developer in Germany. They work on the phone itself, and none of
+                them asks you to make an account.
               </p>
             </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-              <a
-                href={MURMUR.writeReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-st-ink px-6 py-3 text-center text-sm font-bold text-st-bg transition-opacity hover:opacity-85"
-              >
-                Write a review
-              </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=Feedback`}
-                className="rounded-full border border-st-line px-6 py-3 text-center text-sm font-bold text-st-ink transition-colors hover:border-st-ink/40"
-              >
-                Send feedback
-              </a>
+            <div>
+              <p className="mb-3 text-[0.95rem] text-st-muted">Press play: one real sound from each app.</p>
+              <Tracklist />
             </div>
+          </section>
+
+          {/* MURMUR: deep space, the lake clip with the score Murmur wrote for it */}
+          <section id="murmur" className="home-murmur scroll-mt-4" aria-labelledby="murmur-name">
+            <div className="page-shell grid grid-cols-1 gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+              <div className="order-2 lg:order-1">
+                <MurmurClip />
+              </div>
+              <div className="order-1 lg:order-2">
+                <div className="flex items-center gap-3.5">
+                  <img src="/icon-192.png" alt="" width={56} height={56} className="h-14 w-14 rounded-[28%]" />
+                  <h2 id="murmur-name" className="text-3xl font-black tracking-[0.18em] text-lilac sm:text-4xl">
+                    MURMUR
+                  </h2>
+                </div>
+                <p className="mt-6 text-2xl font-bold leading-snug text-white sm:text-[1.75rem]">
+                  Soundtracks for your videos, written on your iPhone.
+                </p>
+                <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-murmur-text-2 sm:text-lg">
+                  Pick a clip or a photo and Murmur composes an instrumental that fits it, exactly as long as the video.
+                  The music is royalty-free for Reels, YouTube and games. You can also steer a mix live, or export WAV.
+                </p>
+                <p className="mt-4 text-sm text-murmur-muted">On the App Store. Free to try; Pro is a one-time purchase.</p>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
+                  <a href={MURMUR.appStoreUrl} target="_blank" rel="noopener noreferrer" className="home-btn home-btn-murmur">
+                    Download on the App Store
+                  </a>
+                  <Link href={MURMUR.path} className="home-textlink text-lilac">
+                    More about Murmur <Arrow />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* LALA: the Songbook, a song sheet you can play */}
+          <section id="lala" className="theme-serenada home-lala scroll-mt-4 bg-sr-paper text-sr-ink" aria-labelledby="lala-name">
+            <div className="page-shell grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
+              <div className="lg:order-2">
+                <div className="flex items-center gap-3.5">
+                  <img src="/lala/icon.webp" alt="" width={56} height={56} className="h-14 w-14 rounded-[28%]" />
+                  <h2 id="lala-name" className="font-serif text-4xl font-extrabold tracking-tight">
+                    Lala
+                  </h2>
+                </div>
+                <p className="mt-6 font-serif text-[1.75rem] font-bold leading-snug sm:text-[2rem]">
+                  Type anything and hear it sung.
+                </p>
+                <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-sr-ink-soft sm:text-lg">
+                  Your cat, your Monday, a friend&rsquo;s birthday. Lala writes the words and sings them, vocals and
+                  all, in 23 languages, on the phone itself. You pay {SERENADA.price} once and the app is yours.
+                </p>
+                <p className="mt-4 text-sm font-semibold text-sr-ink">Needs an iPhone 15 Pro or newer.</p>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
+                  {SERENADA.IS_RELEASED ? (
+                    <a href={SERENADA.appStoreUrl} target="_blank" rel="noopener noreferrer" className="home-btn home-btn-lala">
+                      Download on the App Store
+                    </a>
+                  ) : (
+                    <a href={SERENADA.waitlistMailto} className="home-btn home-btn-lala">
+                      Email us for a TestFlight invite
+                    </a>
+                  )}
+                  <Link href={SERENADA.path} className="home-textlink text-sr-verm">
+                    More about Lala <Arrow />
+                  </Link>
+                </div>
+              </div>
+
+              <figure className="home-songsheet lg:order-1">
+                <div className="flex items-start gap-5 sm:gap-7">
+                  <div className="home-cover" aria-hidden="true">
+                    <span className="absolute left-[18%] top-[20%] h-[30%] w-[40%] rounded-lg bg-[#f2b632]" />
+                    <span className="absolute left-[30%] top-[32%] h-[36%] w-[46%] rounded-lg bg-[#f6efe3]" />
+                    <span className="absolute left-[26%] top-[28%] h-[42%] w-[30%] rounded-lg bg-[#e8452c]" />
+                    <span className="absolute -bottom-[14%] -right-[10%] h-[46%] w-[46%] rounded-full bg-[#e8452c]" />
+                  </div>
+                  <figcaption className="min-w-0 flex-1 pt-1">
+                    <span className="block font-serif text-2xl font-extrabold leading-tight sm:text-3xl">Luna, 5 AM</span>
+                    <span className="mt-1 block text-sm text-sr-ink-soft sm:text-base">
+                      A song about a cat who screams at five in the morning.
+                    </span>
+                  </figcaption>
+                </div>
+                <div className="mt-6">
+                  <LalaPlay />
+                </div>
+                <blockquote className="mt-7 border-t border-sr-line pt-6 font-serif text-base leading-[1.6] min-[400px]:text-[1.1rem] sm:text-2xl">
+                  Oh Luna, Luna, let me sleep
+                  <br />
+                  Five more minutes, not a peep
+                  <br />
+                  You rule this house, we both know why
+                  <br />
+                  My little alarm clock with green eyes
+                </blockquote>
+                <p className="mt-4 text-sm text-sr-ink-soft">The chorus, as Lala wrote it.</p>
+              </figure>
+            </div>
+          </section>
+
+          {/* SLOOMO: the Sloomo page’s moonlit sky, with Pip and a moon button */}
+          <section id="sloomo" className="home-sloomo scroll-mt-4" aria-labelledby="sloomo-name">
+            <div aria-hidden="true" className="home-stars pointer-events-none absolute inset-0" />
+            <Cloud className="-right-6 top-10 w-28 sm:right-[4%] sm:top-16 sm:w-40" />
+            <Cloud className="bottom-24 left-[44%] hidden w-28 lg:block" />
+            <Hill shape="b" fill="#55509f" className="bottom-0 h-20 sm:h-32" />
+            <Hill shape="c" fill="#2c2a66" className="-bottom-px h-12 sm:h-20" />
+            <div className="page-shell relative grid grid-cols-1 gap-8 pb-28 pt-16 sm:pb-44 sm:pt-24 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+              <div>
+                <div className="flex items-center gap-3.5">
+                  <img src="/sloomo/icon.webp" alt="" width={56} height={56} className="h-14 w-14 rounded-[28%]" />
+                  <h2 id="sloomo-name" className="home-sl-display text-4xl font-semibold">
+                    Sloomo
+                  </h2>
+                </div>
+                <p className="home-sl-display mt-6 max-w-[16ch] text-[2.2rem] font-semibold leading-[1.08] sm:text-5xl">
+                  Pip the sloth goes to bed with you.
+                </p>
+                <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-sl-soft">
+                  Mix rain, ocean or a crackling fire, put on a slow bedtime story, and fall asleep next to a sloth who
+                  dozes off too. Free to start, with Sloomo Pro at {SLOOMO.priceYear} a year if you want every sound
+                  and story.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
+                  {SLOOMO.IS_RELEASED ? (
+                    <a href={SLOOMO.appStoreUrl} target="_blank" rel="noopener noreferrer" className="home-btn home-btn-sloomo">
+                      Download on the App Store
+                    </a>
+                  ) : (
+                    <p className="home-sl-display text-2xl font-semibold">Coming soon to the App Store</p>
+                  )}
+                  <Link href={SLOOMO.path} className="home-textlink text-sl-moon">
+                    More about Sloomo <Arrow />
+                  </Link>
+                </div>
+                <p className="mt-4 text-sm text-sl-soft">
+                  {SLOOMO.IS_RELEASED
+                    ? "On the App Store · iPhone, iOS 26 or later"
+                    : "iPhone, iOS 26 or later"}
+                </p>
+              </div>
+              <div className="lg:pt-6">
+                <SloomoNight />
+              </div>
+            </div>
+          </section>
+
+      {/* REVIEWS: three real ones, as written: one set as the quote, two as plain notes */}
+      <section id="reviews" className="page-shell scroll-mt-4 pb-10 pt-20 sm:pt-28" aria-labelledby="reviews-title">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="reviews-title" className="text-xl font-semibold leading-snug tracking-[-0.015em] sm:text-2xl">
+            What Murmur users wrote on the App Store
+          </h2>
+          <div className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
+            <Link href={`${MURMUR.path}#reviews`} className="home-textlink text-st-ink">
+              All reviews <Arrow />
+            </Link>
+            <a href={MURMUR.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="home-textlink text-st-ink">
+              Write one <Arrow />
+            </a>
           </div>
-        </section>
-      </main>
+        </div>
+        <figure className="mt-10 sm:mt-14">
+          <blockquote className="mb-8 text-[2rem] font-semibold leading-[1.16] tracking-[-0.03em] sm:text-[2.6rem] lg:text-[3.25rem] lg:leading-[1.1]">
+            <p>{pull.title}</p>
+            <p className="mt-[0.3em] max-w-[40ch] whitespace-pre-line font-medium text-st-muted">{pull.body}</p>
+          </blockquote>
+          <ReviewMeta r={pull} stars />
+        </figure>
+        <ul className="mt-16 grid grid-cols-1 gap-12 sm:mt-20 md:grid-cols-2 md:gap-16">
+          {notes.map((r) => (
+            <li key={r.author + r.date}>
+              <figure>
+                <blockquote className="max-w-[58ch] text-base leading-relaxed text-st-muted">
+                  <p className="font-semibold text-st-ink-2">{r.title}</p>
+                  <p className="mt-1 whitespace-pre-line">{r.body}</p>
+                </blockquote>
+                <ReviewMeta r={r} />
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* SIGN-OFF: a short note from the developer */}
+      <section className="page-shell pb-20 pt-12 sm:pb-28" aria-labelledby="studio-title">
+        <div className="grid grid-cols-1 gap-6 border-t border-st-line pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <h2 id="studio-title" className="max-w-[18ch] text-3xl font-semibold leading-[1.1] tracking-[-0.025em] sm:text-4xl">
+            I make these apps on my own, in Germany.
+          </h2>
+          <p className="max-w-[46ch] text-base leading-relaxed text-st-ink-2 sm:text-lg">
+            Murmur and Lala are a one-time purchase.{" "}
+            {SLOOMO.IS_RELEASED
+              ? "Sloomo is free, with an optional subscription."
+              : "Sloomo is coming soon. It will be free, with an optional subscription."}{" "}
+            Questions, bugs or ideas: write to me at{" "}
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Hello`} className="home-inline-link">
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+        </main>
+      </HomeAudioProvider>
 
       <SiteFooter variant="studio" />
     </div>
-  );
-}
-
-function MurmurCard() {
-  return (
-    <article className="relative flex flex-col overflow-hidden rounded-[2rem] bg-[#0a0712] p-6 text-murmur-text ring-1 ring-black/5 sm:p-8">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(173,99,255,0.28),transparent_50%),radial-gradient(circle_at_100%_100%,rgba(220,99,255,0.14),transparent_45%)]" />
-      <div className="relative flex items-start gap-4">
-        <MurmurMark size={64} className="shrink-0" />
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-2xl font-black tracking-[0.18em] text-lilac sm:text-3xl">MURMUR</h2>
-            <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-[11px] font-bold text-success">
-              On the App Store
-            </span>
-          </div>
-          <p className="mt-1 text-sm font-medium text-murmur-muted">On-Device AI Music</p>
-        </div>
-      </div>
-      <p className="relative mt-5 text-lg font-semibold leading-snug text-white sm:text-xl">
-        Royalty-free instrumental music for your videos, photos, Reels and games, composed on your
-        iPhone.
-      </p>
-      <ul className="relative mt-4 space-y-1.5 text-[15px] text-murmur-text-2">
-        <li>Score a photo or video with music that fits it</li>
-        <li>Live mode: steer the mix in real time</li>
-        <li>170+ styles, WAV export, one-time Pro unlock</li>
-      </ul>
-
-      <div className="relative mt-7 grid grid-cols-3 gap-3 sm:gap-4">
-        <PhoneShot
-          src="/images/murmur-score-video.webp"
-          alt="Murmur Score on iPhone: a lake video with its new soundtrack 'Sunlit Fiddle Whispers' playing, with Try again, Other ideas and Export"
-          frameClassName="border-black bg-black"
-        />
-        <PhoneShot
-          src="/images/murmur-moments.webp"
-          alt="Murmur Moments screen: ready-made soundtracks for everyday scenes like Birthday Confetti, Graduation Day and Pool Party"
-          frameClassName="border-black bg-black"
-          className="translate-y-4"
-        />
-        <PhoneShot
-          src="/images/live-mode.webp"
-          alt="Murmur Live mode: a knob deck for beat, bass, keys, synth and more"
-          frameClassName="border-black bg-black"
-        />
-      </div>
-
-      <div className="relative mt-10 flex flex-col gap-3 sm:flex-row">
-        <a
-          href={MURMUR.appStoreUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-generate rounded-full px-6 py-3.5 text-center text-sm font-black text-white transition-opacity hover:opacity-90"
-        >
-          Download on the App Store
-        </a>
-        <Link
-          href={MURMUR.path}
-          className="rounded-full border border-lilac/25 bg-lilac/5 px-6 py-3.5 text-center text-sm font-bold text-murmur-text transition-colors hover:bg-lilac/10"
-        >
-          Explore Murmur →
-        </Link>
-      </div>
-      <p className="relative mt-4 text-xs text-murmur-muted">Free to try · Pro is a one-time purchase · iPhone</p>
-    </article>
-  );
-}
-
-function SerenadaCard() {
-  return (
-    <article className="theme-serenada relative flex flex-col overflow-hidden rounded-[2rem] bg-sr-paper p-6 text-sr-ink ring-1 ring-sr-line sm:p-8">
-      <div className="relative flex items-start gap-4">
-        <img
-          src="/lala/icon.webp"
-          alt=""
-          width={64}
-          height={64}
-          className="h-16 w-16 shrink-0 rounded-[28%]"
-        />
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-serif text-3xl font-extrabold tracking-tight">Lala</h2>
-            <span className="sr-stamp-sm rounded-md border-2 border-sr-ink bg-sr-mari px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#1b1712]">
-              {SERENADA.IS_RELEASED ? "New" : "Coming soon"}
-            </span>
-          </div>
-          <p className="mt-1 text-sm font-medium text-sr-ink-soft">Offline AI Song Maker</p>
-        </div>
-      </div>
-      <p className="relative mt-5 font-serif text-xl font-bold leading-snug sm:text-[1.4rem]">
-        Type anything and hear it sung: your cat, your Monday, a friend&rsquo;s birthday. Real vocals,
-        written and sung on your iPhone.
-      </p>
-      <ul className="relative mt-4 space-y-1.5 text-[15px] text-sr-ink-soft">
-        <li>One line, a ready idea, or a pasted chat</li>
-        <li>Sings in 23 languages, no credits, no account</li>
-        <li>Send it as a lyric video · pay once, {SERENADA.price}</li>
-      </ul>
-
-      <div className="relative mt-7 grid grid-cols-3 gap-3 sm:gap-4">
-        <PhoneShot
-          src="/lala/screens/01-welcome.webp"
-          alt="Lala welcome screen: 'A song about anything. Or anyone.', with example songs for Mia, Lena and others"
-        />
-        <PhoneShot
-          src="/lala/screens/03-create.webp"
-          alt="Lala create screen: 'What's the song about?' with an idea field and idea cards Birthday, Birthday roast, My pet, Text to song, Love song, My day"
-          className="translate-y-4"
-        />
-        <PhoneShot
-          src="/lala/screens/06-player-example.webp"
-          alt="Lala player: 'Happy Birthday, Mia' on a turntable, with lyrics and a 'Send to Mia' button"
-        />
-      </div>
-
-      <div className="relative mt-10 flex flex-col gap-3 sm:flex-row">
-        {SERENADA.IS_RELEASED ? (
-          <a
-            href={SERENADA.appStoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-sr-verm px-6 py-3.5 text-center text-sm font-bold text-sr-on-verm transition-opacity hover:opacity-90"
-          >
-            Download on the App Store
-          </a>
-        ) : (
-          <a
-            href={SERENADA.waitlistMailto}
-            className="rounded-full bg-sr-verm px-6 py-3.5 text-center text-sm font-bold text-sr-on-verm transition-opacity hover:opacity-90"
-          >
-            Join the TestFlight
-          </a>
-        )}
-        <Link
-          href={SERENADA.path}
-          className="rounded-full border-2 border-sr-ink px-6 py-3 text-center text-sm font-bold transition-colors hover:bg-sr-ink/5"
-        >
-          Explore Lala →
-        </Link>
-      </div>
-      <p className="relative mt-4 text-xs text-sr-ink-soft">For iPhone 15 Pro and newer</p>
-    </article>
-  );
-}
-
-/** Spans both columns on wide screens. No `theme-sloomo` class here: that class turns the whole page background dark. */
-function SloomoCard() {
-  return (
-    <article className="relative overflow-hidden rounded-[2rem] bg-sl-night p-6 font-rounded text-sl-text ring-1 ring-black/5 sm:p-8 lg:col-span-2">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(43,81,112,0.75),transparent_55%),radial-gradient(circle_at_90%_100%,rgba(244,213,141,0.12),transparent_45%)]" />
-      <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12">
-        <div className="flex flex-col">
-          <div className="flex items-start gap-4">
-            <img src="/sloomo/icon.webp" alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-[28%]" />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-3xl font-extrabold tracking-tight">Sloomo</h2>
-                <span className="rounded-full bg-sl-moon px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-sl-ink">
-                  {SLOOMO.IS_RELEASED ? "New" : "Coming soon"}
-                </span>
-              </div>
-              <p className="mt-1 text-sm font-semibold text-sl-soft">Sleep Sounds &amp; Stories</p>
-            </div>
-          </div>
-          <p className="mt-5 text-xl font-bold leading-snug sm:text-[1.4rem]">
-            Pip the sloth goes to bed with you. Mix rain, ocean or a crackling fire, put on a calm bedtime
-            story, and drift off.
-          </p>
-          <ul className="mt-4 space-y-1.5 text-[15px] text-sl-soft">
-            <li>Sound mixer with a gentle sleep timer</li>
-            <li>Bedtime stories read by two calm voices</li>
-            <li>Free to start, no ads, no account</li>
-          </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            {SLOOMO.IS_RELEASED ? (
-              <a
-                href={SLOOMO.appStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-sl-moon px-6 py-3.5 text-center text-sm font-extrabold text-sl-ink transition-opacity hover:opacity-90"
-              >
-                Download on the App Store
-              </a>
-            ) : (
-              <a
-                href={SLOOMO.waitlistMailto}
-                className="rounded-full bg-sl-moon px-6 py-3.5 text-center text-sm font-extrabold text-sl-ink transition-opacity hover:opacity-90"
-              >
-                Try it early on TestFlight
-              </a>
-            )}
-            <Link
-              href={SLOOMO.path}
-              className="rounded-full border-2 border-sl-line px-6 py-3 text-center text-sm font-bold transition-colors hover:bg-white/5"
-            >
-              Explore Sloomo →
-            </Link>
-          </div>
-          <p className="mt-4 text-xs text-sl-soft">
-            {SLOOMO.IS_RELEASED ? "On the App Store" : "Coming to the App Store in December"} · iPhone, iOS 26 or later
-          </p>
-        </div>
-
-        <div className="grid grid-cols-3 gap-3 sm:gap-4">
-          <PhoneShot
-            src="/sloomo/screens/home.webp"
-            alt="Sloomo home screen: Pip asleep on a pillow under a rainy window, tonight's mix of rain and fireplace, and a play button"
-            frameClassName="border-[#0b0d1d] bg-[#0b0d1d]"
-          />
-          <PhoneShot
-            src="/sloomo/screens/mixer.webp"
-            alt="Sloomo mixer: rain, fireplace and brown noise with their own volumes"
-            frameClassName="border-[#0b0d1d] bg-[#0b0d1d]"
-            className="translate-y-4"
-          />
-          <PhoneShot
-            src="/sloomo/screens/stories.webp"
-            alt="Sloomo bedtime stories: A Visit from St. Nicholas and Down the Rabbit-Hole marked Free"
-            frameClassName="border-[#0b0d1d] bg-[#0b0d1d]"
-          />
-        </div>
-      </div>
-    </article>
   );
 }
