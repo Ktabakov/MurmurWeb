@@ -229,8 +229,8 @@ const faq: { q: string; a: React.ReactNode }[] = [
       <>
         Free: 3 new songs a day, up to 1 minute each, forever. New takes and redos of a song
         don&rsquo;t count. One purchase of {SERENADA.price} (or the local price in your country)
-        unlocks unlimited songs up to 10 minutes and lyric videos without the Lala end card. No
-        subscription, no credits.
+        unlocks unlimited songs up to 10 minutes and lyric videos without the Lala end card. It is
+        not a subscription.
       </>
     ),
   },
@@ -360,7 +360,8 @@ export default function SerenadaPage() {
               friend&rsquo;s birthday, and Lala sings it with real vocals, right on your iPhone. Your
               words never leave the phone.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <p className="mt-6 text-base font-bold">For iPhone 15 Pro and newer.</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
               <PrimaryCta />
               <a
                 href="#examples"
@@ -369,11 +370,8 @@ export default function SerenadaPage() {
                 Hear example songs
               </a>
             </div>
-            <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-sr-ink-soft">
-              {SERENADA.IS_RELEASED ? "On the App Store" : "Coming soon to the App Store"} · iPhone 15 Pro and newer
-            </p>
             {!SERENADA.IS_RELEASED && (
-              <p className="mt-1.5 text-xs text-sr-ink-soft">Join the TestFlight opens an email. Tell us your iPhone model.</p>
+              <p className="mt-4 text-xs text-sr-ink-soft">Join the TestFlight opens an email. Tell us your iPhone model.</p>
             )}
           </div>
           <div className="mx-auto w-full max-w-[300px] lg:max-w-[340px]">
@@ -441,8 +439,7 @@ export default function SerenadaPage() {
         <section className="page-shell pb-16 sm:pb-24">
           <div className="sr-stamp grid grid-cols-1 gap-8 rounded-[28px] border-2 border-sr-ink bg-sr-card p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-sr-verm">No credits. No subscription.</p>
-              <h2 className="mt-3 font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <h2 className="font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">
                 Pay once. Sing forever.
               </h2>
               <p className="mt-4 max-w-lg text-lg leading-relaxed text-sr-ink-soft">
