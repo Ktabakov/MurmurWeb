@@ -14,9 +14,9 @@ import { LINK_PREVIEW } from "@/lib/sloomo-art";
 const PAGE_URL = `${SITE_URL}/sloomo/`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Sloomo: Sleep Sounds & Stories for iPhone. Rain, white noise and a sleepy sloth" },
+  title: { absolute: "Sloomo: Sleep Sounds & Bedtime Stories for iPhone" },
   description:
-    "Cozy sleep sounds with a sloth who sleeps along. Mix rain, ocean, fire and brown noise, listen to calm bedtime stories, and get a little morning card. Private by design. Free to start.",
+    "Mix rain, ocean, fire and brown noise, hear calm bedtime stories, and fall asleep with Pip the sloth. A private sleep sounds app for iPhone, free to start.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
@@ -157,9 +157,13 @@ const jsonLd = {
   applicationCategory: "HealthApplication",
   operatingSystem: "iOS 26 or later",
   url: PAGE_URL,
+  ...(SLOOMO.IS_RELEASED
+    ? { downloadUrl: SLOOMO.appStoreUrl, sameAs: [SLOOMO.appStoreUrl], offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } }
+    : {}),
+  image: `${SITE_URL}${LINK_PREVIEW}`,
   description:
     "Cozy sleep sounds with a sloth who sleeps along: rain, ocean, fire and brown noise in a mixer, calm bedtime stories, and a morning card. Private by design.",
-  inLanguage: "en",
+  inLanguage: ["en", "de", "fr", "es", "it", "pt-BR", "nl", "ja", "ko", "zh-Hans"],
   publisher: { "@type": "Organization", name: "Murmur Apps", url: `${SITE_URL}/` },
 };
 
@@ -261,7 +265,7 @@ export default function SloomoPage() {
           <SoundsBand>
             <h2 id="sounds-title" className={h2}>Mix your own night</h2>
             <p className={lede}>
-              Rain, ocean, a crackling fire, forest, wind and brown noise. Set each one as loud as you like, and the
+              Mix sleep sounds like rain, ocean, a crackling fire, forest, wind and brown noise. Set each one as loud as you like, and the
               sleep timer fades them out softly.
             </p>
             <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-sl-cream/90">

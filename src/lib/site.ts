@@ -4,6 +4,13 @@
 export const SITE_URL = "https://murmurapps.com";
 export const STUDIO_NAME = "Murmur Apps";
 export const CONTACT_EMAIL = "murmurapps@gmail.com";
+/** The picture shown when someone shares the home page or a legal page. The app pages have their own. */
+export const STUDIO_PREVIEW = {
+  url: `${SITE_URL}/link-preview.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "Murmur, Lala and Sloomo: three iPhone apps by Murmur Apps",
+};
 
 export const MURMUR = {
   name: "Murmur",
@@ -27,6 +34,7 @@ export const SERENADA = {
   appId: "6834330111",
   IS_RELEASED: true,
   appStoreUrl: "https://apps.apple.com/app/id6834330111",
+  tiktokUrl: "https://www.tiktok.com/@lalasongapp",
   path: "/lala/",
   privacyPath: "/lala/privacy/",
   price: "€14.99",

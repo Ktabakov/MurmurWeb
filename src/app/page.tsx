@@ -5,15 +5,20 @@ import { HomeAudioProvider, LalaPlay, MurmurClip, SloomoNight, Tracklist } from 
 import { SiteFooter } from "@/components/site-footer";
 import { reviews, type Review } from "@/lib/reviews";
 import { Cloud, Hill } from "@/components/sloomo/moonlit";
-import { CONTACT_EMAIL, MURMUR, SERENADA, SITE_URL, SLOOMO, STUDIO_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, MURMUR, SERENADA, SITE_URL, SLOOMO, STUDIO_NAME, STUDIO_PREVIEW } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Murmur Apps — Murmur, Lala and Sloomo for iPhone" },
+  title: { absolute: "Murmur Apps: AI Music, Song and Sleep Apps for iPhone" },
   description:
-    "Murmur Apps is a one-person studio in Germany. Murmur writes royalty-free instrumentals for your videos, Lala sings a song about anyone or anything you type, and Sloomo plays rain and bedtime stories with a sleepy sloth. All three work on the iPhone itself and need no account.",
+    "Murmur makes royalty-free music for your videos, Lala sings a song about anything you type, and Sloomo plays rain and bedtime stories. Three private iPhone apps.",
   alternates: { canonical: `${SITE_URL}/` },
+  // A page's openGraph replaces the layout's completely, so the shared image has to be repeated here.
   openGraph: {
-    title: "Murmur Apps — Murmur, Lala and Sloomo for iPhone",
+    type: "website",
+    siteName: STUDIO_NAME,
+    locale: "en_US",
+    images: [STUDIO_PREVIEW],
+    title: "Murmur Apps: Murmur, Lala and Sloomo for iPhone",
     description:
       "Music for your videos, a song for a friend, rain for your night. Three iPhone apps by one developer in Germany.",
     url: `${SITE_URL}/`,
@@ -40,12 +45,18 @@ const legacyHashRedirect = `(function(){var h=location.hash.slice(1);if(${JSON.s
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: STUDIO_NAME,
-  url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/icon-192.png`,
-  email: CONTACT_EMAIL,
-  sameAs: [MURMUR.appStoreUrl, "https://www.tiktok.com/@murmur0827", "https://www.instagram.com/murmurmusicai"],
+  "@graph": [
+    // WebSite gives Google the site name it shows above the result.
+    { "@type": "WebSite", name: STUDIO_NAME, url: `${SITE_URL}/` },
+    {
+      "@type": "Organization",
+      name: STUDIO_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-192.png`,
+      email: CONTACT_EMAIL,
+      sameAs: ["https://www.tiktok.com/@murmur0827", SERENADA.tiktokUrl, "https://www.instagram.com/murmurmusicai"],
+    },
+  ],
 };
 
 /** Three real Murmur reviews, as written: one set large, two as notes beside it. The rest are on the Murmur page. */

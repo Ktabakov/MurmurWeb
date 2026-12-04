@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { PerfOverlay } from "@/components/perf-overlay";
+import { SITE_URL, STUDIO_PREVIEW } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -9,17 +10,14 @@ const inter = Inter({
   display: "swap",
 });
 
-/** Apex domain — matches where GitHub Pages serves the site (www redirects here). */
-const SITE_URL = "https://murmurapps.com";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Murmur Apps — On-device AI music apps for iPhone",
+    default: "Murmur Apps: AI Music, Song and Sleep Apps for iPhone",
     template: "%s | Murmur Apps",
   },
   description:
-    "Murmur Apps is a one-person studio in Germany making iPhone apps that create music right on your phone: Murmur for royalty-free instrumentals, Lala for personal songs with vocals. No cloud, no subscription.",
+    "Murmur Apps makes three iPhone apps that do their work on the phone itself: Murmur for royalty-free music, Lala for songs with vocals, Sloomo for sleep.",
   authors: [{ name: "Murmur Apps" }],
   creator: "Murmur Apps",
   publisher: "Murmur Apps",
@@ -27,18 +25,11 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Murmur Apps",
     locale: "en_US",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Murmur Apps — music made on your iPhone",
-      },
-    ],
+    images: [STUDIO_PREVIEW],
   },
   twitter: {
     card: "summary_large_image",
-    images: [`${SITE_URL}/og-image.png`],
+    images: [STUDIO_PREVIEW.url],
   },
   robots: {
     index: true,

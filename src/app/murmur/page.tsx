@@ -5,19 +5,19 @@ import { PlasmaOrb } from "@/components/plasma-orb";
 import { MurmurMark } from "@/components/murmur-mark";
 import { StyleCategoryGrid } from "@/components/style-category-grid";
 import { MoodPromptList } from "@/components/mood-prompt-list";
-import { FaqSection } from "@/components/faq-section";
+import { FaqSection, type FaqItem } from "@/components/faq-section";
 import { EngineSampleProvider, EngineToggle } from "@/components/engine-samples";
 import { ReviewList } from "@/components/review-list";
 import { SiteFooter } from "@/components/site-footer";
 import { BADGE_2_2, BADGE_2_2_SHORT, INLINE_2_2, after2_2 } from "@/lib/release";
 import { reviews } from "@/lib/reviews";
-import { MURMUR } from "@/lib/site";
+import { MURMUR, SERENADA } from "@/lib/site";
 
 // Murmur's own page (was the site's home page until the studio home went live at /).
 export const metadata: Metadata = {
-  title: { absolute: "Murmur — Compose Your Scene | Royalty-Free AI Music for Creators" },
+  title: { absolute: "Murmur: Royalty-Free AI Music for Videos, Made on iPhone" },
   description:
-    "Compose your scene on iPhone. Generate original, copyright-free soundtracks for YouTube, TikTok, Reels, indie games, and podcasts, score your own photos and videos, or go Live and stream music in real time. On-device, no subscription.",
+    "Royalty-free music for your videos, photos, games and podcasts, made on your iPhone, even offline. 3 free tracks a day. Pay once for Pro, no subscription.",
   category: "music",
   keywords: [
     "royalty-free AI music",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Murmur",
-    title: "Murmur — Compose Your Scene | Royalty-Free AI Music",
+    title: "Murmur: Royalty-Free AI Music for Videos",
     description:
       "Generate copyright-free soundtracks on iPhone — or go Live and DJ instrumental music in real time. Export WAV for YouTube, TikTok, games, and podcasts. On-device, no subscription.",
     url: "https://murmurapps.com/murmur/",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Murmur — Compose Your Scene | Royalty-Free AI Music",
+    title: "Murmur: Royalty-Free AI Music for Videos",
     description:
       "Original, copyright-free soundtracks on iPhone — plus Live mode for real-time instrumental music. For YouTube, TikTok, games, and podcasts. On-device, WAV export, no subscription.",
     images: ["https://murmurapps.com/og-image.png"],
@@ -97,7 +97,7 @@ const jsonLd = {
   "@type": "MobileApplication",
   name: APP_STORE_NAME,
   applicationCategory: "MusicApplication",
-  operatingSystem: "iOS",
+  operatingSystem: "iOS 26 or later",
   url: PAGE_URL,
   downloadUrl: APP_STORE_URL,
   description:
@@ -113,14 +113,14 @@ const jsonLd = {
     "Live mode — continuous instrumental music streamed in real time",
     "Live knob deck — DJ the mix with layer knobs while the music plays",
     "Export high-quality WAV files",
-    "170+ curated instrumental presets",
+    "200+ curated instrumental presets",
     "Custom scene prompts in your own words",
     ...after2_2([
       "Score mode — on-device soundtracks for your photos and videos",
       "Moments — 31 ready-made soundtracks for everyday scenes",
       "Story Worlds search — 40+ film and game moods by place, mood or scene",
     ]),
-    "App in English, German, French, Spanish, Portuguese and Japanese",
+    "App in 11 languages, with prompts translated on the device",
     "One-time purchase — no subscription",
     "Private — no cloud rendering",
   ],
@@ -131,7 +131,7 @@ const jsonLd = {
     price: "0",
     priceCurrency: "USD",
   },
-  inLanguage: ["en", "de", "fr", "es", "pt-BR", "ja"],
+  inLanguage: ["en", "de", "fr", "es", "pt-BR", "ja", "it", "ko", "pl", "uk", "zh-Hans"],
   publisher: {
     "@type": "Organization",
     name: "Murmur Apps",
@@ -168,7 +168,7 @@ const steps = [
     step: "02",
     title: "Murmur composes it",
     description:
-      "Orpheus writes an original instrumental in seconds, right on your iPhone, exactly as long as your video. Prompts in German, French, Spanish, Portuguese or Japanese are translated on the device first.",
+      "Orpheus writes an original instrumental in seconds, right on your iPhone, exactly as long as your video. Write your prompt in any of the app's 11 languages: it is translated on the device first.",
     accent: "#d4a8ff",
   },
   {
@@ -294,7 +294,7 @@ const examplePrompts = [
 
 const features = [
   {
-    title: "170+ curated styles",
+    title: "200+ curated styles",
     description:
       "From Cinematic and Electronic to Jazz and Ambient — each preset is tuned for background loops, menus, and reels.",
   },
@@ -316,7 +316,7 @@ const features = [
 ];
 
 const proPerks = [
-  "All 170+ presets",
+  "All 200+ presets",
   "Live mode — Go Live & DJ with the knob deck",
   "Extended Live sessions",
   "Custom scene prompts",
@@ -328,21 +328,21 @@ const proPerks = [
   "Model choice: Small, Base, and Large",
 ];
 
-const faqItems = [
+const faqItems: FaqItem[] = [
   {
     question: "What is the Orpheus engine?",
     answer:
-      "Orpheus is Murmur's newest music engine, powered by Stability AI. It composes a full 30-second track in seconds on recent iPhones and goes up to about 6 minutes per track — right on your iPhone, with no internet needed after a one-time download. Its model was trained on licensed and Creative Commons audio. Murmur's original Magenta RT engines are still there: they power Live mode and stay selectable as the Classic engine in Settings. Orpheus needs iOS 18 or later.",
+      "Orpheus is Murmur's newest music engine, powered by Stability AI. It composes a full 30-second track in seconds on recent iPhones and goes up to about 6 minutes per track — right on your iPhone, with no internet needed after a one-time download. Its model was trained on licensed and Creative Commons audio. Murmur's original Magenta RT engines are still there: they power Live mode and stay selectable as the Classic engine in Settings. Orpheus needs iOS 26 or later.",
   },
   {
     question: "How much does Murmur cost? Is there a free version?",
     answer:
-      "Murmur is free to download, and you get free tracks every day: with the Orpheus engine, three tracks a day up to 30 seconds, plus one free long track. Every track is royalty-free, free tier or Pro. Murmur Pro is a one-time purchase (a lifetime unlock, not a subscription) that opens the full studio: unlimited tracks up to 6 minutes each, all 170+ presets, custom scene prompts, Live mode, WAV export, and advanced controls. No monthly fees, ever — check the current price on the App Store.",
+      "Murmur is free to download, and you get free tracks every day: with the Orpheus engine, three tracks a day up to 30 seconds, plus one free long track. Every track is royalty-free, free tier or Pro. Murmur Pro is a one-time purchase (a lifetime unlock, not a subscription) that opens the full studio: unlimited tracks up to 6 minutes each, all 200+ presets, custom scene prompts, Live mode, WAV export, and advanced controls. No monthly fees, ever — check the current price on the App Store.",
   },
   {
     question: "Can Murmur make music for my videos and photos?",
     answer:
-      `Yes, with Score mode, ${INLINE_2_2}. Pick a photo or video and Murmur composes a soundtrack for it on your iPhone, exactly as long as your video. On iPhones with Apple Intelligence (iPhone 15 Pro or newer, iOS 27), Apple's on-device model looks at the scene and suggests three musical ideas that fit it. On other iPhones, Score still works: start from presets, Moments, Story Worlds, or your own words. You can keep or mix in the original sound, then save the finished video to Photos, share it, or post it to Instagram. Free scores cover photos and videos up to 30 seconds and carry a small "Made with Murmur" mark; Pro scores full-length videos without it. Your photos and videos never leave your iPhone. Score uses the Orpheus engine (iOS 18 or later).`,
+      `Yes, with Score mode, ${INLINE_2_2}. Pick a photo or video and Murmur composes a soundtrack for it on your iPhone, exactly as long as your video. On iPhones with Apple Intelligence (iPhone 15 Pro or newer, iOS 27), Apple's on-device model looks at the scene and suggests three musical ideas that fit it. On other iPhones, Score still works: start from presets, Moments, Story Worlds, or your own words. You can keep or mix in the original sound, then save the finished video to Photos, share it, or post it to Instagram. Free scores cover photos and videos up to 30 seconds and carry a small "Made with Murmur" mark; Pro scores full-length videos without it. Your photos and videos never leave your iPhone. Score uses the Orpheus engine (iOS 26 or later).`,
   },
   {
     question: "Can Murmur play music live, as it's being generated?",
@@ -352,12 +352,18 @@ const faqItems = [
   {
     question: "How long can Live mode run?",
     answer:
-      "Live sessions are limited to a few minutes at a time. Real-time generation is intensive — as your iPhone warms up, thermals can slow the engine to protect the chip. Murmur is built for jamming and capturing a take, not hour-long sets. Save your session to the Library before it ends. As future iPhones get faster and more efficient, Live mode will only get better.",
+      "Free sessions are 90 seconds, and you get three to try. With Pro, a session runs until you stop it or your iPhone gets too warm to keep up, usually after a few minutes. Real-time generation is hard work for the chip. Murmur is built for jamming and capturing a take, not hour-long sets. Save your session to the Library before it ends. As future iPhones get faster and more efficient, Live mode will only get better.",
+  },
+  {
+    question: "Which iPhones does Murmur work on?",
+    answer:
+      "Any iPhone with iOS 26 or later. iPhone 15 Pro and newer get the full Orpheus engine, a one-time download of about 2.1 GB. Older iPhones get Orpheus Small, a lighter version of about 1.2 GB with tracks up to 2 minutes, and iPhones with 4 GB of memory use the Classic engine. Wi-Fi is best for the download; after that Murmur works offline.",
   },
   {
     question: "Does Murmur generate vocals or lyrics?",
     answer:
-      "No. Murmur is a pure instrumental music generator. It is designed specifically to create high-quality background soundscapes, lo-fi beats, and cinematic loops that fit seamlessly under video production and indie games without vocal clutter.",
+      "No. Murmur is a pure instrumental music generator. It is designed specifically to create high-quality background soundscapes, lo-fi beats, and cinematic loops that fit seamlessly under video production and indie games without vocal clutter. For songs with singing, try our other app, Lala.",
+    link: { href: SERENADA.path, label: "Lala, the offline AI song maker" },
   },
   {
     question: "Can I use the music on YouTube or in my commercial game?",
@@ -392,7 +398,7 @@ const faqItems = [
   {
     question: "What makes Murmur different from other AI music generators?",
     answer:
-      "Most AI music tools render in the cloud, which means expensive GPU servers and costly monthly subscriptions. Murmur generates music on your iPhone instead — no cloud rendering, no expensive data servers to run, and no pricey subscription just to cover infrastructure. You get private, local generation with instrumental output, 170+ curated presets, and custom scene prompts powered by on-device AI.",
+      "Most AI music tools render in the cloud, which means expensive GPU servers and costly monthly subscriptions. Murmur generates music on your iPhone instead — no cloud rendering, no expensive data servers to run, and no pricey subscription just to cover infrastructure. You get private, local generation with instrumental output, 200+ curated presets, and custom scene prompts powered by on-device AI.",
   },
 ];
 
@@ -748,7 +754,7 @@ export default function Home() {
           <div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="h-8 w-1 rounded-full bg-gradient-to-b from-lilac to-gen-end" />
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">170+ curated styles</h2>
+              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">200+ curated styles</h2>
             </div>
             <p className="max-w-md text-sm text-murmur-text-2">
               Tap a category to hear a short preview. Cinematic, electronic, jazz, and more — built for background loops and edits.
@@ -882,9 +888,8 @@ export default function Home() {
                       Free to start
                     </span>
                     <p className="text-sm leading-relaxed text-murmur-text-2">
-                      Core presets with{" "}
-                      <span className="font-semibold text-white">unlimited generations</span>{" "}
-                      at a fixed track length.
+                      <span className="font-semibold text-white">3 tracks a day</span> up to 30
+                      seconds, plus one longer track to try. Royalty-free too.
                     </p>
                   </div>
                   <div className="hidden w-px self-stretch bg-murmur-border sm:block" />
@@ -899,8 +904,8 @@ export default function Home() {
                       </span>
                     </p>
                     <p className="text-sm leading-relaxed text-murmur-text-2">
-                      <span className="font-semibold text-white">Unlimited length</span>, all 170+
-                      presets, and custom scene prompts — no subscription.
+                      <span className="font-semibold text-white">Unlimited tracks</span> up to 6 minutes, all
+                      200+ presets, and custom scene prompts.
                     </p>
                   </div>
                 </div>

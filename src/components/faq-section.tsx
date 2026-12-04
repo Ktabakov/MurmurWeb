@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { clsx } from "clsx";
 
 export type FaqItem = {
   question: string;
   answer: string;
+  /** A related page, shown under the answer. */
+  link?: { href: string; label: string };
 };
 
 type FaqSectionProps = {
@@ -61,6 +64,11 @@ export function FaqSection({ items }: FaqSectionProps) {
               <div className="overflow-hidden">
                 <p className="border-t border-lilac/10 px-5 pb-5 pt-4 text-sm leading-relaxed text-murmur-text-2 sm:px-6 sm:pb-6 sm:text-base">
                   {item.answer}
+                  {item.link && (
+                    <Link href={item.link.href} tabIndex={isOpen ? 0 : -1} className="mt-3 block w-fit font-semibold text-lilac underline-offset-2 hover:underline">
+                      {item.link.label}
+                    </Link>
+                  )}
                 </p>
               </div>
             </div>

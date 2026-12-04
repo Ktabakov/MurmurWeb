@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "Impressum · Legal notice",
-  description: "Impressum (legal notice) for murmurapps.com and the apps Murmur and Lala, according to § 5 DDG.",
+  description: "Impressum (legal notice) for murmurapps.com and the apps Murmur, Lala and Sloomo, according to § 5 DDG.",
   alternates: { canonical: "https://murmurapps.com/impressum/" },
   // Required to exist and be reachable, not to rank. Keeps the name/address out of search results.
   robots: { index: false, follow: true },

@@ -63,7 +63,8 @@ export function SiteFooter({ variant = "studio" }: { variant?: Variant }) {
       title: "Contact",
       links: [
         { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, external: true },
-        { label: "TikTok", href: "https://www.tiktok.com/@murmur0827", external: true },
+        { label: "Murmur on TikTok", href: "https://www.tiktok.com/@murmur0827", external: true },
+        { label: "Lala on TikTok", href: SERENADA.tiktokUrl, external: true },
         { label: "Instagram", href: "https://www.instagram.com/murmurmusicai", external: true },
       ],
     },

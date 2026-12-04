@@ -3,25 +3,27 @@ import Link from "next/link";
 import { PhoneShot } from "@/components/phone-shot";
 import { SerenadaExamples, type SerenadaExample } from "@/components/serenada-examples";
 import { SiteFooter } from "@/components/site-footer";
-import { CONTACT_EMAIL, SERENADA, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, MURMUR, SERENADA, SITE_URL } from "@/lib/site";
 
 const PAGE_URL = `${SITE_URL}/lala/`;
+/** 1200×630, cut from the App Store header art (VocalSongApp/marketing/screenshots/creative/en-US). */
+const LINK_PREVIEW = `${SITE_URL}/lala/link-preview.jpg`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Lala: Offline AI Song Maker for iPhone. Text to song, private" },
+  title: { absolute: "Lala: Offline AI Song Maker for iPhone, with Real Vocals" },
   description:
-    "Type anything and hear it sung. Lala makes songs with real vocals on your iPhone: birthdays, pets, chats, your Monday. 23 languages. No account, no credits, pay once. iPhone 15 Pro and newer.",
+    "Type anything and hear it sung, with real vocals, made on your iPhone in 23 languages, even offline. 3 free songs a day, pay once for more. iPhone 15 Pro and newer.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
     siteName: "Lala",
-    title: "Lala — Type anything. Hear it sung.",
+    title: "Lala: Type anything. Hear it sung.",
     description:
       "Songs with real vocals about anyone or anything, written and sung on your iPhone. No credits, no account, your words stay on the phone.",
     url: PAGE_URL,
-    images: [{ url: `${SITE_URL}/lala/icon-512.png`, width: 512, height: 512, alt: "Lala app icon" }],
+    images: [{ url: LINK_PREVIEW, width: 1200, height: 630, alt: "Lala: type anything, hear it sung. Two iPhones with a song about a cat and a birthday song" }],
   },
-  twitter: { card: "summary", images: [`${SITE_URL}/lala/icon-512.png`] },
+  twitter: { card: "summary_large_image", images: [LINK_PREVIEW] },
   icons: { apple: "/lala/apple-icon.png" },
   // Smart App Banner only once the app is live.
   ...(SERENADA.IS_RELEASED ? { itunes: { appId: SERENADA.appId } } : {}),
@@ -243,6 +245,18 @@ const faq: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "I need music for a video. Is Lala right for that?",
+    a: (
+      <>
+        Lala is for songs with singing. For background music for videos, photos and games, try{" "}
+        <Link href={MURMUR.path} className="font-semibold text-sr-verm underline-offset-2 hover:underline">
+          Murmur
+        </Link>
+        , our app for royalty-free instrumentals. It also runs on your iPhone.
+      </>
+    ),
+  },
+  {
     q: "Which AI model sings?",
     a: (
       <>
@@ -274,9 +288,12 @@ const jsonLd = {
   applicationCategory: "MusicApplication",
   operatingSystem: "iOS 26 or later",
   url: PAGE_URL,
+  ...(SERENADA.IS_RELEASED
+    ? { downloadUrl: SERENADA.appStoreUrl, sameAs: [SERENADA.appStoreUrl, SERENADA.tiktokUrl], offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } }
+    : {}),
+  image: LINK_PREVIEW,
   description:
     "Type anything and hear it sung. Songs with real vocals, made fully on your iPhone. 23 languages, no account, no credits, one-time purchase.",
-  inLanguage: "en",
   publisher: { "@type": "Organization", name: "Murmur Apps", url: `${SITE_URL}/` },
 };
 
@@ -339,9 +356,9 @@ export default function SerenadaPage() {
               Type anything. Hear it sung.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-sr-ink-soft sm:text-xl">
-              Your cat, your Monday, your best friend&rsquo;s birthday. Type one line and Lala sings
-              it, with real vocals, right on your iPhone. No credits, no account, and your words never
-              leave the phone.
+              Lala is an offline AI song maker. Type one line about your cat, your Monday or your best
+              friend&rsquo;s birthday, and Lala sings it with real vocals, right on your iPhone. Your
+              words never leave the phone.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <PrimaryCta />
