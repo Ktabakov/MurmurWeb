@@ -65,9 +65,9 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Is it really free?",
     a: (
       <>
-        Yes. Free forever: 6 sounds, 2 long lullabies, 2 bedtime stories, 3 mixes, the bedtime routine and
-        your sloth. No ads and no account. Sloomo Pro adds every sound, every story in both voices, the
-        whole 20-minute music library and a new dream world every few weeks.
+        Yes. Free forever: 11 sounds, 2 dream worlds, 2 bedtime stories, 9 mixes, alarms, the snore check
+        and your sloth. No ads and no account. Sloomo Pro adds every sound, every story in both voices, the
+        whole music library and new dream worlds, added regularly.
       </>
     ),
   },
@@ -388,7 +388,7 @@ export default function SloomoPage() {
                   <dt className="font-display text-xl font-semibold">Free forever</dt>
                   <dd className="font-display mt-1 text-4xl font-bold">€0</dd>
                   <dd className="mt-4 text-lg leading-relaxed">
-                    6 sounds, 2 long lullabies, 2 bedtime stories, 3 mixes, your routine and your sloth.
+                    11 sounds, 2 dream worlds, 2 bedtime stories, 9 mixes, alarms, snore check and your sloth.
                   </dd>
                 </div>
                 <div className="rounded-[28px] bg-sl-moon p-6 text-sl-ink sm:p-7">
@@ -397,8 +397,8 @@ export default function SloomoPage() {
                     {SLOOMO.priceYear} <span className="text-xl font-semibold">a year</span>
                   </dd>
                   <dd className="mt-4 text-lg leading-relaxed">
-                    7 days free, or {SLOOMO.priceMonth} a month. Every sound and story, the music library, and a new dream
-                    world every few weeks.
+                    7 days free, or {SLOOMO.priceMonth} a month. Every sound and story, the music library, and new dream
+                    worlds, added regularly.
                   </dd>
                 </div>
               </dl>
