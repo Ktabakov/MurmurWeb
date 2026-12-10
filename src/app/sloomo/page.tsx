@@ -67,7 +67,7 @@ const faq: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Yes. Free forever: 11 sounds, 2 dream worlds, 2 bedtime stories, 9 mixes, alarms, the snore check
-        and your sloth. No ads and no account. Sloomo Pro adds every sound, every story in both voices, the
+        and your sloth. No ads and no account. Sloomo Pro adds every sound, every story in several voices, the
         whole music library and new dream worlds, added regularly.
       </>
     ),
