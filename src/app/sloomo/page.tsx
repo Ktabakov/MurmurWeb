@@ -400,6 +400,9 @@ export default function SloomoPage() {
                     7 days free, or {SLOOMO.priceMonth} a month. Every sound and story, the music library, and new dream
                     worlds, added regularly.
                   </dd>
+                  <dd className="mt-3 text-base font-semibold opacity-80">
+                    Early-bird launch price: join now and you keep it, even when prices go up for new members.
+                  </dd>
                 </div>
               </dl>
             </div>
