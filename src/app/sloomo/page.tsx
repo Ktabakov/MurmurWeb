@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { SloomoWordmark } from "@/components/sloomo/wordmark";
 import { Fredoka, Nunito } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { Band, Cloud, Hill, Star, Tree } from "@/components/sloomo/moonlit";
@@ -239,7 +240,7 @@ export default function SloomoPage() {
               <header className="page-shell flex items-center justify-between gap-4 py-4 sm:py-5">
                 <Link href={SLOOMO.path} className="flex items-center gap-2.5">
                   <img src="/sloomo/icon.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-[28%]" />
-                  <span className="font-display text-2xl font-bold">Sloomo</span>
+                  <SloomoWordmark className="text-[1.7rem]" />
                 </Link>
                 <nav className="sl-hero-nav flex items-center gap-5 text-base font-bold sm:gap-7" aria-label="Sloomo">
                   <a href="#features" className="hidden underline-offset-4 hover:underline sm:inline">Features</a>

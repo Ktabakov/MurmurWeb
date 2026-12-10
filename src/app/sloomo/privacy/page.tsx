@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Fredoka } from "next/font/google";
 import Link from "next/link";
+import { SloomoWordmark } from "@/components/sloomo/wordmark";
 import { SiteFooter } from "@/components/site-footer";
 import { CONTACT_EMAIL, SITE_URL, SLOOMO } from "@/lib/site";
 
@@ -48,14 +50,16 @@ function A({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["700"], variable: "--font-sl-display", display: "swap" });
+
 export default function SloomoPrivacyPage() {
   return (
-    <div className="theme-sloomo flex min-h-screen flex-col bg-sl-night font-rounded text-sl-text">
+    <div className={`theme-sloomo ${fredoka.variable} flex min-h-screen flex-col bg-sl-night font-rounded text-sl-text`}>
       <header className="border-b border-sl-line">
         <div className="page-shell flex items-center justify-between gap-4 py-3">
           <Link href={SLOOMO.path} className="flex items-center gap-2.5">
             <img src="/sloomo/icon.webp" alt="" width={36} height={36} className="h-9 w-9 rounded-[28%]" />
-            <span className="text-xl font-extrabold tracking-tight">Sloomo</span>
+            <SloomoWordmark className="text-2xl" />
           </Link>
           <Link href={SLOOMO.path} className="text-sm font-bold text-sl-soft transition-colors hover:text-sl-moon">
             ← Back to Sloomo

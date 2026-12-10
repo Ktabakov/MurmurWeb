@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Familjen_Grotesk, Fredoka, Nunito } from "next/font/google";
+import { SloomoWordmark } from "@/components/sloomo/wordmark";
 import { HomeAudioProvider, LalaPlay, MurmurClip, SloomoNight, Tracklist } from "@/components/home/home-audio";
 import { SiteFooter } from "@/components/site-footer";
 import { reviews, type Review } from "@/lib/reviews";
@@ -264,9 +265,7 @@ export default function StudioHome() {
               <div>
                 <div className="flex items-center gap-3.5">
                   <img src="/sloomo/icon.webp" alt="" width={56} height={56} className="h-14 w-14 rounded-[28%]" />
-                  <h2 id="sloomo-name" className="home-sl-display text-4xl font-semibold">
-                    Sloomo
-                  </h2>
+                  <SloomoWordmark as="h2" id="sloomo-name" className="text-[2.6rem]" />
                 </div>
                 <p className="home-sl-display mt-6 max-w-[16ch] text-[2.2rem] font-semibold leading-[1.08] sm:text-5xl">
                   Pip the sloth goes to bed with you.

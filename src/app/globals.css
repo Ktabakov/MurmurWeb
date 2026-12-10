@@ -1259,3 +1259,27 @@ html:has(.home-frame) body {
     transition: none;
   }
 }
+
+/* Sloomo wordmark (components/sloomo/wordmark.tsx): same look as the app's logo. */
+.sl-wordmark {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sl-display), var(--font-rounded);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff3e0;
+  text-shadow: 0 0 0.22em rgb(244 213 141 / 0.55);
+  padding-right: 0.55em;
+}
+.sl-wordmark-z {
+  position: absolute;
+  top: -0.05em;
+  right: 0;
+  color: #f4d58d;
+  /* a faint dark edge: invisible on the night sky, keeps the z's readable on the light dusk header */
+  text-shadow: 0 0 0.12em rgb(51 38 15 / 0.45);
+  font-weight: 700;
+}
+.sl-wordmark-z > span { position: absolute; }
+.sl-wordmark-z > span:first-child { font-size: 0.33em; right: 0.5em; top: 0.45em; }
+.sl-wordmark-z > span:last-child { font-size: 0.24em; right: 0.05em; top: 0em; }
