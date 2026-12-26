@@ -1,13 +1,23 @@
+import Image from "next/image";
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
-import { PhoneShot } from "@/components/phone-shot";
-import { SerenadaExamples, type SerenadaExample } from "@/components/serenada-examples";
-import { SiteFooter } from "@/components/site-footer";
 import { CONTACT_EMAIL, MURMUR, SERENADA, SITE_URL } from "@/lib/site";
+import {
+  Shell,
+  Install,
+  Record,
+  Play,
+  Timeline,
+  Word,
+  Questions,
+  Close,
+  Tour,
+  Cross,
+  cat,
+} from "@/components/studio/shell";
 
 const PAGE_URL = `${SITE_URL}/lala/`;
-/** 1200×630, cut from the App Store header art (VocalSongApp/marketing/screenshots/creative/en-US). */
-const LINK_PREVIEW = `${SITE_URL}/lala/link-preview.jpg`;
+
+const LINK_PREVIEW = `${SITE_URL}/studio/art/lala-share.png`;
 
 export const metadata: Metadata = {
   title: { absolute: "Lala: Offline AI Song Maker for iPhone, with Real Vocals" },
@@ -21,25 +31,25 @@ export const metadata: Metadata = {
     description:
       "Songs with real vocals about anyone or anything, written and sung on your iPhone. No credits, no account, your words stay on the phone.",
     url: PAGE_URL,
-    images: [{ url: LINK_PREVIEW, width: 1200, height: 630, alt: "Lala: type anything, hear it sung. Two iPhones with a song about a cat and a birthday song" }],
+    images: [
+      {
+        url: LINK_PREVIEW,
+        width: 1200,
+        height: 630,
+        alt: "Lala: type anything, hear it sung. A record cover for Luna, a cat who sings at five in the morning",
+      },
+    ],
   },
   twitter: { card: "summary_large_image", images: [LINK_PREVIEW] },
   icons: { apple: "/lala/apple-icon.png" },
   // Smart App Banner only once the app is live.
   ...(SERENADA.IS_RELEASED ? { itunes: { appId: SERENADA.appId } } : {}),
 };
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6efe3" },
-    { media: "(prefers-color-scheme: dark)", color: "#15120f" },
-  ],
-  colorScheme: "light dark",
-};
+export const viewport: Viewport = { themeColor: "#fcf4e5", colorScheme: "light" };
 
 /** Example songs made with the app's own engine and settings (1 minute, best of 3 takes by words actually sung;
  * long intros trimmed for the web). Sources: VocalSongApp/work/examples-v3/listen. */
-const examples: SerenadaExample[] = [
+const examples = [
   {
     id: "cat-en",
     title: "Luna, 5 AM",
@@ -125,46 +135,65 @@ const examples: SerenadaExample[] = [
     src: "/lala/examples/anime-ja.m4a",
   },
 ];
-
-const steps = [
-  {
-    n: "1",
-    title: "Type an idea",
-    text: "One line is enough: your cat, your job, a birthday. Add a name and it gets sung in the chorus. Or tap one of the ready ideas, or paste a chat or a poem.",
-    shot: "/lala/screens/03-create.webp",
-    alt: "Lala create screen: 'What's the song about?' with an idea field and idea cards Birthday, Birthday roast, My pet, Text to song, Love song, My day",
-  },
-  {
-    n: "2",
-    title: "Lala writes and sings it",
-    text: "Lyrics are drafted on your iPhone, and you can change every word. In some languages you write the words yourself. Then the song is sung with real vocals: female, male or a duet, in the style and language you pick.",
-    shot: "/lala/screens/10-lyrics.webp",
-    alt: "Lala lyrics screen: big serif lyric lines over the song's cover colour",
-  },
-  {
-    n: "3",
-    title: "Send it",
-    text: "One tap makes a lyric video with the song's cover, ready for WhatsApp, Stories or Reels. Or send just the audio. Every song is saved in My Songs.",
-    shot: "/lala/screens/06-player-example.webp",
-    alt: "Lala player: 'Happy Birthday, Mia' on a turntable, with the lyrics and a 'Send to Mia' button",
-  },
-];
-
 const languages = [
-  "English", "German", "Bulgarian", "Spanish", "French", "Italian", "Portuguese", "Dutch", "Polish",
-  "Romanian", "Greek", "Turkish", "Ukrainian", "Russian", "Swedish", "Japanese", "Korean", "Chinese",
-  "Hindi", "Indonesian", "Vietnamese", "Thai", "Arabic",
+  "English",
+  "German",
+  "Bulgarian",
+  "Spanish",
+  "French",
+  "Italian",
+  "Portuguese",
+  "Dutch",
+  "Polish",
+  "Romanian",
+  "Greek",
+  "Turkish",
+  "Ukrainian",
+  "Russian",
+  "Swedish",
+  "Japanese",
+  "Korean",
+  "Chinese",
+  "Hindi",
+  "Indonesian",
+  "Vietnamese",
+  "Thai",
+  "Arabic",
 ];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: SERENADA.storeName,
+  applicationCategory: "MusicApplication",
+  operatingSystem: "iOS 26 or later",
+  url: PAGE_URL,
+  ...(SERENADA.IS_RELEASED
+    ? {
+        downloadUrl: SERENADA.appStoreUrl,
+        sameAs: [SERENADA.appStoreUrl, SERENADA.tiktokUrl],
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      }
+    : {}),
+  image: LINK_PREVIEW,
+  description:
+    "Type anything and hear it sung. Songs with real vocals, made fully on your iPhone. 23 languages, no account, no credits, one-time purchase.",
+  publisher: { "@type": "Organization", name: "Murmur Apps", url: `${SITE_URL}/` },
+};
 
+const lengths = ["0:53", "0:52", "0:55", "0:53", "0:52", "0:52"];
 const faq: { q: string; a: React.ReactNode }[] = [
+  {
+    q: "Can I use my own lyrics?",
+    a: "Yes. Paste your words, or give Lala an idea and edit the draft before it sings. Automatic drafting depends on Apple Intelligence and language support. In some languages you write the lyrics yourself.",
+  },
   {
     q: "Does it really run on my iPhone?",
     a: (
       <>
-        Yes. The singing model runs on your iPhone&rsquo;s chip; no server makes your song. On first
-        launch Lala downloads its music studio once (about 2.6 GB, Wi-Fi recommended; the app
-        tells you the size before it starts). After that it works offline. On an iPhone 17 Pro a
-        1-minute song takes about 20 seconds.
+        Yes. The singing model runs on your iPhone&rsquo;s chip; no server makes your song. On first launch
+        Lala downloads its music studio once (about 2.6 GB, Wi-Fi recommended; the app tells you the size
+        before it starts). After that it works offline. On an iPhone 17 Pro a 1-minute song takes about 20
+        seconds.
       </>
     ),
   },
@@ -172,8 +201,8 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Which iPhones does it work on?",
     a: (
       <>
-        iPhone 15 Pro and newer, with iOS 26 or later. Singing a song needs the memory and chip of
-        these iPhones, so the App Store won&rsquo;t offer Lala on older models.
+        iPhone 15 Pro and newer, with iOS 26 or later. Singing a song needs the memory and chip of these
+        iPhones, so the App Store won&rsquo;t offer Lala on older models.
       </>
     ),
   },
@@ -181,14 +210,10 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Is it private?",
     a: (
       <>
-        Yes. There is no account. Names, the things you write about someone, lyrics and songs are
-        made and kept on your iPhone and are never uploaded. The app can send anonymous usage
-        statistics (a new random ID each launch, never your words or songs), and you can switch that
-        off in Settings. Details in the{" "}
-        <Link href={SERENADA.privacyPath} className="font-semibold text-sr-verm underline-offset-2 hover:underline">
-          privacy policy
-        </Link>
-        .
+        Yes. There is no account. Names, the things you write about someone, lyrics and songs are made and
+        kept on your iPhone and are never uploaded. The app can send anonymous usage statistics (a new random
+        ID each launch, never your words or songs), and you can switch that off in Settings. Details in the{" "}
+        <a href={SERENADA.privacyPath}>privacy policy</a>.
       </>
     ),
   },
@@ -196,8 +221,8 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "How long can a song be?",
     a: (
       <>
-        Free songs are up to 1 minute. With the one-time unlock you can make songs of 2, 3, 5 or 10
-        minutes. Long songs take a few minutes to make, and Lala needs to stay open while it sings.
+        Free songs are up to 1 minute. With the one-time unlock you can make songs of 2, 3, 5 or 10 minutes.
+        Long songs take a few minutes to make, and Lala needs to stay open while it sings.
       </>
     ),
   },
@@ -205,8 +230,8 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Does it sing my lyrics word for word?",
     a: (
       <>
-        Mostly, but not always. Like every AI singer, it sometimes skips or changes a few words, and
-        every take is a little different. If a line matters, make another take or keep the lyrics short.
+        Mostly, but not always. Like every AI singer, it sometimes skips or changes a few words, and every
+        take is a little different. If a line matters, make another take or keep the lyrics short.
       </>
     ),
   },
@@ -214,23 +239,26 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Are my chats uploaded?",
     a: (
       <>
-        No. Text you type or paste is turned into a song on your iPhone. No server reads it. You can
-        check: switch on airplane mode and make a song.
+        No. Text you type or paste is turned into a song on your iPhone. No server reads it. You can check:
+        switch on airplane mode and make a song.
       </>
     ),
   },
   {
     q: "Which languages can it sing?",
-    a: <>Lala sings in 23 languages: {languages.join(", ")}. You can also write your own lyrics in any of them.</>,
+    a: (
+      <>
+        Lala sings in 23 languages: {languages.join(", ")}. You can also write your own lyrics in any of them.
+      </>
+    ),
   },
   {
     q: "How much does it cost?",
     a: (
       <>
-        Free: 3 new songs a day, up to 1 minute each, forever. New takes and redos of a song
-        don&rsquo;t count. One purchase of {SERENADA.price} (or the local price in your country)
-        unlocks unlimited songs up to 10 minutes and lyric videos without the Lala end card. It is
-        not a subscription.
+        Free: 3 new songs a day, up to 1 minute each, forever. New takes and redos of a song don&rsquo;t
+        count. One purchase of {SERENADA.price} (or the local price in your country) unlocks unlimited songs
+        up to 10 minutes and lyric videos without the Lala end card. It is not a subscription.
       </>
     ),
   },
@@ -238,9 +266,9 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Can I use the songs anywhere?",
     a: (
       <>
-        The songs are yours to share and use. They are marked as AI-generated in the audio file and
-        in the lyric videos. Please don&rsquo;t use them to imitate real artists or pass them off as
-        human recordings; Lala won&rsquo;t sing &ldquo;in the voice of&rdquo; a real singer.
+        The songs are yours to share and use. They are marked as AI-generated in the audio file and in the
+        lyric videos. Please don&rsquo;t use them to imitate real artists or pass them off as human
+        recordings; Lala won&rsquo;t sing &ldquo;in the voice of&rdquo; a real singer.
       </>
     ),
   },
@@ -249,10 +277,7 @@ const faq: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Lala is for songs with singing. For background music for videos, photos and games, try{" "}
-        <Link href={MURMUR.path} className="font-semibold text-sr-verm underline-offset-2 hover:underline">
-          Murmur
-        </Link>
-        , our app for royalty-free instrumentals. It also runs on your iPhone.
+        <a href={MURMUR.path}>Murmur</a>, our app for royalty-free instrumentals. It also runs on your iPhone.
       </>
     ),
   },
@@ -260,8 +285,8 @@ const faq: { q: string; a: React.ReactNode }[] = [
     q: "Which AI model sings?",
     a: (
       <>
-        ACE-Step 1.5, an open-source music model. Its makers say it was trained on licensed,
-        royalty-free and synthetic music. Lala runs it on your iPhone, adapted for Apple silicon.
+        ACE-Step 1.5, an open-source music model. Its makers say it was trained on licensed, royalty-free and
+        synthetic music. Lala runs it on your iPhone, adapted for Apple silicon.
       </>
     ),
   },
@@ -272,232 +297,233 @@ const faq: { q: string; a: React.ReactNode }[] = [
     ) : (
       <>
         Lala is in testing now. Want to try it early on TestFlight? Email{" "}
-        <a href={SERENADA.waitlistMailto} className="font-semibold text-sr-verm underline-offset-2 hover:underline">
-          {CONTACT_EMAIL}
-        </a>{" "}
-        with your iPhone model and you&rsquo;ll get an invite when testing opens up.
+        <a href={SERENADA.waitlistMailto}>{CONTACT_EMAIL}</a> with your iPhone model and you&rsquo;ll get an
+        invite when testing opens up.
       </>
     ),
   },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  name: SERENADA.storeName,
-  applicationCategory: "MusicApplication",
-  operatingSystem: "iOS 26 or later",
-  url: PAGE_URL,
-  ...(SERENADA.IS_RELEASED
-    ? { downloadUrl: SERENADA.appStoreUrl, sameAs: [SERENADA.appStoreUrl, SERENADA.tiktokUrl], offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } }
-    : {}),
-  image: LINK_PREVIEW,
-  description:
-    "Type anything and hear it sung. Songs with real vocals, made fully on your iPhone. 23 languages, no account, no credits, one-time purchase.",
-  publisher: { "@type": "Organization", name: "Murmur Apps", url: `${SITE_URL}/` },
-};
+const steps = [
+  {
+    id: "idea",
+    name: "Start",
+    body: "Pick Birthday and add Mia’s name for the chorus. Type an inside joke, a memory or a few lines of your own.",
+    file: "/lala/screens/03-create.webp",
+    alt: "Occasions and song starters in Lala",
+  },
+  {
+    id: "lyrics",
+    name: "Lyrics",
+    body: "Edit the draft and pick a style. Choose a female voice, a male voice or a duet. Follow along as Lala sings Mia’s name.",
+    file: "/lala/screens/10-lyrics.webp",
+    alt: "The words highlighted as Happy Birthday, Mia plays",
+  },
+  {
+    id: "send",
+    name: "Share",
+    body: "Send Mia the audio or a lyric video with cover art for WhatsApp, Stories or Reels. Every song is saved in My Songs.",
+    file: "/lala/screens/06-player-example.webp",
+    alt: "Happy Birthday, Mia on the Lala player",
+  },
+];
 
-function PrimaryCta({ className = "" }: { className?: string }) {
-  const base =
-    "inline-flex items-center justify-center rounded-full bg-sr-verm px-7 py-4 text-base font-bold text-sr-on-verm transition-opacity hover:opacity-90";
-  return SERENADA.IS_RELEASED ? (
-    <a href={SERENADA.appStoreUrl} target="_blank" rel="noopener noreferrer" className={`${base} ${className}`}>
-      Download on the App Store
-    </a>
-  ) : (
-    <a href={SERENADA.waitlistMailto} className={`${base} ${className}`}>
-      Join the TestFlight
-    </a>
-  );
-}
+const singles = examples.map((song, i) => ({
+  ...song,
+  length: lengths[i],
+  chorus: song.lyrics.split("[chorus]\n")[1]?.split("\n\n")[0] ?? song.lyrics,
+  label: ["Luna, 5 AM", "The Last Slice", "Montag", "Ay, Pablo", "Leg Day", "Before the Bell"][i],
+}));
 
-export default function SerenadaPage() {
+export default function LalaPage() {
   return (
-    <div className="theme-serenada flex min-h-screen flex-col bg-sr-paper text-sr-ink">
+    <Shell page="lala">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <header className="sticky top-0 z-40 border-b border-sr-line bg-sr-paper/90 backdrop-blur-md">
-        <div className="page-shell flex items-center justify-between gap-4 py-3">
-          <Link href={SERENADA.path} className="flex items-center gap-2.5">
-            <img src="/lala/icon.webp" alt="" width={36} height={36} className="h-9 w-9 rounded-[28%]" />
-            <span className="font-serif text-xl font-extrabold tracking-tight">Lala</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-sm font-semibold text-sr-ink-soft sm:gap-6" aria-label="Lala">
-            <Link href="/" className="hidden transition-colors hover:text-sr-verm md:inline">
-              ← All apps
-            </Link>
-            <a href="#examples" className="hidden transition-colors hover:text-sr-verm sm:inline">
-              Examples
-            </a>
-            <a href="#how" className="hidden transition-colors hover:text-sr-verm sm:inline">
-              How it works
-            </a>
-            <a href="#faq" className="hidden transition-colors hover:text-sr-verm sm:inline">
-              FAQ
-            </a>
-            <a
-              href={SERENADA.IS_RELEASED ? SERENADA.appStoreUrl : SERENADA.waitlistMailto}
-              className="rounded-full bg-sr-verm px-4 py-2 text-sm font-bold text-sr-on-verm transition-opacity hover:opacity-90"
-            >
-              {SERENADA.IS_RELEASED ? "Get the app" : "Join TestFlight"}
-            </a>
-          </nav>
+      <section className="ma-shell ma-intro">
+        <div className="ma-pitch">
+          <Word app="lala" />
+          <h1>
+            Type anything.
+            <br />
+            <em>Hear it sung.</em>
+          </h1>
+          <p>
+            Turn an idea or your own lyrics into a song with vocals in 23 languages. Made on your iPhone, even
+            offline.
+          </p>
+          <div className="ma-get">
+            <Install app="lala" />
+            <span>
+              {SERENADA.IS_RELEASED ? "3 free songs a day" : "Email for TestFlight"}
+              <br />
+              iPhone 15 Pro or newer
+            </span>
+          </div>
         </div>
-      </header>
-
-      <main className="flex-1">
-        {/* HERO */}
-        <section className="page-shell grid grid-cols-1 items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-20">
+        <div className="ma-single">
+          <Record
+            source={cat}
+            name="Luna, 5 AM"
+            art="cat-en"
+            alt="A cat sings at five in the morning beside a ringing alarm clock"
+          />
           <div>
-            <p className="sr-stamp-sm inline-flex -rotate-1 rounded-md border-2 border-sr-ink bg-sr-mari px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#1b1712]">
-              Sung on your iPhone
-            </p>
-            <h1 className="mt-6 font-serif text-[2.9rem] font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
-              Type anything. Hear it sung.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-sr-ink-soft sm:text-xl">
-              Lala is an offline AI song maker. Type one line about your cat, your Monday or your best
-              friend&rsquo;s birthday, and Lala sings it with real vocals, right on your iPhone. Your
-              words never leave the phone.
-            </p>
-            <p className="mt-6 text-base font-bold">For iPhone 15 Pro and newer.</p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <PrimaryCta />
-              <a
-                href="#examples"
-                className="inline-flex items-center justify-center rounded-full border-2 border-sr-ink px-7 py-3.5 text-base font-bold transition-colors hover:bg-sr-ink/5"
+            <h2>Luna, 5 AM</h2>
+            <p>“My cat Luna screams for breakfast at five.”</p>
+          </div>
+          <Timeline name="Luna, 5 AM" src={cat} total={lengths[0]} />
+        </div>
+      </section>
+      <section id="examples" className="ma-songs">
+        <div className="ma-shell ma-section">
+          <div className="ma-splitline">
+            <h2>The songbook.</h2>
+            <p>Tap a cover to hear the song, read the lyrics and see the original idea.</p>
+          </div>
+          <div className="ma-singles" role="group" aria-label="Songs">
+            {singles.map((song, i) => (
+              <button
+                key={song.id}
+                data-track={song.src}
+                data-name={song.title}
+                data-song={song.id}
+                aria-pressed={i === 1}
+                aria-label={"Play " + song.title}
               >
-                Hear example songs
-              </a>
-            </div>
-            {!SERENADA.IS_RELEASED && (
-              <p className="mt-4 text-xs text-sr-ink-soft">Join the TestFlight opens an email. Tell us your iPhone model.</p>
-            )}
-          </div>
-          <div className="mx-auto w-full max-w-[300px] lg:max-w-[340px]">
-            <PhoneShot
-              src="/lala/screens/01-welcome.webp"
-              alt="Lala welcome screen: 'A song about anything. Or anyone.', with example songs for Mia, Lena and others, and a 'Make my first song' button"
-              className="rotate-2 shadow-[10px_10px_0_0_var(--sr-ink)]"
-              priority
-            />
-          </div>
-        </section>
-
-        {/* EXAMPLES */}
-        <section id="examples" className="scroll-mt-20 border-y border-sr-line bg-sr-card/60">
-          <div className="page-shell py-16 sm:py-24">
-            <div className="mb-10 max-w-2xl sm:mb-14">
-              <h2 className="font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">Hear what it makes</h2>
-              <p className="mt-4 text-lg leading-relaxed text-sr-ink-soft">
-                Real songs made with Lala&rsquo;s engine on a Mac, with the same settings as the app:
-                a cat, a pizza, a Monday, a late friend, leg day and an anime-style school morning.
-              </p>
-            </div>
-            <SerenadaExamples examples={examples} />
-          </div>
-        </section>
-
-        {/* HOW IT WORKS */}
-        <section id="how" className="page-shell scroll-mt-20 py-16 sm:py-24">
-          <h2 className="font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">Three steps to a song</h2>
-          <ol className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
-            {steps.map((s) => (
-              <li key={s.n} className="flex flex-col">
-                <span className="sr-stamp-sm flex h-11 w-11 items-center justify-center rounded-full border-2 border-sr-ink bg-sr-mari font-serif text-xl font-extrabold text-[#1b1712]">
-                  {s.n}
+                <span className="ma-cover">
+                  <Image
+                    unoptimized
+                    src={"/studio/art/" + song.id + ".webp"}
+                    alt=""
+                    width="448"
+                    height="448"
+                    loading="lazy"
+                  />
+                  <Play />
                 </span>
-                <h3 className="mt-5 font-serif text-2xl font-bold">{s.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-sr-ink-soft sm:text-base">{s.text}</p>
-                <PhoneShot src={s.shot} alt={s.alt} className="mx-auto mt-8 w-full max-w-[260px]" />
-              </li>
+                <b>{song.label}</b>
+                <small>{song.style}</small>
+              </button>
             ))}
-          </ol>
-        </section>
-
-        {/* TEXT TO SONG */}
-        <section className="border-y border-sr-line bg-sr-card/60">
-          <div className="page-shell grid grid-cols-1 items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-sr-verm">Text to song</p>
-              <h2 className="mt-3 font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">Paste a chat. Hear it sung.</h2>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-sr-ink-soft">
-                Paste a chat, a poem or a note and Lala sings it. Other song apps send your text to
-                their servers. Lala can&rsquo;t: the song is made on your iPhone, even in airplane mode.
-              </p>
-            </div>
-            <ul className="space-y-3 text-[15px] leading-relaxed text-sr-ink-soft">
-              <li className="rounded-2xl border border-sr-line bg-sr-paper p-4"><span className="font-semibold text-sr-ink">Sam:</span> did you take my charger again</li>
-              <li className="rounded-2xl border border-sr-line bg-sr-paper p-4"><span className="font-semibold text-sr-ink">Alex:</span> borrowed. big difference</li>
-              <li className="rounded-2xl border border-sr-line bg-sr-paper p-4"><span className="font-semibold text-sr-ink">Sam:</span> that&rsquo;s the third one this month</li>
-            </ul>
           </div>
-        </section>
-
-        {/* PRICE */}
-        <div className="pt-16 sm:pt-24" />
-        <section className="page-shell pb-16 sm:pb-24">
-          <div className="sr-stamp grid grid-cols-1 gap-8 rounded-[28px] border-2 border-sr-ink bg-sr-card p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-            <div>
-              <h2 className="font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">
-                Pay once. Sing forever.
-              </h2>
-              <p className="mt-4 max-w-lg text-lg leading-relaxed text-sr-ink-soft">
-                Most song apps sell credits or subscriptions, because their servers cost money for
-                every song. Lala sings on your iPhone, so there is nothing to meter.
-              </p>
-            </div>
-            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-sr-line bg-sr-paper p-5">
-                <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-sr-ink-soft">Free</dt>
-                <dd className="mt-2 font-serif text-2xl font-extrabold">€0</dd>
-                <dd className="mt-2 text-sm leading-relaxed text-sr-ink-soft">
-                  3 new songs a day, up to 1 minute each. Forever.
-                </dd>
-              </div>
-              <div className="rounded-2xl border-2 border-sr-verm bg-sr-paper p-5">
-                <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-sr-verm">Unlock, once</dt>
-                <dd className="mt-2 font-serif text-2xl font-extrabold">{SERENADA.price}</dd>
-                <dd className="mt-2 text-sm leading-relaxed text-sr-ink-soft">
-                  Unlimited songs up to 10 minutes, and lyric videos without the end card. One payment.
-                </dd>
-              </div>
-            </dl>
+          <div id="song-lyrics" className="ma-story">
+            {singles.map((song, i) => (
+              <article key={song.id} data-words={song.id} hidden={i !== 1}>
+                <div className="ma-notes">
+                  <p className="ma-kicker">The idea</p>
+                  <p>{song.about}</p>
+                  <h3 lang={song.language}>{song.title}</h3>
+                  <p>
+                    {song.style} · {song.languageName} · {song.voice.toLowerCase()} voice
+                  </p>
+                  <Timeline name={song.title} src={song.src} total={song.length} />
+                </div>
+                <div className="ma-insert">
+                  <div>
+                    <p className="ma-kicker">Chorus</p>
+                    <Word app="lala" />
+                  </div>
+                  <blockquote lang={song.language}>{song.chorus}</blockquote>
+                  <button data-open={"words-" + song.id} aria-haspopup="dialog">
+                    Full lyrics
+                  </button>
+                </div>
+                <dialog
+                  className="ma-fullsong"
+                  id={"words-" + song.id}
+                  aria-label={"Lyrics for " + song.title}
+                >
+                  <div className="ma-songtop">
+                    <div>
+                      <h3 lang={song.language}>{song.title}</h3>
+                      <button data-close="" aria-label="Close lyrics">
+                        <Cross />
+                      </button>
+                    </div>
+                    <Timeline name={song.title} src={song.src} total={song.length} />
+                  </div>
+                  <div className="ma-fulltext" lang={song.language}>
+                    {song.lyrics.split("\n\n").map((verse, n) => (
+                      <div key={n}>
+                        <p className="ma-kicker">{verse.split("\n")[0].slice(1, -1)}</p>
+                        <p>{verse.slice(verse.indexOf("\n") + 1)}</p>
+                      </div>
+                    ))}
+                  </div>
+                </dialog>
+              </article>
+            ))}
           </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="scroll-mt-20 border-t border-sr-line bg-sr-card/60">
-          <div className="page-shell max-w-4xl py-16 sm:py-24">
-            <h2 className="font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">Questions</h2>
-            <div className="mt-10 divide-y divide-sr-line border-y border-sr-line">
-              {faq.map((item, i) => (
-                <details key={item.q} className="group py-5" open={i === 0}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-bold [&::-webkit-details-marker]:hidden">
-                    {item.q}
-                    <span
-                      aria-hidden="true"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-sr-ink text-lg leading-none transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-3 max-w-3xl text-base leading-relaxed text-sr-ink-soft">{item.a}</div>
-                </details>
-              ))}
-            </div>
-
-            <div className="mt-14 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-serif text-2xl font-bold">
-                {SERENADA.IS_RELEASED ? "Make 3 songs a day for free." : "Want it before everyone else?"}
-              </p>
-              <PrimaryCta />
-            </div>
+          <p className="ma-credit">
+            These six demos were made on a Mac with Lala’s engine and settings. In the app, your iPhone does
+            the work.
+          </p>
+        </div>
+      </section>
+      <Tour
+        app="lala"
+        frames={steps}
+        heading={
+          <>
+            A birthday song
+            <br />
+            <em>for Mia.</em>
+          </>
+        }
+      />
+      <section className="ma-shell ma-columns ma-chat">
+        <div>
+          <p className="ma-kicker">Text to song</p>
+          <h2>
+            Paste a chat.
+            <br />
+            <em>Hear it sung.</em>
+          </h2>
+          <p>Try a conversation, a poem or a note. Your words stay on your iPhone, even in airplane mode.</p>
+        </div>
+        <dl>
+          <div>
+            <dt>Sam</dt>
+            <dd>did you take my charger again</dd>
           </div>
-        </section>
-      </main>
-
-      <SiteFooter variant="serenada" />
-    </div>
+          <div>
+            <dt>Alex</dt>
+            <dd>borrowed. big difference</dd>
+          </div>
+          <div>
+            <dt>Sam</dt>
+            <dd>that’s the third one this month</dd>
+          </div>
+        </dl>
+      </section>
+      <section id="pricing" className="ma-price">
+        <div className="ma-shell ma-section ma-columns">
+          <h2>
+            Three free songs
+            <br />
+            <em>every day.</em>
+          </h2>
+          <div className="ma-prose">
+            <h3>Free</h3>
+            <p>Up to a minute per song. Try as many takes of the same song as you like.</p>
+            <hr />
+            <h3>{SERENADA.price} once</h3>
+            <p>
+              Make unlimited songs up to ten minutes long and remove the Lala end card from lyric videos.
+              Prices vary by country.
+            </p>
+          </div>
+        </div>
+      </section>
+      <Questions>
+        {faq.map(({ q, a }) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </Questions>
+      <Close app="lala" />
+    </Shell>
   );
 }

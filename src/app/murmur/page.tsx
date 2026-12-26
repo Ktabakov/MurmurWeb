@@ -1,13 +1,21 @@
+import Image from "next/image";
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
-import { PlayLink, PresetPads, PromptList, SampleProvider, ScreenPlay, WorldsBand, type Pad, type Prompt, type World } from "@/components/murmur/samples";
-import { ScoreHero } from "@/components/score-hero";
-import { SiteFooter } from "@/components/site-footer";
-import { Phone } from "@/components/sloomo/phone";
-import { reviews, type Review } from "@/lib/reviews";
-import { MURMUR, SERENADA } from "@/lib/site";
+import { HERO_TRACKS, HERO_SOUNDTRACK_FILES, HERO_VIDEO } from "@/components/score-hero-config";
+import { peaks } from "@/components/studio/peaks";
+import { SERENADA } from "@/lib/site";
+import {
+  Shell,
+  Install,
+  Play,
+  Review,
+  Timeline,
+  Word,
+  Questions,
+  Close,
+  Tour,
+  lake,
+} from "@/components/studio/shell";
 
-// Murmur's own page (was the site's home page until the studio home went live at /).
 export const metadata: Metadata = {
   title: { absolute: "Murmur: Royalty-Free AI Music for Videos, Made on iPhone" },
   description:
@@ -46,7 +54,7 @@ export const metadata: Metadata = {
     siteName: "Murmur",
     title: "Murmur: Royalty-Free AI Music for Videos",
     description:
-      "Generate copyright-free soundtracks on iPhone — or go Live and DJ instrumental music in real time. Export WAV for YouTube, TikTok, games, and podcasts. On-device, no subscription.",
+      "Generate royalty-free soundtracks on iPhone — or go Live and DJ instrumental music in real time. Export WAV for YouTube, TikTok, games, and podcasts. On-device, no subscription.",
     url: "https://murmurapps.com/murmur/",
     locale: "en_US",
     images: [
@@ -62,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Murmur: Royalty-Free AI Music for Videos",
     description:
-      "Original, copyright-free soundtracks on iPhone — plus Live mode for real-time instrumental music. For YouTube, TikTok, games, and podcasts. On-device, WAV export, no subscription.",
+      "Original, royalty-free soundtracks on iPhone — plus Live mode for real-time instrumental music. For YouTube, TikTok, games, and podcasts. On-device, WAV export, no subscription.",
     images: ["https://murmurapps.com/og-image.png"],
   },
   // Smart App Banner — Safari on iOS shows a native "open in App Store" banner.
@@ -72,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0712",
+  themeColor: "#111017",
   colorScheme: "dark",
 };
 
@@ -95,7 +103,7 @@ const jsonLd = {
   url: PAGE_URL,
   downloadUrl: APP_STORE_URL,
   description:
-    "Compose your scene on iPhone — or go Live and stream instrumental music in real time with the knob deck. Royalty-free, copyright-free soundtracks for YouTube, TikTok, indie games, and podcasts. Export-ready WAV, fully on-device, no subscription.",
+    "Compose your scene on iPhone — or go Live and stream instrumental music in real time with the knob deck. Royalty-free, royalty-free soundtracks for YouTube, TikTok, indie games, and podcasts. Export-ready WAV, fully on-device, no subscription.",
   audience: {
     "@type": "Audience",
     audienceType: "Content creators, video editors, and indie game developers",
@@ -151,8 +159,7 @@ const faqItems: { question: string; answer: string; link?: { href: string; label
   },
   {
     question: "Can Murmur make music for my videos and photos?",
-    answer:
-      `Yes, with Score mode. Pick a photo or video and Murmur composes a soundtrack for it on your iPhone, exactly as long as your video. On iPhones with Apple Intelligence (iPhone 15 Pro or newer, iOS 27), Apple's on-device model looks at the scene and suggests three musical ideas that fit it. On other iPhones, Score still works: start from presets, Moments, Story Worlds, or your own words. You can keep or mix in the original sound, then save the finished video to Photos, share it, or post it to Instagram. Free scores cover photos and videos up to 30 seconds and carry a small "Made with Murmur" mark; Pro scores full-length videos without it. Your photos and videos never leave your iPhone. Score uses the Orpheus engine (iOS 26 or later).`,
+    answer: `Yes, with Score mode. Pick a photo or video and Murmur composes a soundtrack for it on your iPhone, exactly as long as your video. On iPhones with Apple Intelligence (iPhone 15 Pro or newer, iOS 27), Apple's on-device model looks at the scene and suggests three musical ideas that fit it. On other iPhones, Score still works: start from presets, Moments, Story Worlds, or your own words. You can keep or mix in the original sound, then save the finished video to Photos, share it, or post it to Instagram. Free scores cover photos and videos up to 30 seconds and carry a small "Made with Murmur" mark; Pro scores full-length videos without it. Your photos and videos never leave your iPhone. Score uses the Orpheus engine (iOS 26 or later).`,
   },
   {
     question: "Does Murmur generate vocals or lyrics?",
@@ -221,7 +228,7 @@ const faqJsonLd = {
 };
 
 /** Story Worlds, in the app's own names, words and colours. All six were made in Murmur. */
-const worlds: World[] = [
+const worlds = [
   {
     name: "80s Small-Town Mystery",
     line: "Flashlight beams, bike lights at dusk, and a low hum beneath the sleeping town.",
@@ -260,7 +267,7 @@ const worlds: World[] = [
   },
 ];
 
-const pads: Pad[] = [
+const pads = [
   { label: "Cinematic", color: "#ffb74d", src: "/audio/orpheus/style-cinematic.m4a" },
   { label: "Electronic", color: "#e040fb", src: "/audio/orpheus/style-electronic.m4a" },
   { label: "Acoustic", color: "#aed581", src: "/audio/orpheus/style-acoustic.m4a" },
@@ -271,377 +278,302 @@ const pads: Pad[] = [
   { label: "Sleep", color: "#4a90e2", src: "/audio/orpheus/style-sleep.m4a" },
 ];
 
-const prompts: Prompt[] = [
-  { text: "Mellow lo-fi beat with soft Rhodes keys and faint vinyl warmth", src: "/audio/orpheus/focused-steady.m4a" },
-  { text: "Slow strings swelling with gentle piano and spacious reverb", src: "/audio/orpheus/hopeful-cinematic.m4a" },
-  { text: "Lively acoustic guitar with light percussion and a warm groove", src: "/audio/orpheus/bright-uplifting.m4a" },
+const prompts = [
+  {
+    text: "Mellow lo-fi beat with soft Rhodes keys and faint vinyl warmth",
+    src: "/audio/orpheus/focused-steady.m4a",
+  },
+  {
+    text: "Slow strings swelling with gentle piano and spacious reverb",
+    src: "/audio/orpheus/hopeful-cinematic.m4a",
+  },
+  {
+    text: "Lively acoustic guitar with light percussion and a warm groove",
+    src: "/audio/orpheus/bright-uplifting.m4a",
+  },
 ];
 
 const plans = [
-  { what: "Tracks", free: "3 a day, up to 30 seconds each, and one longer track to try", pro: "Unlimited, up to 6 minutes each" },
-  { what: "Photos and videos", free: "One photo and one video a day, up to 30 seconds, with a small Murmur mark", pro: "Full-length videos, no mark" },
+  {
+    what: "Tracks",
+    free: "3 a day, up to 30 seconds each, and one longer track to try",
+    pro: "Unlimited, up to 6 minutes each",
+  },
+  {
+    what: "Photos and videos",
+    free: "One photo and one video a day, up to 30 seconds, with a small Murmur mark",
+    pro: "Full-length videos, no mark",
+  },
   { what: "Presets", free: "A free selection", pro: "All 200+, with every Story World and Moment" },
-  { what: "Live", free: "Three sessions of 90 seconds", pro: "Play until you stop, usually a few minutes" },
+  {
+    what: "Live",
+    free: "Three 90-second sessions",
+    pro: "Until you stop or your phone gets too warm, usually a few minutes",
+  },
   { what: "Royalty-free", free: "Yes, every track", pro: "Yes, every track" },
 ];
-
-const murmurReviews = reviews.filter((r) => r.app === "Murmur");
-const pull = murmurReviews.find((r) => r.author === "LaCantatricerebelle") ?? murmurReviews[0];
-const otherReviews = murmurReviews.filter((r) => r !== pull);
-
-/** Real iPhone captures of the app (public/murmur/screens). */
-function Screen({ name, alt, sizes = "(min-width: 1024px) 320px, 70vw" }: { name: string; alt: string; sizes?: string }) {
-  return (
-    <img
-      src={`/murmur/screens/${name}-880.webp`}
-      srcSet={`/murmur/screens/${name}-480.webp 480w, /murmur/screens/${name}-880.webp 880w`}
-      sizes={sizes}
-      alt={alt}
-      width={880}
-      height={1913}
-      loading="lazy"
-      decoding="async"
-      className="block h-auto w-full"
-    />
-  );
-}
-
-function Download({ className = "" }: { className?: string }) {
-  return (
-    <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className={`home-btn home-btn-murmur ${className}`}>
-      Download on the App Store
-    </a>
-  );
-}
-
-function ReviewMeta({ r }: { r: Review }) {
-  return (
-    <>
-      {r.original && (
-        <details className="mt-3 text-sm text-murmur-text-2">
-          <summary className="w-fit cursor-pointer py-1 underline decoration-white/30 underline-offset-4 hover:decoration-current">
-            Translated from {r.original.language} by us. Show original
-          </summary>
-          <div lang={r.original.lang} className="mt-2 max-w-[65ch] whitespace-pre-line leading-relaxed">
-            <p className="font-semibold">{r.original.title}</p>
-            <p className="mt-1">{r.original.body}</p>
-          </div>
-        </details>
-      )}
-      {r.note && <p className="mt-3 text-sm text-murmur-text-2">{r.note}</p>}
-      <figcaption className="mt-3 text-sm text-murmur-text-2">
-        {r.author}, {r.country}, {r.date}
-      </figcaption>
-    </>
-  );
-}
-
-function ReviewNote({ r }: { r: Review }) {
-  return (
-    <figure>
-      <blockquote className="max-w-[60ch] whitespace-pre-line text-[1.05rem] leading-relaxed text-murmur-text [text-wrap:pretty]">
-        {r.body}
-      </blockquote>
-      <ReviewMeta r={r} />
-    </figure>
-  );
-}
+const scores = HERO_TRACKS;
+const sources = scores.map((s) => HERO_SOUNDTRACK_FILES[s.id] + ".m4a");
+const covers = ["cinematic", "electronic", "acoustic", "jazz", "lofi", "world", "ambient", "sleep"];
+const categories = [
+  ["styles", "Styles", pads.length],
+  ["story-worlds", "Scenes", worlds.length],
+  ["prompts", "Prompts", prompts.length],
+] as const;
+const screens = [
+  [
+    "score",
+    "Score",
+    "Murmur suggested Alpine folk, swing jazz and an orchestra for this lake. Scene suggestions need Apple Intelligence on iPhone 15 Pro or newer with iOS 27. You can always pick a preset or describe your own mood. Your photos and videos stay on your iPhone.",
+    "score-ideas",
+    "Score ideas for a lake video",
+  ],
+  [
+    "compose",
+    "Listen",
+    "A recent iPhone can score this clip in seconds. Hear it against your video or try another take. The earlier ones stay in your Library.",
+    "score-ready",
+    "The player for Sunlit Fiddle Whispers",
+  ],
+  [
+    "export",
+    "Export",
+    "Keep your voiceover, lower the original sound or leave just the music. Save to Photos, post to Instagram or export a WAV for Final Cut Pro, Premiere or Unity.",
+    "score-export",
+    "Video and music export controls",
+  ],
+  [
+    "moments",
+    "Photos",
+    "Murmur matched this photo with Dog Park Zoomies. Pick from 31 Moments for birthdays, weddings, road trips and more. Choose a feeling like Epic, Chill or Playful to make a video.",
+    "photo-match",
+    "A dog photo matched to Dog Park Zoomies",
+  ],
+  [
+    "live",
+    "Live",
+    "Tap Go Live, bring up the bass, fade the drums, add rain or turn up Wild. Tap End & keep to save the jam to your Library.",
+    "live",
+    "Murmur Live mixing desk",
+  ],
+].map(([id, name, body, file, alt]) => ({
+  id,
+  name,
+  body,
+  file: "/murmur/screens/" + file + "-880.webp",
+  alt,
+}));
 
 export default function MurmurPage() {
   return (
-    <div className="theme-murmur min-h-screen overflow-x-clip bg-murmur-base text-murmur-text">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-
-      <header className="relative z-30 lg:absolute lg:inset-x-0 lg:top-0">
-        <div className="page-shell flex items-center justify-between gap-4 py-3.5 lg:py-6">
-          <Link href={MURMUR.path} className="flex items-center gap-3">
-            <img src="/icon-192.png" alt="" width={36} height={36} className="h-9 w-9 rounded-[24%]" />
-            <span className="text-lg font-black tracking-[0.18em] text-lilac sm:text-xl">MURMUR</span>
-          </Link>
-          <nav aria-label="Page" className="flex items-center gap-5 text-[0.95rem] font-medium text-murmur-text sm:gap-8">
-            <a href="#how" className="mm-navlink hidden sm:block">How it works</a>
-            <a href="#story-worlds" className="mm-navlink hidden sm:block">Listen</a>
-            <a href="#pro" className="mm-navlink hidden sm:block">Free and Pro</a>
-            <a href="#faq" className="mm-navlink">FAQ</a>
-            <Link href="/" className="mm-navlink">All apps</Link>
-          </nav>
+    <Shell page="murmur">
+      {[jsonLd, faqJsonLd].map((data) => (
+        <script
+          key={data["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+        />
+      ))}
+      <section className="ma-shell ma-intro">
+        <div className="ma-pitch">
+          <Word app="murmur" />
+          <h1>
+            Your video.
+            <br />
+            <em>Your score.</em>
+          </h1>
+          <p>Choose a clip. Murmur makes royalty-free music to fit its length, right on your iPhone.</p>
+          <div className="ma-get">
+            <Install app="murmur" />
+            <span>
+              3 free tracks a day
+              <br />
+              iOS 26 or later
+            </span>
+          </div>
         </div>
-      </header>
-
-      <main>
-        <SampleProvider>
-          <ScoreHero>
-            <h1 className="text-[2.6rem] font-black leading-[0.98] tracking-[-0.035em] text-white [text-wrap:balance] sm:text-6xl xl:text-[4.6rem]">
-              Royalty-free AI music for your videos
-            </h1>
-            <p className="mt-4 max-w-[34rem] text-lg leading-relaxed lg:max-xl:max-w-[26rem] text-murmur-text [text-wrap:pretty] lg:mt-6 xl:text-xl xl:leading-relaxed">
-              Pick a clip and Murmur writes an instrumental for it, right on your iPhone. The music is exactly as long as
-              your video, and it is yours to use anywhere.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-8">
-              <Download className="w-full sm:w-auto" />
-              <p className="text-[0.95rem] leading-snug text-murmur-text">
-                For iPhone with iOS 26 or later.
-                <br />
-                Free to start: 3 tracks a day.
-              </p>
-            </div>
-          </ScoreHero>
-
-          {/* HOW: the same clip, through the real app */}
-          <section id="how" aria-labelledby="how-title" className="scroll-mt-4">
-            <div id="score" className="page-shell scroll-mt-4 py-16 sm:py-28">
-              <h2 id="how-title" className="mm-h2 max-w-[16ch]">That clip, start to finish</h2>
-              <ol className="mt-12 grid grid-cols-1 gap-x-12 gap-y-14 sm:mt-16 md:grid-cols-3 lg:gap-x-20">
-                <li className="mm-step">
-                  <div className="mm-crop mm-crop-1">
-                  <Phone className="mm-step-phone">
-                    <Screen
-                      name="score-ideas"
-                      alt="Murmur's Score screen with the lake video and three ideas for it: Alpine Bavarian folk, Swing jazz and Orchestral"
-                    />
-                  </Phone>
-                  </div>
-                  <div>
-                    <h3 className="mm-h3">Pick a photo or video</h3>
-                    <p className="mm-body mt-3">
-                      Murmur looks at the scene and suggests music that fits. For the lake it offered Alpine folk, swing jazz
-                      and an orchestra.
-                    </p>
-                  </div>
-                </li>
-                <li className="mm-step md:mt-16 lg:mt-24">
-                  <div className="mm-crop mm-crop-2">
-                  <Phone className="mm-step-phone">
-                    <Screen
-                      name="score-ready"
-                      alt="The finished score on the lake video: Sunlit Fiddle Whispers, 16 seconds, with the original sound set to Low"
-                    />
-                    <ScreenPlay src="/murmur/sunlit-fiddle-whispers.m4a" label="Sunlit Fiddle Whispers" className="left-[13.9%] top-[49.8%] w-[11.8%]" />
-                  </Phone>
-                  </div>
-                  <div>
-                    <h3 className="mm-h3">Let it compose</h3>
-                    <p className="mm-body mt-3">
-                      A few seconds on a recent iPhone. Not quite right? Try again or pick another idea; the earlier takes
-                      stay.
-                    </p>
-                    <PlayLink src="/murmur/sunlit-fiddle-whispers.m4a">Play this score</PlayLink>
-                  </div>
-                </li>
-                <li id="export" className="mm-step scroll-mt-4 md:mt-32 lg:mt-48">
-                  <div className="mm-crop mm-crop-3">
-                  <Phone className="mm-step-phone">
-                    <Screen
-                      name="score-export"
-                      alt="Murmur's Export screen: save or share the video, post it to Instagram, or save only the track"
-                    />
-                  </Phone>
-                  </div>
-                  <div id="library" className="scroll-mt-4">
-                    <h3 className="mm-h3">Save the video</h3>
-                    <p className="mm-body mt-3">
-                      Keep the original sound, mix it in, or replace it. Share the video, or export only the track as a WAV
-                      for Final Cut Pro, Premiere or Unity. Every track stays in your Library.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-              <p className="mt-16 max-w-[60ch] text-[0.95rem] leading-relaxed text-murmur-text-2 [text-wrap:pretty]">
-                Your photos and videos never leave your iPhone. Scene ideas need Apple Intelligence (iPhone 15 Pro or newer,
-                iOS 27). On other iPhones you start from a preset, a Moment, a Story World or your own words. Murmur&rsquo;s
-                Orpheus engine is Powered by Stability AI.
-              </p>
-            </div>
-          </section>
-
-          <WorldsBand
-            worlds={worlds}
-            intro={
-              <div className="grid grid-cols-1 gap-x-16 gap-y-5 lg:grid-cols-[1fr_26rem] lg:items-end">
-                <h2 id="worlds-title" className="mm-h2 max-w-[14ch] !text-[#1d0f2b]">Or pick a world to score</h2>
-                <p className="text-lg leading-relaxed [text-wrap:pretty]">
-                  Story Worlds are more than 40 moods from films and games. Search them by place or feeling. Murmur made
-                  these six. Tap one to hear it.
-                </p>
-              </div>
-            }
-            outro={null}
-          />
-
-          {/* MOMENTS */}
-          <section id="moments" aria-labelledby="moments-title" className="scroll-mt-0 overflow-x-clip">
-            <div className="page-shell grid grid-cols-1 items-center gap-x-20 gap-y-14 py-16 sm:py-28 lg:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <h2 id="moments-title" className="mm-h2 max-w-[12ch]">A photo is enough</h2>
-                <p className="mm-body mt-6 max-w-[34rem] text-lg">
-                  We gave it a white dog in the grass. Murmur&rsquo;s best match was Dog Park Zoomies, one of 31 Moments:
-                  ready-made soundtracks for birthdays, weddings, road trips, holidays and the other things people film.
-                </p>
-                <p className="mm-body mt-4 max-w-[34rem] text-lg">
-                  Pick a Moment, choose a feeling such as Epic, Chill or Playful, and you have a video with music to post.
-                </p>
-              </div>
-              <div className="mm-pair">
-                <Phone className="mm-pair-back">
-                  <Screen name="moments" alt="The Moments list in Murmur, with Birthday Confetti, Graduation Day and more" sizes="(min-width: 1024px) 300px, 48vw" />
-                </Phone>
-                <Phone className="mm-pair-front">
-                  <Screen name="photo-match" alt="A photo of a small white dog in Murmur, with Dog Park Zoomies as the best match" sizes="(min-width: 1024px) 340px, 56vw" />
-                </Phone>
-              </div>
-            </div>
-          </section>
-
-          {/* PRESETS + OWN WORDS */}
-          <section id="presets" aria-labelledby="presets-title" className="scroll-mt-0 bg-murmur-top">
-            <div className="page-shell grid grid-cols-1 gap-x-20 gap-y-14 py-16 sm:py-28 lg:grid-cols-2">
-              <div>
-                <h2 id="presets-title" className="mm-h2 max-w-[12ch]">200+ presets to start from</h2>
-                <p className="mm-body mb-8 mt-5 max-w-[34rem] text-lg">
-                  From lo-fi to film scores, with sounds from more than 30 countries. Tap a pad for ten seconds of each.
-                </p>
-                <PresetPads pads={pads} />
-              </div>
-              <div>
-                <h2 className="mm-h2 max-w-[12ch]">Or say it in your own words</h2>
-                <p className="mm-body mb-8 mt-5 max-w-[34rem] text-lg">
-                  Name the instruments, the tempo or the mood. Write in any of the app&rsquo;s 11 languages; your iPhone
-                  translates it. Here is what three prompts became.
-                </p>
-                <PromptList prompts={prompts} />
-              </div>
-            </div>
-          </section>
-
-          {/* LIVE */}
-          <section id="live" aria-labelledby="live-title" className="scroll-mt-0">
-            <div className="page-shell grid grid-cols-1 items-center gap-x-24 gap-y-12 py-16 sm:py-28 lg:grid-cols-[minmax(0,22rem)_1fr]">
-              <div className="mm-crop mm-crop-3 mm-crop-live">
-                <Phone className="mm-step-phone">
-                  <Screen name="live" alt="Murmur's Live screen: knobs for beat, drums, bass, keys, pads, guitar, synth and more while the music plays" />
-                </Phone>
-              </div>
-              <div className="max-lg:order-first">
-                <h2 id="live-title" className="mm-h2 max-w-[14ch]">Play it live, like a DJ</h2>
-                <p className="mm-body mt-6 max-w-[38rem] text-lg">
-                  Tap Go Live and the music starts within seconds and keeps going. Turn the knobs to bring in the bass, drop
-                  the drums or add rain. Turn up Wild when it gets too safe.
-                </p>
-                <p className="mm-body mt-4 max-w-[38rem] text-lg">
-                  If you like what you played, tap End &amp; keep and it is saved as a track. A session lasts a few minutes,
-                  because making music in real time warms up the phone.
-                </p>
-              </div>
-            </div>
-          </section>
-        </SampleProvider>
-
-        {/* FREE AND PRO */}
-        <section id="pro" aria-labelledby="pro-title" className="scroll-mt-0 bg-murmur-top">
-          <div className="page-shell py-16 sm:py-28">
-            <div className="grid grid-cols-1 gap-x-20 gap-y-12 lg:grid-cols-[0.95fr_1.05fr]">
-              <div>
-                <h2 id="pro-title" className="mm-h2">
-                  <span className="block">Free every day.</span> <span className="block">Pro is one payment.</span>
-                </h2>
-                <p id="use-cases" className="mm-body mt-6 max-w-[34rem] scroll-mt-8 text-lg">
-                  Use your tracks in YouTube videos, TikToks, Reels, podcasts, games and paid client work. Nothing to license,
-                  and no subscription.
-                </p>
-                <Download className="mt-8 w-full sm:w-auto" />
-                <p className="mt-3 text-[0.95rem] text-murmur-text-2">For iPhone with iOS 26 or later.</p>
-              </div>
-              <div role="table" aria-label="Murmur Free and Murmur Pro" className="mm-plans">
-                <div role="row" className="mm-plan-row mm-plan-head">
-                  <span role="columnheader" className="max-sm:sr-only">What you get</span>
-                  <span role="columnheader">Free</span>
-                  <span role="columnheader" className="text-lilac">Pro</span>
-                </div>
-                {plans.map((p) => (
-                  <div role="row" key={p.what} className="mm-plan-row">
-                    <span role="rowheader" className="mm-plan-what">{p.what}</span>
-                    <span role="cell" className="text-murmur-text-2">{p.free}</span>
-                    <span role="cell" className="font-medium text-white">{p.pro}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <div className="ma-cinema" data-cinema="">
+          <div className="ma-frame">
+            <video
+              muted
+              playsInline
+              preload="none"
+              poster={HERO_VIDEO.poster}
+              width="1280"
+              height="720"
+              aria-label="A boat crossing an Alpine lake"
+              data-perf="video"
+            >
+              <source src={HERO_VIDEO.mp4} type="video/mp4" />
+              <source src={HERO_VIDEO.webm} type="video/webm" />
+            </video>
+            <button
+              data-film=""
+              data-track={lake}
+              data-name={scores[0].name}
+              aria-label="Play Italian Golden Hour"
+            >
+              <Play />
+            </button>
           </div>
-        </section>
-
-        {/* REVIEWS (real App Store reviews, src/lib/reviews.ts) */}
-        <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-0">
-          <div className="page-shell py-16 sm:py-28">
-            <h2 id="reviews-title" className="text-xl font-bold text-white">From the App Store</h2>
-            <figure className="mt-6 max-w-[60rem]">
-              <blockquote className="text-[1.35rem] font-medium leading-snug tracking-[-0.015em] text-white [text-wrap:pretty] sm:text-[2.1rem] sm:leading-[1.25]">
-                {pull.body}
-              </blockquote>
-              <ReviewMeta r={pull} />
-            </figure>
-            <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
-              {otherReviews.slice(0, 2).map((r) => (
-                <ReviewNote key={r.author} r={r} />
-              ))}
-            </div>
-            <details className="mt-10">
-              <summary className="mm-link w-fit cursor-pointer py-1">{otherReviews.length - 2} more reviews</summary>
-              <div className="mt-6 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-3">
-                {otherReviews.slice(2).map((r) => (
-                  <ReviewNote key={r.author} r={r} />
-                ))}
-              </div>
-            </details>
-            <p className="mt-6 text-murmur-text-2">
-              Real reviews, as written. Translations are ours.{" "}
-              <a href={MURMUR.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="mm-link">
-                Write your own
-              </a>
+          <Timeline name={scores[0].name} src={lake} total="0:15" />
+          <p className="ma-kicker">One clip, four scores</p>
+          <div className="ma-cutlist">
+            {scores.map((item, i) => (
+              <button
+                key={item.id}
+                data-track={sources[i]}
+                data-name={item.name}
+                data-score=""
+                aria-describedby={"score-info-" + item.id}
+                data-peaks={peaks[sources[i]]}
+                aria-pressed={i === 0}
+                aria-label={"Play " + item.name}
+              >
+                <Play />
+                <span>
+                  {item.name}
+                  <small id={"score-info-" + item.id}>
+                    <span className="ma-hidden">{item.kind}. </span>
+                    {item.detail}
+                  </small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="presets" className="ma-shelf">
+        <div className="ma-shell ma-section">
+          <div className="ma-splitline">
+            <h2 id="presets-title">Listen to Murmur.</h2>
+            <p>
+              Try eight of the 200+ presets, with sounds from over 30 countries. Or pick a{" "}
+              <a href="#story-worlds">scene</a> or a <a href="#prompts">prompt</a>.
             </p>
           </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-0 bg-murmur-top">
-          <div className="page-shell grid grid-cols-1 gap-x-20 gap-y-8 py-16 sm:py-28 lg:grid-cols-[0.75fr_1.25fr]">
-            <h2 id="faq-title" className="mm-h2">Questions</h2>
-            <div className="divide-y divide-white/15 border-y border-white/15">
-              {faqItems.map((item) => (
-                <details key={item.question} className="group">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-4 text-lg font-semibold leading-snug text-white hover:text-lilac [&::-webkit-details-marker]:hidden">
-                    <h3 className="[text-wrap:balance]">{item.question}</h3>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="mt-0.5 h-5 w-5 shrink-0 text-lilac transition-transform group-open:rotate-45 motion-reduce:transition-none">
-                      <path d="M12 4v16M4 12h16" />
-                    </svg>
-                  </summary>
-                  <div className="max-w-[60ch] pb-6 leading-relaxed text-murmur-text-2 [text-wrap:pretty]">
-                    <p>{item.answer}</p>
-                    {item.link && (
-                      <Link href={item.link.href} className="mm-link mt-3 inline-block">
-                        {item.link.label}
-                      </Link>
-                    )}
-                  </div>
-                </details>
+          <div className="ma-choices ma-filters" role="group" aria-label="Browse tracks">
+            {categories.map(([id, label, count], i) => (
+              <button
+                id={id}
+                key={id}
+                data-category={id}
+                aria-label={label + " (" + count + ")"}
+                aria-controls={"music-" + id}
+                aria-pressed={i === 0}
+              >
+                <span id={id === "story-worlds" ? "worlds-title" : undefined}>{label}</span>
+                <small>{count}</small>
+              </button>
+            ))}
+          </div>
+          <div className="ma-albums" id="music-styles" data-shelf="styles">
+            {pads.map((item, i) => (
+              <button
+                key={item.label}
+                data-track={item.src}
+                data-name={item.label}
+                aria-label={"Play " + item.label}
+              >
+                <span className="ma-cover">
+                  <Image
+                    unoptimized
+                    width="615"
+                    height="615"
+                    loading="lazy"
+                    src={"/studio/art/" + covers[i] + ".webp"}
+                    alt=""
+                  />
+                  <Play />
+                </span>
+                <b>{item.label}</b>
+                <time>0:10</time>
+              </button>
+            ))}
+          </div>
+          <div className="ma-tracklist" id="music-story-worlds" data-shelf="story-worlds" hidden>
+            <p className="ma-collection-note">
+              Explore six of the 40+ film and game moods in Story Worlds. In the app, search by place, mood or
+              scene.
+            </p>
+            {worlds.map((item) => (
+              <div key={item.src}>
+                <h3>{item.name}</h3>
+                <p>{item.line}</p>
+                <Timeline src={item.src} name={item.name} total="0:30" />
+              </div>
+            ))}
+          </div>
+          <div className="ma-tracklist ma-prompts" id="music-prompts" data-shelf="prompts" hidden>
+            <p className="ma-collection-note">
+              Name the instruments, tempo or mood in any of the app’s 11 languages. Your iPhone translates
+              your prompt on the device.
+            </p>
+            {prompts.map((item, i) => (
+              <div key={item.src}>
+                <h3>“{item.text}”</h3>
+                <Timeline
+                  src={item.src}
+                  name={["Soft Rhodes", "Slow strings", "Acoustic guitar"][i]}
+                  total="0:10"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Tour
+        app="murmur"
+        frames={screens}
+        heading={
+          <>
+            From clip to <em>final cut.</em>
+          </>
+        }
+      />
+      <section id="pro" className="ma-price">
+        <div className="ma-shell ma-section">
+          <div id="use-cases" className="ma-splitline">
+            <h2 id="pro-title">Free or Pro?</h2>
+            <p>
+              Use your music in Reels, TikToks, YouTube videos, podcasts, games or paid client work. Pro is a
+              one-time purchase. See your local price on the App Store.
+            </p>
+          </div>
+          <table>
+            <caption className="ma-hidden">Free and Pro with Orpheus</caption>
+            <thead>
+              <tr>
+                <th>Orpheus</th>
+                <th>Free</th>
+                <th>Murmur Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plans.map((p) => (
+                <tr key={p.what}>
+                  <th scope="row">{p.what}</th>
+                  <td>{p.free}</td>
+                  <td>{p.pro}</td>
+                </tr>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CLOSE: the same lake */}
-        <section aria-labelledby="close-title" className="mm-close">
-          <div className="page-shell py-24 sm:py-36">
-            <h2 id="close-title" className="mm-h2 max-w-[12ch]">Try it on your next clip</h2>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Download className="w-full sm:w-auto" />
-              <p className="w-full text-[0.95rem] text-white">Free to start. For iPhone with iOS 26 or later.</p>
-            </div>
-          </div>
-        </section>
-      </main>
-      <SiteFooter variant="murmur" />
-    </div>
+            </tbody>
+          </table>
+          <p className="ma-credit">Orpheus · Powered by Stability AI</p>
+        </div>
+      </section>
+      <Review />
+      <Questions>
+        {faqItems.map((it) => (
+          <details key={it.question}>
+            <summary>{it.question}</summary>
+            <p>
+              {it.answer} {it.link && <a href={it.link.href}>{it.link.label}</a>}
+            </p>
+          </details>
+        ))}
+      </Questions>
+      <Close app="murmur" />
+    </Shell>
   );
 }

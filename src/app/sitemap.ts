@@ -10,19 +10,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${SITE_URL}/`,
-      lastModified: new Date("2026-12-04"),
+      lastModified: new Date("2026-12-26"),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${SITE_URL}/murmur/`,
-      lastModified: new Date("2026-12-04"),
+      lastModified: new Date("2026-12-26"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${SITE_URL}/lala/`,
-      lastModified: new Date("2026-12-04"),
+      lastModified: new Date("2026-12-26"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
