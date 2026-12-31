@@ -139,6 +139,10 @@ body {
 }
 
 /* Page background behind the themed pages (overscroll, short pages) */
+html:has(.theme-pip),
+html:has(.theme-pip) body {
+  background: #edbe4c;
+}
 html:has(.theme-sloomo),
 html:has(.theme-sloomo) body {
   background: #15182f;

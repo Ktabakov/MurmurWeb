@@ -45,6 +45,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${SITE_URL}/pip/`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/pip/bg/`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/pip/de/`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/pip/privacy/`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/pip/bg/privacy/`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/pip/de/privacy/`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
       url: `${SITE_URL}/privacy/`,
       lastModified: new Date("2026-10-16"),
       changeFrequency: "yearly",

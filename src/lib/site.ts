@@ -59,3 +59,16 @@ export const SLOOMO = {
   priceYear: "€24.99",
   priceMonth: "€3.99",
 };
+
+/**
+ * Pip's language app. RELEASE DAY: set `IS_RELEASED` to true and fill in `appId` once 1.0 is live on the App Store,
+ * then every "tell me when" button turns into an App Store button.
+ * The NAME lives only here. The path stays /pip/ whatever the name is: the app itself links to /pip/privacy/.
+ */
+export const PIP_APP = {
+  name: "Piplomat",
+  appId: "6851694432",
+  IS_RELEASED: false as boolean,
+  email: "hello@murmurapps.com",
+  path: "/pip/",
+};
