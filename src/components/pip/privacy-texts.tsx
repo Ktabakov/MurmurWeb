@@ -31,7 +31,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
   en: {
     title: "Privacy",
     description: `What ${PIP_APP.name} keeps on your iPhone, what it counts if you say yes, and what it never sends.`,
-    updated: "For the iPhone app. Written on 25\u00a0December 2026.",
+    updated: "For the iPhone app. Updated on 1\u00a0January 2027.",
     short: [
       "There is no account. We never ask for your name, email address or phone number.",
       "What you learn stays on your iPhone. We have no server of our own.",
@@ -85,7 +85,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
         body: (
           <>
             <p>
-              After the second lesson the app asks whether it may count. Without your yes it sends nothing. You can change this at any time in
+              You can turn on usage statistics when you choose where to start. Older versions ask after the second lesson. Statistics are off by default. You can change this at any time in
               the settings, under “Anonymous statistics”. When you switch it off, whatever is still waiting on your iPhone is deleted.
             </p>
             <p>With your yes, the app sends:</p>
@@ -93,6 +93,9 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
               <li>
                 which lessons start, end or stop halfway, how much is right, and which words and sentences from the course are difficult
               </li>
+              <li>where you start, whether you finish Pip’s greeting, open the passport, a stamp or widget instructions, and whether you come back through a reminder or widget</li>
+              <li>where you see the price and how checkout and purchase restoration go</li>
+              <li>whether you use the app on the first day we count and 1, 7 and 30 days later. The phone keeps the start date and a list of days counted until you turn statistics off</li>
               <li>the result of the placement test, the reviewing, and whether speaking works</li>
               <li>
                 whether there is a reminder and when (morning, midday, evening), whether the page with the price was open, whether the
@@ -106,8 +109,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
             </ul>
             <p>It never sends what you write or say, recordings of your voice, your name, your email address or your location.</p>
             <p>
-              Each time it starts, the app takes a new random number and doesn’t store it. That is why we can’t connect two days of the same
-              person, and no profile is made. The data goes to {out(POSTHOG, "PostHog")}, to servers in the EU. Like any server, PostHog sees
+              Each launch gets a fresh random number. We don’t create a profile or use a permanent identifier for these statistics. The data goes to {out(POSTHOG, "PostHog")}, to servers in the EU. Like any server, PostHog sees
               your internet address when the data arrives; it is not stored with the data. Without internet, up to 200 entries wait on your
               iPhone until there is a connection.
             </p>
@@ -224,7 +226,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
   bg: {
     title: "Поверителност",
     description: `Какво пази ${PIP_APP.name} на твоя iPhone, какво брои, ако кажеш „да“, и какво никога не изпраща.`,
-    updated: "За приложението за iPhone. Написано на 25\u00a0декември 2026\u00a0г.",
+    updated: "За приложението за iPhone. Обновено на 1\u00a0януари 2027\u00a0г.",
     short: [
       "Няма акаунт. Никога не питаме за име, имейл или телефон.",
       "Това, което учиш, остава на твоя iPhone. Собствен сървър нямаме.",
@@ -279,12 +281,15 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
         body: (
           <>
             <p>
-              След втория урок приложението пита дали може да брои. Без твоето „да“ не изпраща нищо. От настройките можеш да го промениш по
+              Когато избираш откъде да започнеш, можеш да включиш статистиката. В по-старите версии приложението пита след втория урок. По подразбиране статистиката е изключена. От настройките можеш да го промениш по
               всяко време: „Анонимна статистика“. Когато я изключиш, се изтрива и това, което още чака на телефона.
             </p>
             <p>С твоето „да“ приложението изпраща:</p>
             <ul>
               <li>кои уроци започват, свършват или спират по средата, колко е вярно и кои думи и изречения от курса са трудни</li>
+              <li>откъде започваш, дали завършваш поздрава с Пип, отваряш ли паспорта, печатите и указанията за уиджета и дали се връщаш чрез напомняне или уиджет</li>
+              <li>къде виждаш цената и как протича покупката или възстановяването ѝ</li>
+              <li>дали използваш приложението в първия ден на броенето и 1, 7 и 30 дни по-късно. Телефонът пази началната дата и отчетените дни, докато не изключиш статистиката</li>
               <li>резултата от теста, преговора и дали говоренето работи</li>
               <li>
                 дали има напомняне и кога (сутрин, обяд, вечер), дали страницата с цената е отворена, дали курсът е купен и дали сме помолили за оценка
@@ -297,8 +302,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
             </ul>
             <p>Никога не изпраща какво пишеш и какво казваш, записи на гласа ти, име, имейл или място.</p>
             <p>
-              При всяко пускане приложението взема ново случайно число и не го пази. Затова не можем да свържем два дни на един човек и не се
-              създава профил. Данните отиват в {out(POSTHOG, "PostHog")}, на сървъри в ЕС. Като всеки сървър, PostHog вижда интернет адреса
+              При всяко пускане приложението използва ново случайно число. За тази статистика не създаваме профил и не използваме постоянен идентификатор. Данните отиват в {out(POSTHOG, "PostHog")}, на сървъри в ЕС. Като всеки сървър, PostHog вижда интернет адреса
               ти, когато данните пристигат; с тях той не се пази. Без интернет до 200 записа чакат на телефона, докато има връзка.
             </p>
           </>
@@ -415,7 +419,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
   de: {
     title: "Datenschutz",
     description: `Was ${PIP_APP.name} auf deinem iPhone behält, was die App mit deinem Ja zählt und was sie nie sendet.`,
-    updated: "Für die iPhone-App. Stand: 25.\u00a0Dezember 2026.",
+    updated: "Für die iPhone-App. Stand: 1.\u00a0Januar 2027.",
     short: [
       "Es gibt kein Konto. Wir fragen nie nach Name, E-Mail oder Telefonnummer.",
       "Was du lernst, bleibt auf deinem iPhone. Einen eigenen Server haben wir nicht.",
@@ -470,7 +474,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
         body: (
           <>
             <p>
-              Nach der zweiten Lektion fragt die App, ob sie mitzählen darf. Ohne dein Ja sendet sie nichts. In den Einstellungen kannst du
+              Wenn du deinen Einstieg wählst, kannst du die Statistik einschalten. Ältere Versionen fragen nach der zweiten Lektion. Die Statistik ist standardmäßig ausgeschaltet. In den Einstellungen kannst du
               das jederzeit ändern, unter „Anonyme Statistik“. Schaltest du sie aus, wird auch gelöscht, was noch auf dem iPhone wartet.
             </p>
             <p>Mit deinem Ja sendet die App:</p>
@@ -479,6 +483,9 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
                 welche Lektionen anfangen, enden oder mittendrin aufhören, wie viel richtig ist und welche Wörter und Sätze aus dem Kurs
                 schwer sind
               </li>
+              <li>wo du einsteigst, ob du die Begrüßung mit Pip abschließt, den Pass, die Stempel oder die Widget-Anleitung öffnest und ob du über eine Erinnerung oder ein Widget zurückkommst</li>
+              <li>wo du den Preis siehst und wie der Kauf oder die Wiederherstellung verläuft</li>
+              <li>ob du die App am ersten Zähltag und 1, 7 und 30 Tage später nutzt. Dein iPhone speichert das Startdatum und die gezählten Tage, bis du die Statistik ausschaltest</li>
               <li>das Ergebnis des Tests, das Wiederholen und ob das Sprechen klappt</li>
               <li>
                 ob es eine Erinnerung gibt und wann (morgens, mittags, abends), ob die Seite mit dem Preis offen war, ob der Kurs gekauft ist und ob wir um eine Bewertung gebeten haben
@@ -493,8 +500,7 @@ export const PRIVACY: Record<PipLang, PrivacyTexts> = {
             </ul>
             <p>Sie sendet nie, was du schreibst und was du sagst, Aufnahmen deiner Stimme, Name, E-Mail oder Standort.</p>
             <p>
-              Bei jedem Start nimmt die App eine neue Zufallszahl und speichert sie nicht. Darum können wir zwei Tage derselben Person nicht
-              verbinden, und es entsteht kein Profil. Die Daten gehen an {out(POSTHOG, "PostHog")}, auf Server in der EU. Wie jeder Server
+              Bei jedem Start verwendet die App eine neue Zufallszahl. Für diese Statistik erstellen wir kein Profil und verwenden keine dauerhafte Kennung. Die Daten gehen an {out(POSTHOG, "PostHog")}, auf Server in der EU. Wie jeder Server
               sieht PostHog deine Internetadresse, wenn die Daten ankommen; mit ihnen gespeichert wird sie nicht. Ohne Internet warten bis zu
               200 Einträge auf dem iPhone, bis es wieder eine Verbindung gibt.
             </p>
