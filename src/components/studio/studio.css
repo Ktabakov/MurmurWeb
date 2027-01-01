@@ -525,7 +525,16 @@
   gap: 0.4rem 1.15rem;
   flex-wrap: wrap;
 }
-.ma-piplomat .ma-actions a[lang] {
+.ma-piplomat .ma-actions button {
+  gap: 0.55rem;
+}
+.ma-pip-languages {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.2rem;
+  font-weight: 600;
+}
+.ma-pip-languages a[lang] {
   text-decoration: underline;
   text-underline-offset: 0.26em;
 }
@@ -565,6 +574,7 @@
   .ma-piplomat h2 + p {
     margin-inline: auto;
   }
+  .ma-pip-languages,
   .ma-piplomat .ma-actions {
     justify-content: center;
   }

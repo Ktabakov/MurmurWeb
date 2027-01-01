@@ -127,7 +127,7 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
                     height="23"
                     loading="lazy"
                     alt=""
-                    src={["/icon-192.png", "/lala/icon.webp", "/sloomo/icon.webp", "/pip/pip-wave.webp"][i]}
+                    src={["/icon-192.png", "/lala/icon.webp", "/sloomo/icon.webp", "/pip/pip-wave.webp?v=13"][i]}
                   />
                   {name}
                   {(name === PIP_APP.name && !PIP_APP.IS_RELEASED) ||

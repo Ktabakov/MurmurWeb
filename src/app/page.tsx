@@ -161,7 +161,7 @@ export default function StudioHome() {
         <div className="ma-shell">
           <a className="ma-postcard" href={PIP_APP.path} aria-label="Visit Pip’s town in Piplomat">
             <Image unoptimized src="/pip/town-de-color.webp" width={2400} height={960} alt="" />
-            <Image unoptimized src="/pip/pip-suitcase.webp" width={880} height={1072} alt="" />
+            <Image unoptimized src="/pip/pip-suitcase.webp?v=13" width={880} height={1072} alt="" />
           </a>
           <div>
             <p className="ma-kicker">{PIP_APP.IS_RELEASED ? "On the App Store" : "Coming soon to iPhone"}</p>
@@ -174,6 +174,12 @@ export default function StudioHome() {
             </p>
             <div className="ma-actions">
               <a className="ma-btn" href={PIP_APP.path}>Explore Piplomat</a>
+              <button data-name="Pip introduces himself in German" data-track="/pip/audio/de-from-bg-hello.mp3" aria-label="Hear Pip in German">
+                <Play />
+                Hear Pip
+              </button>
+            </div>
+            <div className="ma-pip-languages">
               <a href={PIP_APP.path + "de/"} lang="de" hrefLang="de">Deutsch</a>
               <a href={PIP_APP.path + "bg/"} lang="bg" hrefLang="bg">Български</a>
             </div>

@@ -95,9 +95,9 @@ export function Town({ course, hint, label }: { course: Course; hint: string; la
       <div className={css.walker} aria-hidden>
         <span className={css.hint}>{hint}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/pip/pip-wave.webp" alt="" width={1056} height={1008} fetchPriority="high" className={css.waving} />
+        <img src="/pip/pip-wave.webp?v=13" alt="" width={1056} height={1008} fetchPriority="high" className={css.waving} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/pip/pip-cheer.webp" alt="" width={1056} height={1008} className={css.cheering} />
+        <img src="/pip/pip-cheer.webp?v=13" alt="" width={1056} height={1008} className={css.cheering} />
       </div>
     </div>
   );

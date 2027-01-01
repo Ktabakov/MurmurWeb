@@ -100,6 +100,9 @@
   font-size: min((100cqw - 2 * var(--side) - var(--gap) - 19em) / var(--em), 7.25rem);
   line-height: 1;
 }
+.page:is(:lang(de), :lang(en)) .line:last-child > span {
+  display: block;
+}
 .line {
   display: block;
   white-space: nowrap;
@@ -791,6 +794,9 @@
     padding: 18px var(--side) 0;
     font-size: min(12.9cqw, 4.2rem);
   }
+  .page:lang(en) .opening h1 {
+    font-size: min(10cqw, 3.9rem);
+  }
   .line > span {
     display: block;
   }
@@ -877,5 +883,85 @@
   .stamps button[data-on] img,
   .town[data-done] .cheering {
     animation: none;
+  }
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65em 1em;
+  align-items: center;
+  margin-top: 1.1em;
+}
+.introActions .button {
+  margin: 0;
+}
+.sample {
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+  font-weight: 700;
+  min-height: 46px;
+  cursor: pointer;
+}
+.sample .speaker {
+  width: 2.45em;
+  height: 2.45em;
+  padding: 0.5em;
+  background: var(--ink);
+}
+.cafe .sample {
+  margin-top: 1em;
+}
+.cafe .sample .speaker {
+  background: var(--cream);
+  color: var(--ink);
+}
+.phoneBehind, .phonePlay {
+  display: block;
+  cursor: pointer;
+}
+.phonePlay, .phoneBehind img {
+  width: 100%;
+  height: auto;
+}
+.table {
+  pointer-events: none;
+}
+.phoneBehind[aria-pressed=true], .phonePlay[aria-pressed=true] {
+  filter: drop-shadow(0 0 10px #fff5e499);
+}
+.stamps .speaker {
+  display: inline-block;
+  vertical-align: -0.14em;
+  margin-right: 0.25em;
+  width: 1.12em;
+  height: 1.12em;
+  padding: 0;
+  background: transparent;
+  color: var(--blue);
+}
+.stamps button[data-on] .speaker {
+  color: var(--red);
+}
+.retry {
+  position: fixed;
+  z-index: 20;
+  bottom: max(1.5em, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 28em);
+  padding: 0.8em 1em;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 0.6em;
+  cursor: pointer;
+}
+@media (max-width: 719px) {
+  .page:lang(de) .opening h1 {
+    font-size: min(9cqw, 3.65rem);
+  }
+  .bubble {
+    width: min(118%, 92vw);
   }
 }

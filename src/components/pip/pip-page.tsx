@@ -5,7 +5,7 @@ import { PIP_APP, SITE_URL } from "@/lib/site";
 import { serif, slab } from "./fonts";
 import { Bar, Foot } from "./parts";
 import css from "./pip.module.css";
-import { Sentence, Stamps } from "./sounds";
+import { Phone, Sample, Sentence, Stamps, Voices } from "./sounds";
 import { LANGUAGES, PIP_TEXTS, type PipLang, type PipTexts } from "./texts";
 import { Town } from "./town";
 
@@ -14,7 +14,7 @@ export const pipViewport: Viewport = { themeColor: "#edbe4c", colorScheme: "ligh
 export function pipMetadata(lang: PipLang): Metadata {
   const t = PIP_TEXTS[lang];
   const url = `${SITE_URL}${t.path}`;
-  const image = { url: `${SITE_URL}/pip/link-preview-${lang}.jpg`, width: 1200, height: 630, alt: t.headline.flat().join(" ") };
+  const image = { url: `${SITE_URL}/pip/link-preview-${lang}.jpg?v=13`, width: 1200, height: 630, alt: t.headline.flat().join(" ") };
   return {
     title: { absolute: t.title },
     description: t.description,
@@ -55,126 +55,133 @@ export function PipPage({ lang }: { lang: PipLang }) {
   const t = PIP_TEXTS[lang];
   return (
     <div lang={t.lang} className={clsx("theme-pip", slab.variable, serif.variable, css.page)}>
-      <header className={css.hero}>
-        <Bar lang={lang} />
-        <div className={css.opening} style={{ "--em": t.headlineEm } as CSSProperties}>
-          <h1>
-            {t.headline.map((line) => (
-              <span key={line[0]} className={css.line}>
-                <span>{line[0]}</span> <span>{line[1]}</span>
-              </span>
-            ))}
-          </h1>
-          <div className={css.about}>
-            <p>{t.lead}</p>
-            <Ask t={t} />
-            <p className={css.whom}>{t.forWhom}</p>
+      <Voices course={t.course} lang={lang}>
+        <header className={css.hero}>
+          <Bar lang={lang} />
+          <div className={css.opening} style={{ "--em": t.headlineEm } as CSSProperties}>
+            <h1>
+              {t.headline.map((line) => (
+                <span key={line[0]} className={css.line}>
+                  <span>{line[0]}</span> <span>{line[1]}</span>
+                </span>
+              ))}
+            </h1>
+            <div className={css.about}>
+              <p>{t.lead}</p>
+              <div className={css.introActions}><Ask t={t} /><Sample clip="hello" /></div>
+              <p className={css.whom}>{t.forWhom}</p>
+            </div>
           </div>
-        </div>
-        <Town course={t.course} hint={t.pull} label={t.pullLabel} />
-      </header>
+          <Town course={t.course} hint={t.pull} label={t.pullLabel} />
+        </header>
 
-      <main>
-        <section className={clsx(css.band, css.cafe)}>
-          <div className={css.pair}>
-            <div className={css.say}>
-              <h2>{t.cafe.head}</h2>
-              <p>{t.cafe.text}</p>
+        <main>
+          <section className={clsx(css.band, css.cafe)}>
+            <div className={css.pair}>
+              <div className={css.say}>
+                <h2>{t.cafe.head}</h2>
+                <p>{t.cafe.text}</p>
+                <Sample clip="cafe" />
+              </div>
+              <Phone clip="cafe" label={t.cafe.alt}>
+                <Picture src={`phone-cafe-${lang}.webp?v=13`} alt={t.cafe.alt} w={792} h={1694} />
+              </Phone>
             </div>
-            <Picture src={`phone-cafe-${t.course === "de" ? "bg" : "de"}.webp`} alt={t.cafe.alt} w={792} h={1694} className={css.phoneBehind} />
-          </div>
-          <div className={css.table} aria-hidden style={{ backgroundImage: `url(/pip/cloth-${t.course === "de" ? "red" : "blue"}.webp)` }}>
-            <Picture src="cup-red.webp" alt="" w={600} h={514} className={css.cup} />
-          </div>
-        </section>
+            <div className={css.table} aria-hidden style={{ backgroundImage: `url(/pip/cloth-${t.course === "de" ? "red" : "blue"}.webp)` }}>
+              <Picture src="cup-red.webp" alt="" w={600} h={514} className={css.cup} />
+            </div>
+          </section>
 
-        <section className={clsx(css.band, css.speak)}>
-          <div className={clsx(css.pair, css.turned)}>
-            <div className={css.phoneTalking}>
-              <Picture src={`phone-speak-${t.course === "de" ? "bg" : "de"}.webp`} alt={t.say.alt} w={792} h={1694} />
-              <Sentence course={t.course} hear={t.say.hear} sentence={t.say.sentence} meaning={t.say.meaning} />
-            </div>
-            <div className={css.say}>
-              <h2>{t.say.head}</h2>
-              <p>{t.say.text}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className={clsx(css.band, css.words)}>
-          <div className={css.wide}>
-            <div className={css.top}>
-              <h2>{t.words.head}</h2>
-              <p>{t.words.text}</p>
-            </div>
-            <Stamps course={t.course} hear={t.words.hear} list={t.words.list} />
-          </div>
-        </section>
-
-        <section className={clsx(css.band, css.night)}>
-          <Picture src="moon.webp" alt="" w={240} h={240} className={css.moon} />
-          <div className={css.wide}>
-            <div className={css.say}>
-              <h2>{t.night.head}</h2>
-              <p>{t.night.text}</p>
-            </div>
-          </div>
-          <div className={css.asleep} aria-hidden>
-            <Picture src={`town-${t.course}-night.webp`} alt="" w={2400} h={960} className={css.dark} />
-            <Picture src="pip-sleep.webp" alt="" w={1056} h={1008} className={css.sleeper} />
-          </div>
-        </section>
-
-        <section className={clsx(css.band, css.cost)}>
-          <div className={css.pair}>
-            <div className={css.say}>
-              <h2>{t.cost.head}</h2>
-              <p>{t.cost.text}</p>
-            </div>
-            <div className={css.outline}>
-              <div className={css.receipt}>
-                <p className={css.receiptTitle}>{t.cost.title}</p>
-                <dl>
-                  {t.cost.rows.map(([what, price]) => (
-                    <div key={what}>
-                      <dt>{what}</dt>
-                      <dd>{price}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className={css.thanks}>{t.cost.thanks}</p>
+          <section className={clsx(css.band, css.speak)}>
+            <div className={clsx(css.pair, css.turned)}>
+              <div className={css.phoneTalking}>
+                <Phone clip="say" label={t.say.hear + ". " + t.say.sentence}>
+                  <Picture src={`phone-speak-${lang}.webp?v=13`} alt={t.say.alt} w={792} h={1694} />
+                </Phone>
+                <Sentence course={t.course} hear={t.say.hear} sentence={t.say.sentence} meaning={t.say.meaning} />
+              </div>
+              <div className={css.say}>
+                <h2>{t.say.head}</h2>
+                <p>{t.say.text}</p>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section className={clsx(css.band, css.small)}>
-          <div className={css.wide}>
-            <h2>{t.small.head}</h2>
-            <ul>
-              {t.small.items.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
-            </ul>
-            <p>
-              {t.small.mistake} <a href={`mailto:${PIP_APP.email}`}>{PIP_APP.email}</a>
-            </p>
-          </div>
-        </section>
-
-        <section className={clsx(css.band, css.end)} style={{ backgroundImage: `url(/pip/platform-${t.course}.webp)` }}>
-          <Picture src={`board-${t.course}.webp`} alt="" w={844} h={264} className={css.board} />
-          <div className={css.wide}>
-            <div className={css.say}>
-              <h2>{t.end.head}</h2>
-              <p>{t.end.text}</p>
-              <Ask t={t} />
+          <section className={clsx(css.band, css.words)}>
+            <div className={css.wide}>
+              <div className={css.top}>
+                <h2>{t.words.head}</h2>
+                <p>{t.words.text}</p>
+              </div>
+              <Stamps course={t.course} hear={t.words.hear} list={t.words.list} />
             </div>
-          </div>
-          <Picture src="pip-suitcase.webp" alt="" w={880} h={1072} className={css.waiting} />
-        </section>
-      </main>
+          </section>
 
+          <section className={clsx(css.band, css.night)}>
+            <Picture src="moon.webp" alt="" w={240} h={240} className={css.moon} />
+            <div className={css.wide}>
+              <div className={css.say}>
+                <h2>{t.night.head}</h2>
+                <p>{t.night.text}</p>
+              </div>
+            </div>
+            <div className={css.asleep} aria-hidden>
+              <Picture src={`town-${t.course}-night.webp`} alt="" w={2400} h={960} className={css.dark} />
+              <Picture src="pip-sleep.webp?v=13" alt="" w={1056} h={1008} className={css.sleeper} />
+            </div>
+          </section>
+
+          <section className={clsx(css.band, css.cost)}>
+            <div className={css.pair}>
+              <div className={css.say}>
+                <h2>{t.cost.head}</h2>
+                <p>{t.cost.text}</p>
+              </div>
+              <div className={css.outline}>
+                <div className={css.receipt}>
+                  <p className={css.receiptTitle}>{t.cost.title}</p>
+                  <dl>
+                    {t.cost.rows.map(([what, price]) => (
+                      <div key={what}>
+                        <dt>{what}</dt>
+                        <dd>{price}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className={css.thanks}>{t.cost.thanks}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className={clsx(css.band, css.small)}>
+            <div className={css.wide}>
+              <h2>{t.small.head}</h2>
+              <ul>
+                {t.small.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+              <p>
+                {t.small.mistake} <a href={`mailto:${PIP_APP.email}`}>{PIP_APP.email}</a>
+              </p>
+            </div>
+          </section>
+
+          <section className={clsx(css.band, css.end)} style={{ backgroundImage: `url(/pip/platform-${t.course}.webp)` }}>
+            <Picture src={`board-${t.course}.webp`} alt="" w={844} h={264} className={css.board} />
+            <div className={css.wide}>
+              <div className={css.say}>
+                <h2>{t.end.head}</h2>
+                <p>{t.end.text}</p>
+                <Ask t={t} />
+              </div>
+            </div>
+            <Picture src="pip-suitcase.webp?v=13" alt="" w={880} h={1072} className={css.waiting} />
+          </section>
+        </main>
+
+      </Voices>
       <Foot lang={lang} />
     </div>
   );
