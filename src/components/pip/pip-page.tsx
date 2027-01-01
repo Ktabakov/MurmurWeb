@@ -7,7 +7,7 @@ import { Bar, Foot } from "./parts";
 import css from "./pip.module.css";
 import { Phone, Sample, Sentence, Stamps, Voices } from "./sounds";
 import { LANGUAGES, PIP_TEXTS, type PipLang, type PipTexts } from "./texts";
-import { Town } from "./town";
+import { PipAside, Town } from "./town";
 
 export const pipViewport: Viewport = { themeColor: "#edbe4c", colorScheme: "light", viewportFit: "cover" };
 
@@ -125,9 +125,11 @@ export function PipPage({ lang }: { lang: PipLang }) {
                 <p>{t.night.text}</p>
               </div>
             </div>
-            <div className={css.asleep} aria-hidden>
+            <div className={css.asleep}>
               <Picture src={`town-${t.course}-night.webp`} alt="" w={2400} h={960} className={css.dark} />
-              <Picture src="pip-sleep.webp?v=13" alt="" w={1056} h={1008} className={css.sleeper} />
+              <PipAside scene="sleep" lang={lang} course={t.course}>
+                <Picture src="pip-sleep.webp?v=13" alt="" w={1056} h={1008} />
+              </PipAside>
             </div>
           </section>
 
@@ -177,7 +179,9 @@ export function PipPage({ lang }: { lang: PipLang }) {
                 <Ask t={t} />
               </div>
             </div>
-            <Picture src="pip-suitcase.webp?v=13" alt="" w={880} h={1072} className={css.waiting} />
+            <PipAside scene="travel" lang={lang} course={t.course}>
+              <Picture src="pip-suitcase.webp?v=13" alt="" w={880} h={1072} />
+            </PipAside>
           </section>
         </main>
 

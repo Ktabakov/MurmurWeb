@@ -56,7 +56,7 @@ export const PIP_TEXTS: Record<PipLang, PipTexts> = {
     store: "Get it on the App Store",
     mailSubject: "Tell me when it’s out",
     mailBody: "Hello Pip, write to me when the app is out.",
-    pull: "Pull Pip along the street",
+    pull: "Tap or drag Pip",
     pullLabel: "How much of the town is in color",
     cafe: {
       head: "Order a coffee in German.",
@@ -129,7 +129,7 @@ export const PIP_TEXTS: Record<PipLang, PipTexts> = {
     store: "Изтегли от App Store",
     mailSubject: "Пиши ми, когато излезе",
     mailBody: "Здравей, Пип! Пиши ми, когато приложението излезе.",
-    pull: "Дръпни Пип по улицата",
+    pull: "Докосни или плъзни Пип",
     pullLabel: "Колко от града е цветно",
     cafe: {
       head: "Поръчай кафе на немски.",
@@ -202,7 +202,7 @@ export const PIP_TEXTS: Record<PipLang, PipTexts> = {
     store: "Im App Store laden",
     mailSubject: "Schreib mir, wenn es losgeht",
     mailBody: "Hallo Pip, schreib mir, wenn die App da ist.",
-    pull: "Zieh Pip die Straße entlang",
+    pull: "Pip antippen oder ziehen",
     pullLabel: "Wie viel von der Stadt schon Farbe hat",
     cafe: {
       head: "Bestell Kaffee auf Bulgarisch.",

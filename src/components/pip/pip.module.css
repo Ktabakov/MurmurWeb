@@ -209,6 +209,8 @@
 }
 .town[data-done] .cheering {
   display: block !important;
+}
+.town[data-done] .walker {
   animation: jump 0.7s ease-out;
 }
 @keyframes jump {
@@ -540,7 +542,8 @@
   bottom: 0.5%;
   width: clamp(230px, 28vw, 480px);
   height: auto;
-  transform-origin: 50% 96%;
+}
+.sleeper .pose {
   animation: breathe 3.6s ease-in-out infinite;
 }
 @keyframes breathe {
@@ -878,10 +881,10 @@
     opacity: 1;
     animation: none;
   }
-  .sleeper,
+  .sleeper .pose,
   .bubble[data-on] .speaker,
   .stamps button[data-on] img,
-  .town[data-done] .cheering {
+  .town[data-done] .walker {
     animation: none;
   }
 }
@@ -964,4 +967,120 @@
   .bubble {
     width: min(118%, 92vw);
   }
+}
+/* A short greeting on Pip's paper ticket. The range continues to own the street. */
+.walker[data-react] .hint,
+.walker[data-react] .waving {
+  display: none !important;
+}
+.walker[data-react] .cheering {
+  display: block !important;
+  transform-origin: 50% 95%;
+  animation: greet 850ms both;
+}
+.reply {
+  position: absolute;
+  z-index: 1;
+  bottom: 106%;
+  left: 50%;
+  width: max-content;
+  max-width: 98%;
+  padding: 0.4em 0.85em;
+  border: 2px solid var(--ink);
+  border-radius: 0.72em;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--ink);
+  font: 700 clamp(1rem, 1.5vw, 1.45rem)/1.2 var(--sign);
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: answer 1.5s both;
+  pointer-events: none;
+}
+.reply::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 45%;
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--card);
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-45%) rotate(45deg);
+}
+@keyframes greet {
+  0%, 100% { transform: none; }
+  13% { transform: translateY(1%) rotate(-5deg); animation-timing-function: ease-out; }
+  38% { transform: translateY(-11%) rotate(6deg); animation-timing-function: ease-in; }
+  62% { transform: translateY(0) rotate(-3deg); }
+  78% { transform: translateY(-2%) rotate(2deg); }
+}
+@keyframes answer {
+  0%, 9% { opacity: 0; transform: translate(-50%, 0.6em) scale(0.82); }
+  23% { opacity: 1; transform: translate(-50%, -0.3em) scale(1.05); }
+  36%, 84% { opacity: 1; transform: translateX(-50%); }
+  100% { opacity: 0; transform: translate(-50%, -0.32em); }
+}
+.sleeper, .waiting {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pose, .pose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 94%;
+}
+.waiting .reply {
+  bottom: 92%;
+}
+.waiting .pose[data-react] {
+  animation: suitcase 860ms ease-in-out;
+}
+@keyframes suitcase {
+  0%, 100% { transform: none; }
+  18% { transform: rotate(-6deg); }
+  42% { transform: rotate(5deg); }
+  65% { transform: rotate(-2.6deg); }
+  82% { transform: rotate(1deg); }
+}
+.sleeper .pose[data-react] {
+  animation: settle 1.25s ease-in-out;
+}
+@keyframes settle {
+  32% { transform: rotate(6deg) translateY(1%); }
+  70% { transform: rotate(-2deg); }
+}
+.dream {
+  position: absolute;
+  left: 16%;
+  top: 15%;
+  color: #ffe08f;
+  font: bold clamp(1.4rem, 3vw, 2.8rem)/1 var(--sign);
+  text-shadow: 0 2px var(--night);
+  pointer-events: none;
+}
+.dream i {
+  display: inline-block;
+  animation: drift 1.08s ease-out both;
+}
+.dream i:nth-child(2) { animation-delay: 150ms; }
+.dream i:nth-child(3) { animation-delay: 300ms; }
+@keyframes drift {
+  0% { opacity: 0; transform: translateY(60%) scale(0.6); }
+  22%, 62% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-70%, -165%) rotate(-15deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walker { transform: none; }
+  .walker[data-react] .cheering,
+  .sleeper .pose[data-react],
+  .waiting .pose[data-react],
+  .dream i, .reply { animation: none; }
 }
