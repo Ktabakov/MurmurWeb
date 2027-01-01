@@ -493,6 +493,82 @@
 .ma-record.is-playing .ma-sleeve {
   transform: translateX(-2%) rotate(0deg);
 }
+.ma-piplomat {
+  background: #f3cf75;
+  color: #233832;
+  --accent: #233832;
+  --paper: #fffae9;
+}
+.ma-piplomat .ma-shell {
+  display: grid;
+  grid-template-columns: 1.03fr 1fr;
+  align-items: center;
+  gap: 9%;
+  padding: clamp(4.5rem, 8vw, 8rem) 4%;
+}
+.ma-piplomat .ma-kicker {
+  color: #80391e;
+}
+.ma-site .ma-piplomat h2 {
+  margin: 0.7rem 0 1rem;
+  font: bold clamp(3.2rem, 6vw, 6rem)/1.06 Georgia, serif;
+  letter-spacing: -0.06em;
+}
+.ma-piplomat h2 + p {
+  max-width: 24em;
+  font-size: clamp(1.1rem, 1.45vw, 1.375rem);
+  line-height: 1.5;
+}
+.ma-piplomat .ma-actions {
+  justify-content: flex-start;
+  margin-top: 1.6rem;
+  gap: 0.4rem 1.15rem;
+  flex-wrap: wrap;
+}
+.ma-piplomat .ma-actions a[lang] {
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+}
+.ma-postcard {
+  display: block;
+  position: relative;
+  margin: 0 2% 0 6%;
+  transform: rotate(-4deg);
+  background: #fffae9;
+  padding: 2.4%;
+  box-shadow: 0 2px 3px #643f1a30, 0 18px 30px -14px #643f1a5e;
+}
+.ma-postcard img:first-child {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.54;
+  object-fit: cover;
+}
+.ma-postcard img + img {
+  position: absolute;
+  width: 44%;
+  bottom: -9%;
+  left: -9%;
+  transform: rotate(4deg);
+}
+@media (max-width: 760px) {
+  .ma-piplomat .ma-shell {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+    padding: 3.75rem 0 3rem;
+    text-align: center;
+  }
+  .ma-postcard {
+    width: min(81%, 24rem);
+    margin-inline: auto;
+  }
+  .ma-piplomat h2 + p {
+    margin-inline: auto;
+  }
+  .ma-piplomat .ma-actions {
+    justify-content: center;
+  }
+}
 .ma-night {
   background: #1c233f;
   color: #fff4d8;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL, MURMUR, SERENADA, SLOOMO } from "@/lib/site";
+import { CONTACT_EMAIL, MURMUR, PIP_APP, SERENADA, SLOOMO } from "@/lib/site";
 import { HERO_DEFAULT_TRACK, HERO_SOUNDTRACK_FILES } from "@/components/score-hero-config";
 import { reviews, type Review as StoreReview } from "@/lib/reviews";
 import { peaks } from "@/components/studio/peaks";
@@ -71,6 +71,7 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
     [MURMUR.path, "Murmur"],
     [SERENADA.path, "Lala"],
     [SLOOMO.path, "Sloomo"],
+    [PIP_APP.path, PIP_APP.name],
   ];
   return (
     <div className={"ma-site ma-" + page} data-studio={page}>
@@ -126,10 +127,11 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
                     height="23"
                     loading="lazy"
                     alt=""
-                    src={["/icon-192.png", "/lala/icon.webp", "/sloomo/icon.webp"][i]}
+                    src={["/icon-192.png", "/lala/icon.webp", "/sloomo/icon.webp", "/pip/pip-wave.webp"][i]}
                   />
                   {name}
-                  {(name === "Sloomo" && !SLOOMO.IS_RELEASED) || (name === "Lala" && !SERENADA.IS_RELEASED)
+                  {(name === PIP_APP.name && !PIP_APP.IS_RELEASED) ||
+                  (name === "Sloomo" && !SLOOMO.IS_RELEASED) || (name === "Lala" && !SERENADA.IS_RELEASED)
                     ? " (coming soon)"
                     : ""}
                 </a>
@@ -149,6 +151,7 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
               <a href={MURMUR.privacyPath}>Murmur privacy</a>
               <a href={SERENADA.privacyPath}>Lala privacy</a>
               <a href={SLOOMO.privacyPath}>Sloomo privacy</a>
+              <a href={PIP_APP.path + "privacy/"}>Piplomat privacy</a>
             </div>
           </div>
           <div className="ma-end">

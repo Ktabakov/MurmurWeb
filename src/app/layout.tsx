@@ -13,11 +13,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Murmur Apps: AI Music, Song and Sleep Apps for iPhone",
+    default: "Murmur Apps: Music, Sleep and Language Learning for iPhone",
     template: "%s | Murmur Apps",
   },
   description:
-    "Murmur Apps makes three iPhone apps that do their work on the phone itself: Murmur for royalty-free music, Lala for songs with vocals, Sloomo for sleep.",
+    "Discover Murmur for video soundtracks, Lala for songs, Sloomo for sleep and Piplomat for language learning on iPhone.",
   authors: [{ name: "Murmur Apps" }],
   creator: "Murmur Apps",
   publisher: "Murmur Apps",
